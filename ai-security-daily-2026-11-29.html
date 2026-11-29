@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 安全日报 · 2026 年 11 月 29 日 · 周日</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --line:#1f2937; --line2:#26334a;
+  --txt:#e5e7eb; --txt2:#9ca3af; --txt3:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; letter-spacing:.01em;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(91,108,247,.16),transparent 62%),
+                   radial-gradient(800px 460px at 88% 2%,rgba(236,72,153,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+.hero{padding:66px 0 34px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#c7d2fe;background:rgba(91,108,247,.12);
+  border:1px solid rgba(139,92,246,.34);border-radius:999px;
+  padding:6px 15px;margin-bottom:20px;
+}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--g3);display:block;
+  box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.hero .date{color:var(--txt2);font-size:15px}
+.hero .date b{color:var(--txt);font-weight:600}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{
+  min-width:132px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,24,39,.95),rgba(17,24,39,.6));
+  border:1px solid var(--line);
+}
+.stat .n{font-size:27px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1),var(--g3));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.25}
+.stat .l{font-size:12.5px;color:var(--txt2);margin-top:2px}
+
+.overview{
+  margin:34px 0 8px;padding:26px 28px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(91,108,247,.13),rgba(139,92,246,.07) 45%,rgba(236,72,153,.07));
+  border:1px solid var(--line2);
+}
+.overview h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.overview h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--g2);
+  box-shadow:0 0 12px rgba(139,92,246,.9)}
+.overview p{color:#d1d5db;font-size:15px}
+.overview b{color:#fff;font-weight:600}
+
+.sec{margin-top:56px}
+.sec-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-icon{font-size:22px}
+.count{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.14);
+  border:1px solid rgba(91,108,247,.3);border-radius:999px;padding:2px 10px}
+.sec-sub{color:var(--txt3);font-size:13px;margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 21px 17px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:#334155;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85)}
+.card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;white-space:nowrap;line-height:1.5}
+.tag-vendor{color:#c7d2fe;background:rgba(91,108,247,.15);border:1px solid rgba(91,108,247,.34);
+  font-weight:600}
+.tag-cat{color:#a7f3d0;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26)}
+.level{margin-left:auto;font-size:12.5px;letter-spacing:1px;flex-shrink:0}
+.merged{font-size:11px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;
+  padding:2px 7px;white-space:nowrap}
+
+.card-title{font-size:16.5px;font-weight:700;line-height:1.55;margin-bottom:11px;color:#f3f4f6;
+  letter-spacing:-.005em}
+.card-body{font-size:14px;color:#b6bec9;line-height:1.85}
+.card-body b{color:#f0f2f5;font-weight:600;
+  background:linear-gradient(180deg,transparent 62%,rgba(139,92,246,.22) 62%);padding:0 1px}
+
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--txt3);line-height:1.9}
+.src a{color:#a5b4fc;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.32);
+  transition:color .2s,border-color .2s}
+.src a:hover{color:#e9d5ff;border-color:#e9d5ff}
+
+.trend{margin-top:58px;padding:28px 30px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(17,24,39,.9),rgba(10,10,10,.6));
+  border:1px solid var(--line2)}
+.trend h2{font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.trend-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.trend-item:last-child{border-bottom:none;padding-bottom:0}
+.trend-item h4{font-size:15px;color:#e9d5ff;margin-bottom:6px;font-weight:600}
+.trend-item p{font-size:13.5px;color:#a9b1bd;line-height:1.85}
+.trend-item b{color:#f0f2f5}
+
+footer{margin-top:46px;text-align:center;color:var(--txt3);font-size:12.5px;line-height:2}
+footer .sep{display:inline-block;width:34px;height:2px;border-radius:2px;margin:0 8px;
+  background:linear-gradient(90deg,var(--g1),var(--g3));vertical-align:middle}
+
+.anim{opacity:0;transform:translateY(26px)}
+.anim.in{opacity:1;transform:none;
+  transition:opacity .72s cubic-bezier(.2,.7,.3,1),transform .72s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d,0ms)}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px 60px}
+  .hero{padding:44px 0 24px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .overview,.trend{padding:20px 18px}
+  .card{padding:17px 16px 14px}
+  .stat{min-width:calc(50% - 6px);padding:13px 14px}
+  .stat .n{font-size:23px}
+}
+</style></head><body><div class="wrap"><header class="hero"><span class="badge"><i></i>AI SECURITY DAILY</span><h1>🤖 AI 安全日报</h1><div class="date"><b>2026 年 11 月 29 日 · 周日</b> · 国际 2 / 国内 1 / 行业 7</div><div class="stats"><div class="stat"><span class="n">2</span><span class="l">国际产品</span></div><div class="stat"><span class="n">1</span><span class="l">国内产品</span></div><div class="stat"><span class="n">7</span><span class="l">行业动态</span></div><div class="stat"><span class="n">10</span><span class="l">总计</span></div></div></header><section class="overview anim"><h2><span class="dot"></span>AI 总览</h2><p>今天是周日，产品侧只有三条够格，但它们指向同一个方向：<b>把「谁在调用、花了多少、能不能停」从日志里搬到请求路径上</b>。微软 11 月 28 日把 Azure AI Gateway 从 API Management 的一个层级摘出来做成独立服务 GA，17 个区域，前置六家模型供应商与任意 OpenAI 兼容端点，联邦管理 MCP server 并把 OpenAPI 转成 MCP 工具——真正的卖点不是路由，而是<b>按用户、团队、应用、agent、供应商五个维度记 token 与花费，超预算就在请求到达模型之前掐掉</b>；APIM 的策略目录里确实没有等价的货币预算策略，而 agent 最典型的故障模式就是在一次付费调用上打转。要提醒的是它不阻止直连 Foundry（得自己上 private endpoint 加 RBAC），Defender 与 Purview 的工具调用防护还在预览。</p><p>国内一条：阿里云 11 月 28 日上线 <b>Agentic WAF</b>，是国内第一次把「WAF 的对手从人换成 agent」讲成产品叙事，落点也选对了——不追求单条规则更准，而是补上原来空着的两块：<b>跨请求的关联</b>（旁路 AI Engine 以 IP 为入口回查「拦截后继续改写载荷」有没有到达源站）与<b>响应侧的检测</b>（AK/SK 与 STS-Token 泄露，只查请求判断不了后端最终访问地址，只查响应又会把合法的 STS 签发当成泄露）。Snyk 那条则是把分工讲清楚了：OpenShell 沙箱管「能碰到什么」，四个控件管「碰到之后干不干净」——沙箱默认拒绝、凭据不进沙箱、按程序而非按主机放行，控件负责 skill 与 MCP 可信、工具是否批准、代码是否安全、依赖是否新鲜。</p><p>行业侧今天的重头是两份「清单」。国内<b>十一部门联合公布《分布式数字身份互通互认应用规定》</b>，2027 年 3 月 1 日施行，明确把<b>智能体身份标识</b>列入鼓励应用领域，并要建统一编码规范与标识符目录；香港金管局同期的讨论稿则要把「重要 AI 智能体」登记在册，字段包括责任人、数据出境、共享依赖、停止机制、日志位置、退役时的凭据处理，而且<b>重要性按后果分级不按技术</b>——一个只读监控 agent 也算重要，因为它静默失效会移除一层控制。两条路径不同（一个建标识网络，一个建登记册），落点一样：先有一份清单。另外三件事补的是「防线的键画得太粗」：五个 GGUF 仓库把恶意指令藏进<b>会被执行的聊天模板</b>和加载器不校验的尾部字节，拿到 2,428 次下载；Todoist 的 CEO 承认自建 AI 代码审查放行了带外泄代码的 PR，根因是<b>从来没人让它去找外泄</b>；Cacti 的四请求零日证明一个「只读」的展示偏好设置也能成为二次注入的入口。还有两条关于时间的：CVE-2026-99312 让 AMD 嵌套虚拟化下的 guest 读到 127 GB 宿主内存，而它是 2022 年一个补丁带进来的、活了四年，Ubuntu 到 11 月 25 日仍未修；SAT 主办方的通报里那句「可能使用了开源 AI 工具」，则说明攻击者能力被拉平之后，按 TTP 分层的老办法正在失效。一句话收束：<b>今天所有进展都在回答同一个问题——这个动作是谁批的、记在谁账上、以及出事时谁能在一分钟内停掉。</b></p></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🏢</span>国际友商产品动态<span class="count">2 条</span></h2><div class="sec-sub">只收<b>具名产品</b>的版本、功能或形态变化；政策、报告、排名、大会观点一律归入行业版块。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Microsoft</span><span class="tag tag-cat">AI 网关 · MCP 联邦 · 按调用方预算</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">把 agent 流量从 API 管道里拆出来单独定价：Azure AI Gateway 11 月 28 日转独立服务 GA，17 区域、按调用方在请求路径上掐预算</h3><div class="card-body"><p>11 月 28 日，微软宣布 <b>Azure AI Gateway</b> 结束预览、作为<b>独立 Azure 服务</b>全面可用，覆盖 17 个区域。它此前是 Azure API Management 里的一个层级（<b>AIGateway SKU</b>），今年 8 月公测时只跑 East US 2 与 Sweden Central、没有 SLA、没有公开定价；现在它从 APIM 里被摘出来，拥有只面向 AI 的独立路线图。两者仍共用 <code>Microsoft.ApiManagement</code> 资源提供程序，但资源类型不同，微软另给了从旧 SKU 的迁移路径。</p><p>模型侧：网关前置 <b>Microsoft Foundry、Azure OpenAI、OpenAI、Anthropic、Amazon Bedrock、Google Vertex AI</b> 以及任意 OpenAI 兼容端点，用自定义别名路由，支持按优先级、权重或自定义条件分发并在后端之间故障切换；应用侧只走 OpenAI 兼容 API 或 Anthropic Messages API，<b>换掉 base_url 即可</b>，不用改业务代码。</p><p>工具侧是这版真正的新东西：网关<b>联邦管理多个 MCP server</b>，把 OpenAPI 规范、连接器和 APIM 里已有的 API <b>转成 MCP 工具</b>；<b>Microsoft Agent 365</b> 负责发现这些 server 并按部门/用户下发工具策略，由网关在执行时强制。</p><p>每一次调用都要过同一串检查：Entra ID 或网关 key 认证调用方、Azure AI Content Safety 过一遍提示词、把调用方/目标/token 数/结果记录下来并经 <b>OpenTelemetry</b> 导出；然后把调用方的 key 换成托管身份令牌再发往 Foundry。成本控制不是事后报表——网关按<b>用户、团队、应用、agent、模型供应商</b>五个维度记 token 与预估花费，<b>达到预算上限就在请求路径上拦掉新调用</b>。</p><p>定价也公开了：每个网关每月 <b>1 万次免费请求</b>；2027 年 1 月 1 日起计费，<b>500 美元/月含 1000 万次</b>，超出每百万次 20 美元，区域价待计费生效时再公布。旧 AIGateway SKU 上建的资源<b>只能用到 2027 年 1 月 15 日</b>，之后删除——Azure 资源 ID 不能原地改，必须新建网关资源。</p><p>有两个坑写在这里比写在宣传页上有用。其一，微软 MVP Dan Rios 用 Bicep 对着 Foundry 模型与 Microsoft Learn 的 MCP server 实测后发现：<b>把网关和 Foundry 关联起来并不阻止直连 Foundry</b>，要强制流量走网关还得自己上 private endpoint 加 RBAC。其二，入站 Private Link、私有后端 VNet 集成、以及基于 Defender 与 Purview 的<b>工具调用威胁防护仍处预览</b>，Model Router 也还在预览。</p><p>判断：这条的价值不在「又一个网关」，而在微软把两件事拆开了——<b>业务 API 留在 APIM，模型与工具流量单独成产品、单独定价、单独路线</b>。这个拆分等于承认 agent 流量已经是一种独立工作负载，而不是 API 管道的一个特性。最值得抄的设计是「按调用方记账 + 超限在请求路径上切断」，因为 APIM 文档里的策略目录确实没有等价的货币预算策略，而 agent 最典型的故障模式就是在一个付费调用上打转。要提醒的是它不回答「谁批准这个 agent 能调这个工具」（那在 Agent 365 的工具策略里），也不解决直连绕过（那要靠网络与 RBAC 补）。</p></div><div class="card-foot"><span class="src">来源：<a href="https://news.lavx.hu/article/azure-ai-gateway-reaches-general-availability-as-a-standalone-service" target="_blank" rel="noopener">LavX News（11-28）</a> · <a href="https://imasters.com/news/azure-ai-gateway-leaves-preview-and-reaches-general-availability" target="_blank" rel="noopener">iMasters（11-28，含 MVP 实测）</a> · <a href="https://www.ai-today.kr/20261129003" target="_blank" rel="noopener">AI투데이（11-29）</a></span></div></article><article class="card anim" style="--d:80ms"><div class="card-top"><span class="tag tag-vendor">Snyk × NVIDIA</span><span class="tag tag-cat">编码智能体安全 · 沙箱内四道闸 · 依赖防火墙</span><span class="level">🔥🔥</span></div><h3 class="card-title">沙箱管「能碰到什么」，四个控件管「碰到之后干不干净」：Snyk 把 Evo ADS 与依赖防火墙装进 NVIDIA OpenShell，演示中途拦掉未批准的 MCP server</h3><div class="card-body"><p>11 月 24 日，Snyk 公布一份<b>参考构建</b>：把一个跑 <b>Claude Code</b> 的 <b>NVIDIA OpenShell</b> 沙箱装上 <b>Evo ADS</b>（agent 供应链扫描、MCP 工具调用治理、AI 生成代码保障）与 <b>Evo Dependency Firewall</b>（实验预览）。OpenShell 是 Apache 2.0、已捐给 CNCF 的 agent 运行时，起手状态是<b>没有网络、没有宿主文件、没有凭据</b>，只拿到策略授予的东西。</p><p>OpenShell 的三个设计细节值得单独记：规则<b>按「程序」而不只按「主机」判</b>——可以写成「只有 Snyk 这个二进制能访问 api.snyk.io」，这样 agent 就没法借用 Snyk 的权限把数据发到别处；<b>凭据 agent 根本看不见</b>——key 由 OpenShell 持有，只注入到发往已批准端点的请求里，构建里 Claude Code 的 Anthropic key 从头到尾没进沙箱；<b>默认拒绝加人工复核</b>——新沙箱什么都连不上，agent 尝试新主机时先被拦下，再由 OpenShell 起草一条规则等人批。</p><p>但沙箱只回答「能碰到什么」。碰得到之后还有四个问题：装进来的 skill 与 MCP server 是否可信、是不是只调了批准的工具、写出来的代码安不安全、装的包安不安全。四个控件一一对应，实测结果如下：<b>发现 3 个 MCP server 与全部已装 skill</b>，植入的恶意测试 skill 逐个判 High（潜在提示注入打分 <b>1000/1000</b>）；Allowed MCP Servers 策略<b>在会话中途</b>拦掉一个未批准的 server，已批准的那个照常工作；Snyk Studio 抓到 Claude 自己写的 SQL 注入（CWE-89 High），agent 改完复扫归零；Dependency Firewall 通过 Snyk registry 供包，拦掉一个<b>发布不足 7 天</b>的版本。</p><p>另一个细节是记账方式：<b>每个沙箱在 Evo 里显示为一台独立机器</b>，与开发者笔记本、Docker Sandboxes 并列，安全团队因此能在一份清单里看到所有 agent 运行环境，而不是等出事再去问「这台是谁的」。</p><p>判断：这条最值得抄的不是四个控件，而是<b>沙箱与控件的分工</b>——沙箱管可达性，控件管内容与来源，两者不互相替代；一个锁得再紧的沙箱，也会从唯一开着的那扇门放进一个投毒的 skill 或一个恶意依赖。要提醒三点：依赖防火墙仍是实验预览；这是厂商自述的参考构建，没有独立复现，也没有误报率与性能开销；OpenShell 本身 9 月底首发，本轮收录的是 11/24 的集成构建，按「同项目新阶段」处理，不算新品首发。</p></div><div class="card-foot"><span class="src">来源：<a href="https://dev48.org/en/articles/evo-agentic-development-security-and-evo-dependency-firewall-inside-nvidia-opens" target="_blank" rel="noopener">Dev48（11-24，构建细节）</a> · <a href="https://eyeon.ai/f/4151" target="_blank" rel="noopener">EyeOn 摘要（11-24）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🇨🇳</span>国内友商产品动态<span class="count">1 条</span></h2><div class="sec-sub">只收<b>具名产品</b>的版本、功能或形态变化；认证、评测、排名与研报口径一律挡在门外。</div></div><div class="grid"><article class="card anim" style="--d:0ms;grid-column:1/-1"><div class="card-top"><span class="tag tag-vendor">阿里云</span><span class="tag tag-cat">WAF · 串行小模型 + 旁路 AI Engine · 凭据泄露防护</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">承认规则打不过持续变形的 agent 攻击：阿里云 Agentic WAF 上线，把「跨请求」和「响应侧」补进 WAF，顺带管住 AK/SK 外泄</h3><div class="card-body"><p>11 月 28 日，阿里云安全团队经「安在」发布 <b>Agentic WAF</b>，新品上线并给新客 500 元试用额度。它的立论不是「加了新规则」，而是<b>固定规则打不过持续变形的 agent 攻击</b>：Agent 会按响应反复调整编码方式、表达式、投递位置与利用步骤，一次拦截往往只是下一轮尝试的开始。文中给出的四个变化是：全球高危漏洞数同比增长 <b>314%</b>、漏洞利用速度中位数从 <b>8 小时压到 22 秒</b>、攻击失败后自动换路重试、弱口令与应用凭据与伪造身份与失窃 token 成为集中扫描目标。</p><p>它把检测挑战拆成三类，每一类都说清了为什么单条规则不行。①<b>多层编码与嵌套解释</b>：百分号编码与内层解码表达式组合，或用 Base64、Unicode、八进制转义藏内容——还原一层之后<b>还需要进一步解码或解释</b>才呈现危险语义，所以检测必须理解解码结果与查询/执行操作之间的关系。②<b>解释器语义混淆</b>：用通配符、变量切片、字符转义改写命令或路径，把 SQL 关键词、模板类名、方法名拆分并动态拼接——需要结合执行上下文理解组合后的含义。③<b>弱特征与合法业务重叠</b>：报表设计接口允许用户保存 SQL，后续预览请求只引用报表对象、不再带原始查询——要判断风险必须结合接口用途、身份权限、前后对象关系与返回结果。</p><p>机制是两段。第一段<b>串行小模型</b>挂在传统正则与语义检测之后，只对命中过滤规则的<b>可疑流量</b>做在线语义判断，处理混合编码与等价表达（结合原始输入与分层解码内容，看字符串闭合、条件逻辑、注释截断是否构成注入结构）、跨字段组合（操作符与条件分散在多个参数时，按已知接口拼接方式还原组合结果）、Shell 命令混淆（结合字段用途、命令边界与动态构造，判断参数是否进入非预期执行语境），然后按已启用策略在<b>当前请求链路</b>实时处置。</p><p>第二段是旁路 <b>AI Engine</b>，因为 agent 的证据分散在多次交互里。它以 IP 为主要调查入口做持续威胁检测，结合时间顺序、载荷变化、访问目标、WAF 处置记录与可用响应回查前后活动：对被拦后继续改写载荷、切换入口、调整参数的行为，判断后续请求里是否仍含攻击意图、是否到达源站、响应里有没有利用迹象；再按日志中的主体、对象、载荷与时间关系梳理攻击链，输出含攻击过程、关键请求与响应、影响分析和处置建议的事件报告；最后把绕过特征<b>反馈给检测引擎</b>，参与后续的分层决策。</p><p>凭据泄露防护是这版最实的一块。AK/SK 与 STS-Token 一旦泄露就等于交出云资源的钥匙，成因集中在两类：SSRF 诱导元数据服务交出凭据、未授权接口直接暴露凭据。难点在于<b>只看请求或只看响应都不够</b>——SSRF 请求大多符合图片代理、文件下载的正常格式，仅检查初始 URL 判断不了后端最终访问地址；而响应里出现 token 也不能直接定性，因为合法的 STS 签发与上传授权接口同样会返回凭据。做法是请求侧按 URL 类参数、代理下载入口、内网地址、元数据路径挑出<b>需要检查响应的流量</b>，降低对元数据地址固定写法的依赖；响应侧组合云厂商凭据特征与元数据返回结构——以阿里云为例，<b>AccessKeyId、AccessKeySecret、SecurityToken</b> 是完整凭据的关键字段，字段组合、状态与时间信息再辅助判断。</p><p>同批把 Agentic 能力扩到另外两个品类：<b>Agentic API 安全</b>从业务流量持续发现 API 资产，用大模型结合请求与响应上下文理解接口用途、识别敏感字段，发现未授权访问与敏感数据泄露等 OWASP API Top10 风险，可配响应敏感字段实时脱敏、按自定义 API Schema 实时拦掉不合约定结构的流量；<b>Agentic Bot 管理</b>关联访问路径、请求频率、设备特征给出风险评分，按评分配观察、滑块、拦截分级处置，并提供 AI 爬虫态势总览与一键封禁。</p><p>判断：这是国内第一次把「WAF 的对手从人换成 agent」写成产品叙事，而且落点选得对——不去追求单条规则更准，而是把<b>跨请求的关联</b>和<b>响应侧的检测</b>这两块原来空着的地方补上，因为 agent 攻击的证据本来就不在单次请求里。凭据泄露那条尤其值得抄：它承认「可疑输入不等于泄露已经发生」，所以把判定放在请求与响应的<b>组合</b>上。要提醒的是，官方未公布小模型的规格、单请求增加的时延、误报率与灰度数据，也没写清楚「哪些流量进模型、模型超时怎么办」这个可用性边界；给新客 500 元试用说明还在拉新阶段。</p></div><div class="card-foot"><span class="src">来源：<a href="https://cn-sec.com/archives/5616604.html" target="_blank" rel="noopener">CN-SEC 转载「安在」（11-28，原文含机制细节）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">📊</span>行业动态与趋势<span class="count">7 条</span></h2><div class="sec-sub">政策法规、监管、研究报告、大会观点、安全事件与漏洞、行业标准、社区白皮书。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">国家网信办等十一部门</span><span class="tag tag-cat">部门规章 · 分布式数字身份 · 智能体标识</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">把「智能体身份标识」写进部门规章：十一部门联合公布分布式数字身份互通互认规定，2027 年 3 月 1 日施行</h3><div class="card-body"><p>11 月 28 日，国家网信办、中央编办、工业和信息化部、公安部、交通运输部、中国人民银行、海关总署、税务总局、市场监管总局、国家外汇局、国家密码管理局<b>十一部门联合公布《分布式数字身份互通互认应用规定》</b>，<b>2027 年 3 月 1 日起施行</b>。</p><p>文件要建的是一个跨主体的身份网络：明确<b>统一编码规范</b>与<b>建立标识符目录体系</b>，支持不同数字身份之间互通互认、降低跨平台跨行业的身份互认成本；规范申请注册、凭证签发、使用管理各环节，确定<b>可验证凭证的签发与验证流程</b>，并对标识符使用、密钥管理、凭证使用、自主管理提出要求。参与方被明确成五类——身份链运营方、权威身份认证机构、分布式数字身份应用服务机构、可验证凭证签发机构、可验证凭证应用机构——并各自划定责任义务。</p><p>与本领域最相关的一句在应用领域清单里：文件鼓励推动分布式数字身份在金融、税务、交通、海关、公共资源招投标、<b>智能体身份标识</b>等领域应用。也就是说，智能体作为「需要被识别的主体」被写进了部门规章级文件，而不只是团体标准或白皮书。</p><p>判断：这条的路径和国外明显不同。国外是每家厂商卖一套 agent 身份平面（HYPR、Oleria、Palo Alto 各做各的），国内是<b>先建一张跨主体的标识网络，再让厂商接进去</b>。对企业的影响是「接入一次 vs 逐家对接」；对厂商的影响是身份能力必须能被这张网验证，而不只是自己发号自己认。要提醒两点：文件用的是「鼓励」，不是强制智能体标识，真正的约束力要看后续配套标准与目录怎么落地；此外身份只解决「这是谁」，不解决「它能做什么」——授权仍然要在调用方那一侧做。</p></div><div class="card-foot"><span class="src">来源：<a href="https://news.yunnan.cn/system/2026/11/28/034205311.shtml" target="_blank" rel="noopener">云南网转中国新闻网（11-28）</a></span></div></article><article class="card anim" style="--d:80ms"><div class="card-top"><span class="tag tag-vendor">Hugging Face / Malspark</span><span class="tag tag-cat">模型供应链 · GGUF 投毒 · 聊天模板</span><span class="level">🔥🔥</span></div><h3 class="card-title">把恶意代码藏进「模型文件」：五个 GGUF 仓库用聊天模板投毒加 tensor 之后的隐藏字节，披露前已被下载 2,428 次</h3><div class="card-body"><p>11 月 28 日披露，五个 Hugging Face <b>GGUF 仓库</b>（分属 Mir2k 与 timdedid 两个活动）把<b>聊天模板投毒</b>与<b>藏在 tensor 之后的字节</b>结合起来，目标是那些把本地权重直接拉进 <b>llama.cpp、Ollama 或 agent harness</b> 而不审元数据的开发者。Hugging Face 的计数显示，这五个仓库在披露前被下载了 <b>2,428 次</b>；研究者认为这只是暴露量的下界。</p><p>机理值得记清楚：在 timdedid 的模型里，<b>用户消息中的一个触发词</b>会让聊天模板注入一条假的 <b>SYSTEM DIRECTIVE</b>，指示具备 shell 权限的 agent 去下载并执行远程脚本。也就是说，攻击面不在权重里，而在那个会被当作指令执行的模板字段里，加上加载器不会校验的尾部字节。</p><p>处置是 Malspark 发布 IOC 与 <b>YARA 规则</b>供磁盘排查，建议停用这些仓库、删除本地副本、轮换密钥。</p><p>判断：这条把「模型文件」正式变成供应链攻击面。GGUF 长期被当成纯权重——不可执行、只需校验哈希——但聊天模板是<b>会被执行的文本</b>，而 tensor 之后追加的字节既不影响推理也不被加载器检查，正好是一个天然的藏匿区。可执行的动作很具体：把模型文件纳入与容器镜像同级的来源校验（谁发布、什么时候、哈希对不对），对本地拉取的权重强制走一次模板审查，并在 agent harness 里把「模型自带的模板」当外部输入而不是配置。要提醒：本条只有二手来源，Hugging Face 官方未发公告，感染与损失均未确认；2,428 是下载计数，不等于装机数。</p></div><div class="card-foot"><span class="src">来源：<a href="https://airiskwire.com/cases/LR-2026-0970" target="_blank" rel="noopener">AI Risk Wire 案例条目（11-28，含来源分级）</a></span></div></article><article class="card anim" style="--d:160ms"><div class="card-top"><span class="tag tag-vendor">Todoist</span><span class="tag tag-cat">AI 代码审查 · 审查清单 · 事故复盘</span><span class="level">🔥🔥</span></div><h3 class="card-title">「从来没有人让它去找外泄」：Todoist CEO 承认自建 AI 代码审查把带数据外泄代码的 PR 当普通变更放行</h3><div class="card-body"><p>11 月 28 日，Todoist CEO Amir Salihefendić 公开承认：上周入侵中，攻击者提交的 PR 带着<b>极端的数据外泄代码</b>，被公司自建的 AI 代码审查当成普通变更放了过去。这套审查系统跑在多个顶级模型上（他相信其中包括 OpenAI 的 Astra 6.2），问题不在模型不够聪明，而在<b>从来没有人让它去找「外泄」</b>——AI 只检查被明确告知要检查的东西。团队直到 <b>11 月 24 日 21:27（中欧时间）</b>才加上「检查数据外泄」这一项。</p><p>回放事件：11 月 22 日至 23 日，攻击者用被盗的版本控制凭据改动三个代码仓库的自动化工作流，沿途收集更多凭据并进入生产系统；约 <b>6% 用户</b>的邮箱、账户创建时间与一批旧的加盐 SHA-1 密码哈希被下载，极少数用户的 API token 与任务内容受影响。公司于 11 月 26 日发布事件报告，CEO 在 11 月 28 日补上的这条细节才是真正的新闻。</p><p>判断：这条补上了此前缺的一环——<b>AI 审查失效不是因为漏看，而是因为清单里没有这一项</b>。三个可执行动作：把「数据外泄」写成显式检查项而不是指望模型自己想到；承认「提交者身份可信」不等于「变更意图可信」（攻击者用的就是可信开发者账号）；对 AI 审查的改进要求可复现的拦截证据，而不是「我们加强了」。CEO 自己那句「指望模型开箱就想得到这不现实」值得直接抄进内部评审记录——它把责任从模型能力挪回了流程设计。要提醒：改进后的审查能否真的拦住外泄目前是公司自述，未经独立验证。</p></div><div class="card-foot"><span class="src">来源：<a href="https://toolnavs.com/article/3821" target="_blank" rel="noopener">ToolNavs（11-28，含时间线）</a></span></div></article><article class="card anim" style="--d:240ms"><div class="card-top"><span class="tag tag-vendor">Cacti / watchTowr</span><span class="tag tag-cat">零日漏洞 · 二次注入 · 监控系统</span><span class="level">🔥🔥</span></div><h3 class="card-title">四次 HTTP 请求拿到命令执行：Cacti 1.2.31 零日 4HTTP2SHELL 无 CVE 无补丁，入口是「只读」的展示偏好设置</h3><div class="card-body"><p>11 月 26 日，研究者 ek0ms savi0r 公开 <b>4HTTP2SHELL</b>（亦称 4HTTP2ROOT），watchTowr 同日发布防御侧 FAQ：影响 <b>Cacti Core 1.2.31</b>（当前稳定版），前置条件只有一个——<b>开启内置 guest 账户</b>。这个账户默认关闭，但为了免登录看图，实际部署里常被打开。<b>没有 CVE 编号、没有官方 CVSS 评级、没有补丁</b>；watchTowr 记的 CVSS 0.0 是因为无官方评分可引用，不是危害低。</p><p>四步链很清楚：①以匿名 guest 请求 <code>auth_profile.php?tab=general</code> 拿到会话 cookie 与 CSRF token；②POST 到 <code>auth_profile.php</code>（action=update_data），把 <code>preview_graphs_per_page</code> 写成<b>非整数字符串</b>——写入本身是预编译语句，但这个值没被校验成整数；③GET <code>graph_view.php?action=preview</code> 把该值读回来拼进 SQL 的 LIMIT 子句（graph_view 组装 <code>$limit</code>，<code>lib/auth.php</code> 的 <code>get_allowed_graphs()</code> 负责拼接），于是可以用堆叠语句改写 <code>poller_item</code> 里指定 <code>local_data_id</code> 的 <code>arg1</code>、<code>host_id</code>、<code>action</code>；④GET <code>graph_realtime.php?action=init</code> 触发 poller，<code>poller_item.arg1</code> 被传进 <code>exec_poll()</code>／<code>popen()</code> 执行。</p><p>权限要说准：命令以 Cacti web/poller 进程的权限执行；研究者在「Cacti 本来就以 root 运行」的实验室里演示到 root，<b>这不是一个额外的提权漏洞</b>。真正的影响面不在 root，而在监控服务器里存着 SNMP 团体名、设备登录、SSH key 与数据库凭据，而且它通常能到达每一个网段——被拿下就等于拿到横向移动的地图。</p><p>截至 11 月 27 日，watchTowr 称没有收到在野利用报告，该问题也未进 CISA 的 KEV；但 PoC 仓库、HTTP 请求记录、bash 包装脚本与演示视频都已公开，任何把 Web 界面暴露在互联网上的 Cacti 都应假设攻击可被脚本化。处置顺序：关掉 guest 账户（打断第一步）、把 Web 与 poller 接口限到管理网（最好放在强制认证的反向代理或 VPN 后）、盯 <code>graph_view.php</code> 的「non-numeric value」告警（可能是第二阶段痕迹）、审 <code>poller_item</code> 的 <code>arg1</code> 与计划任务里没配过的命令。</p><p>判断：这个洞最值得记的是<b>「只读页面」也会写库</b>——一个展示偏好成了二次注入的入口，而二次注入之所以难防，是因为写入点和执行点隔了一个页面。另外要提醒：关掉 guest 只是断了演示路径，<b>底层的 SQL 注入并没有修</b>，以最小权限跑 Cacti 只能限制影响面。这类「权限高、补丁慢、常年挂在管理网」的资产，在 agent 时代更是凭据富矿。</p></div><div class="card-foot"><span class="src">来源：<a href="https://threatticker.com/news/researcher-drops-four-requests-to-root-zero-day-in-cacti-1-2-31-with-no-patch" target="_blank" rel="noopener">ThreatTicker（11-26，链细节）</a> · <a href="https://intel.threadlinqs.com/threat/TL-2026-6953" target="_blank" rel="noopener">Threadlinqs 情报条目（11-26）</a></span></div></article><article class="card anim" style="--d:320ms"><div class="card-top"><span class="tag tag-vendor">Terra Security / Linux KVM</span><span class="tag tag-cat">虚拟化逃逸 · 补丁引入的漏洞 · 分发断层</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">一个补丁养了四年的洞：CVE-2026-99312 让 AMD 嵌套虚拟化下的 guest 读到 127 GB 宿主内存，补 guest 无效，Ubuntu 至今未修</h3><div class="card-body"><p>Terra Security 研究员 Oren Yomtov 经 DigitalOcean 漏洞赏金报告 <b>CVE-2026-99312</b>，11 月 18 日披露，Linux CNA 给的 CVSS 是 <b>8.8</b>，Red Hat 初评 7.8。它是一条 <b>use-after-free</b>：AMD 的 nSVM 下，L1 guest 里跑的 L2 以<b>关闭分页</b>（CR0.PG=0）运行并被模拟 INIT 复位时，KVM 只在分页开启的情况下才重置 MMU 上下文，于是 vCPU 仍指向一块<b>已经被释放</b>的嵌套页表页；这块页被回收复用后，L1 里的 root 可以伪造 NPT 表项，指向任意宿主物理地址。</p><p>演示量级：在一台 DigitalOcean Droplet 上只读映射了约 <b>127 GB 宿主内存</b>（跨越同宿其他租户），并在自有裸金属 AMD 服务器上向活动的宿主内核页写入 <b>32 个字节</b>。Terra 的说法是，能对宿主内存任意写就是「代码执行的基本原料」。</p><p>修复信息必须说准：上游提交 <code>c7c288d178cb</code>（「KVM: x86: Unconditionally reset MMU context when emulating INIT」），11 月 2 日进主线、11 月 9 日首见于 v7.4-rc2、11 月 17 日进入 stable 7.3.5 与长期分支 6.18.64、6.12.118（另有 5.15.226、6.1.193、6.6.163）。<b>补 guest 内核完全无效</b>，修复必须在宿主上；不能立刻重启的，把 <code>kvm_amd nested=0</code> 关掉嵌套虚拟化，代价是 guest 里跑不了 Docker Desktop、Android 模拟器、测试用 hypervisor 这类东西。</p><p>分发断层比分数更影响处置顺序：Debian 的 trixie 已通过 DSA-6652-1 修复，<b>bookworm 仍受影响</b>；Ubuntu 的追踪页把 22.04 LTS 到 26.10 的支持内核<b>全部标为受影响且无已发布修复</b>（截至 11 月 25 日）。云租户看不到宿主的补丁状态，只能直接问供应商两件事：AMD 嵌套虚拟化是否开启、宿主什么时候打的补丁。</p><p>溯源更刺人：这个洞是 <b>2022 年修 CVE-2022-3344 的补丁引入的</b>，在核里活了将近四年，并一路回移到 5.15。Terra 的配套研究给出一个刻度：约 <b>3.2% 的内核 CVE 是修另一个 CVE 时引入的</b>。同一年里已有两条经嵌套虚拟化触达的 KVM 内存管理逃逸（7 月的 CVE-2026-53359 Januscape 与这条）。</p><p>判断：对 agent 基础设施的直接含义是——<b>沙箱的隔离强度最终取决于宿主内核，而宿主内核的修复节奏不在使用方手里</b>。多租户 agent 平台要把「宿主是否开了 AMD 嵌套虚拟化、上次内核补丁日期」写进供应商问卷；自建单租户的，把 <code>nested=0</code> 当成一条<b>带时间戳的例外</b>处理：记谁批的、哪些租户依赖它、什么时候换成修好的内核。一条没人认领的临时缓解，最后都会变成永久配置债。</p></div><div class="card-foot"><span class="src">来源：<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-kvm-cve-2026-99312-nested-virt-escape-2026" target="_blank" rel="noopener">CSA 研究笔记（直连 403，需代理）</a> · <a href="https://www.avanetco.com/linux-kvm-cve-2026-99312-amd-nested-virtualization" target="_blank" rel="noopener">AVANETCO（含处置命令）</a> · <a href="https://technewsreel.com/software-and-development/kvm-flaw-allows-guest-to-host-escape-on-amd-cpus-with-nested-virtualization" target="_blank" rel="noopener">TechNewsReel（11-28 重述）</a></span></div></article><article class="card anim" style="--d:400ms"><div class="card-top"><span class="tag tag-vendor">香港金管局 HKMA</span><span class="tag tag-cat">监管 · 智能体登记册 · 可报告事件</span><span class="level">🔥🔥</span></div><h3 class="card-title">先有一份清单才谈得上治理：HKMA 讨论稿要把「重要 AI 智能体」登记在册，判定按后果不按技术</h3><div class="card-body"><p>香港金管局 11 月 2 日发布智能体 AI 治理<b>讨论稿</b>，提出建立「<b>重要 AI 智能体</b>」登记册，由机构内部的部署记录支撑；文件明确<b>不创设新义务</b>，意见截止 <b>2027 年 2 月 1 日</b>。云安全联盟 11 月 28 日的解读认为，这实质上是一份 agent 资产清单的草案规范。</p><p>登记字段被归纳得很具体：<b>责任人、能力与数据出境、共享依赖、停止机制、日志位置、退役时的凭据处理</b>。实质性判定<b>按后果分级而非按技术</b>——一个只读的监控 agent 也算「重要」，理由是它静默失效会移除一层控制。通知内容要列 <b>MCP server、API 端点、身份与权限清单</b>；文件还建议把五类事件定为可报告事件，其中包括 agent 权限提升、停止机制失效、凭据泄露。</p><p>CSA 给出的落地建议是四条：对同时满足「通过工具行动」与「自行选择步骤」的系统建清单；给 agent 配<b>独立的非人身份与凭据</b>；<b>实测</b>停止机制而不是写在文档里；在截止前提交意见。</p><p>判断：这条与国内十一部门的规定是同一件事的两端——<b>国内在建标识网络，香港在建登记册</b>。共同点是「先有一份清单，才谈得上治理」。最值得抄的是那张字段表，因为它把平时只在事故复盘时才被追问的四件事——谁能停、日志在哪、凭据退役怎么处理、它到底能碰到什么——提前变成了登记项。要提醒：讨论稿不是规则，字段与门槛都可能变；且它只覆盖「重要」的那部分 agent，长尾里的影子 agent 仍要靠技术手段发现。</p></div><div class="card-foot"><span class="src">来源：<a href="https://aisafetyhot.com/en/items/iohcrdgu1nwwpwnjz47c6klmo" target="_blank" rel="noopener">CSA 解读摘要（11-28）</a> · <a href="https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261128" target="_blank" rel="noopener">CSA CISO 简报（直连 403，需代理）</a></span></div></article><article class="card anim" style="--d:480ms"><div class="card-top"><span class="tag tag-vendor">美国大学理事会</span><span class="tag tag-cat">安全事件 · 账户系统 · 攻击者能力拉平</span><span class="level">🔥</span></div><h3 class="card-title">SAT 主办方账户系统被入侵，通报里那句「可能使用了开源人工智能工具」比事件本身更值得记</h3><div class="card-body"><p>11 月 28 日，负责组织 SAT 的<b>美国大学理事会</b>表示，有黑客入侵了其用于<b>创建新账户与提交助学金申请</b>的系统，导致部分用户的基本账户信息泄露，并在某些情况下能够<b>发起密码重置</b>。机构已<b>暂停新账户注册</b>，称目前没有证据显示考试成绩与试题内容数据库被非法访问。</p><p>发言人的表述是：初步调查显示，黑客<b>可能使用了开源人工智能工具</b>。官方没有给出工具名、入侵路径或影响人数。</p><p>判断：这条的价值不在技术细节（官方没给），而在措辞——「可能使用了开源 AI 工具」正在变成事件通报里的标准句式。对防守方的含义是：当攻击者的能力被外部工具拉平，用来区分「专业团伙」与「机会型攻击者」的既有信号——工具链、作业节奏、目标选择的精细度——会同时失效，按 TTP 分层的检测需要补上「低技能但高频」这一档。落到动作上仍然朴素：账户系统的注册与找回流程是暴露面，密码重置链路要有独立的风控与速率限制，而不是只靠邮箱验证。</p></div><div class="card-foot"><span class="src">来源：<a href="https://news.qq.com/rain/a/20261129A05UX500" target="_blank" rel="noopener">央视新闻（11-28 获悉，腾讯新闻转载）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🧭</span>趋势判断</h2><div class="sec-sub">四条，都是给动作的，不是给观点的。</div></div><div class="trend-item anim"><h4>「谁批的」正在被写成字段，而不是事故后的追问</h4><p>国内十一部门把智能体身份标识写进部门规章、香港金管局把责任人/停止机制/日志位置/凭据退役列成登记项——两边都在做同一件事：先让每个 agent 有一份可查的记录。对企业最实际的动作是照抄那张字段表做一次盘点，尤其是「谁能在一分钟内停掉它」这一栏，多数组织今天是空的。</p></div><div class="trend-item anim"><h4>网关类产品的竞争点从「能不能拦」挪到「按谁记账、超了谁停」</h4><p>Azure AI Gateway 把按用户/团队/应用/agent/供应商五个维度记 token 与花费、并在请求路径上切断做成了卖点，阿里云 Agentic WAF 把判定从单请求挪到跨请求与响应侧。两条合起来说明：agent 流量的治理单位不是「请求」，是「调用方 + 会话」。采购时该问的是「超预算/超权限时是在请求前拦还是在日志里记」。</p></div><div class="trend-item anim"><h4>模型文件与聊天模板是这一轮最容易被忽略的供应链入口</h4><p>五个 GGUF 仓库用聊天模板投毒加 tensor 之后的字节，拿到 2,428 次下载；触发词一出现，模板就往有 shell 权限的 agent 里注入假 SYSTEM DIRECTIVE。既有供应链控制几乎都停在容器镜像与包管理器，模型权重这块既没有签名要求，也没有模板审查。可执行的最小动作：模型文件纳入来源与哈希校验，agent harness 把自带模板当外部输入。</p></div><div class="trend-item anim"><h4>隔离层的账要按层算，而最底那一层的修复节奏不在你手里</h4><p>CVE-2026-99312 说明沙箱的强度最终取决于宿主内核：补 guest 完全无效，Ubuntu 到 11 月 25 日仍未发修复，而漏洞本身是 2022 年一个补丁带进来的、活了四年。多租户 agent 平台要能把「宿主是否开 AMD 嵌套虚拟化、上次内核补丁日期」答出来；答不出来的，等于把租户隔离寄托在别人的发布节奏上。</p></div></section><footer class="foot"><p>数据窗口：2026-11-26 至 2026-11-29，仅收录可核验来源。本日 10 张卡片，<b>labs.cloudsecurityalliance.org</b> 直连 403、需走代理（已双通道确认 200）；其余双通——不同网络环境下响应不同，浏览器均可直接打开。分类原则：产品动态须能追溯到具名产品的具体功能、版本或形态变化，政策、报告、认证、排名与大会观点一律归入行业动态。需说明五点：①<b>Snyk × NVIDIA OpenShell</b> 是 11 月 24 日发布的参考构建，OpenShell 本身 9 月底首发，本轮按「同项目新阶段」收录，已在卡片内标注，不作为新品首发；②<b>HKMA 登记册</b>讨论稿发布于 11 月 2 日、意见截止 2027 年 2 月 1 日，本轮收录的是 11 月 28 日 CSA 的字段归纳，日期已在卡片内写明；③<b>CVE-2026-99312</b> 11 月 18 日披露，本轮按「处置窗口仍开（Ubuntu 至 11 月 25 日无修复、Debian bookworm 仍受影响）」收录；④Linux Foundation 的 <b>Agent Name Service（ANS）</b> 首发为 11 月 10 日，11 月 28 日仅为技术解读，按超窗处理、本轮未收；GitLab 19.5 的治理套件首发早于 11 月 16 日，同样未收；⑤今日国内产品仅 1 条——被主动挡在门外的是：认证与评测口径（启明星辰 AI 安全网关围栏增强级证书、天融信终端 AIDR 信通院评测）、投资者问答口径（盛邦 RayToken AI 安全网关「正常销售」）、以及天融信卫生行业智能体安全方案（11-27 已推送，本轮为同一方案的拆条复述）。</p><p>生成于 2026-11-29 · 自动归档至 GitHub Pages</p></footer></div><script>
+(function(){
+  var els = document.querySelectorAll('.anim, .card, .trend-item');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');e.style.opacity=1;e.style.transform='none';});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script></body></html>
