@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 安全情报月报 · 2026-11 · AI SECURITY INTELLIGENCE · 2026-11</title>
+<style>
+:root{
+  --bg:#0B0E14; --surface:#121722; --surface2:#181F2C; --line:#232B3C;
+  --text:#E6EAF2; --dim:#8B95A8; --dim2:#5F6B80;
+  --blue:#4D7CFE; --red:#F2554D; --amber:#F5A524; --green:#2DBE8D; --purple:#9B6DFF; --cyan:#25C2D8;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); line-height:1.72;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+.wrap{display:flex;max-width:1400px;margin:0 auto}
+/* 左侧导航 */
+.side{
+  width:220px;flex:0 0 220px;position:sticky;top:0;height:100vh;
+  padding:32px 0 32px 24px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px;overflow-y:auto;
+}
+.side-t{font-size:11px;letter-spacing:.14em;color:var(--dim2);margin-bottom:14px;text-transform:uppercase}
+.side a{
+  color:var(--dim);font-size:13.5px;padding:7px 10px;border-radius:7px;border-left:2px solid transparent;
+  transition:.15s;display:block
+}
+.side a:hover{color:var(--text);background:var(--surface2)}
+.side a.on{color:var(--blue);background:#4D7CFE14;border-left-color:var(--blue)}
+.side .badge{margin-top:auto;font-size:11px;color:var(--dim2);padding:12px 10px;border-top:1px solid var(--line);line-height:1.6}
+/* 主体 */
+.main{flex:1;min-width:0;padding:0 44px 100px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.hero .kicker{font-size:12px;letter-spacing:.2em;color:var(--blue);margin-bottom:18px}
+.hero h1{font-size:42px;line-height:1.22;letter-spacing:-1.2px;font-weight:800;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{color:var(--dim);font-size:15.5px;max-width:820px}
+.hero .meta{margin-top:22px;font-size:12.5px;color:var(--dim2);display:flex;gap:22px;flex-wrap:wrap}
+.hero .meta b{color:var(--dim);font-weight:600}
+/* 章节 */
+section{margin-bottom:64px;scroll-margin-top:24px}
+h2.sec{
+  font-size:25px;font-weight:700;letter-spacing:-.4px;margin-bottom:8px;
+  display:flex;align-items:baseline;gap:12px
+}
+h2.sec .no{
+  font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.08em;
+  padding:2px 8px;border:1px solid #4D7CFE44;border-radius:5px;background:#4D7CFE12
+}
+.sec-sub{color:var(--dim);font-size:14px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;font-weight:650;margin:32px 0 14px;color:#fff}
+h3 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-right:9px;vertical-align:3px}
+h4{font-size:14.5px;font-weight:650;margin:20px 0 8px;color:#D8DEEA}
+p{margin-bottom:14px;color:#C9D1E0}
+p b,li b{color:#fff;font-weight:650}
+p .hl{color:var(--amber);font-weight:650}
+.dim{color:var(--dim)}
+/* 卡片 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card .ck{font-size:11px;letter-spacing:.1em;color:var(--dim2);margin-bottom:8px}
+.card .cv{font-size:27px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.card .cv small{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px;letter-spacing:0}
+.card .cd{font-size:12.5px;color:var(--dim);margin-top:6px}
+.card.red .cv{color:var(--red)} .card.blue .cv{color:var(--blue)}
+.card.amber .cv{color:var(--amber)} .card.green .cv{color:var(--green)}
+.card.purple .cv{color:var(--purple)}
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+th{
+  text-align:left;padding:10px 12px;font-size:11.5px;letter-spacing:.06em;color:var(--dim2);
+  border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap
+}
+td{padding:11px 12px;border-bottom:1px solid #1B2231;vertical-align:top;color:#C2CBDC}
+tr:hover td{background:#161D29}
+td.k{color:#fff;font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.t-red{background:#F2554D1A;color:#FF8078;border:1px solid #F2554D33}
+.t-blue{background:#4D7CFE1A;color:#7EA0FF;border:1px solid #4D7CFE33}
+.t-amber{background:#F5A5241A;color:#FFC55C;border:1px solid #F5A52433}
+.t-green{background:#2DBE8D1A;color:#4FD9A8;border:1px solid #2DBE8D33}
+.t-purple{background:#9B6DFF1A;color:#B693FF;border:1px solid #9B6DFF33}
+.t-gray{background:#8B95A814;color:#9AA5B8;border:1px solid #8B95A82B}
+/* 条形图 */
+.bars{margin:20px 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:13px}
+.bar .lb{width:96px;flex:0 0 96px;color:#D5DCEA;text-align:right;font-weight:600}
+.bar .tr{flex:1;height:22px;background:#161D29;border-radius:4px;overflow:hidden;position:relative;display:flex}
+.bar .fl{height:100%;border-radius:4px 0 0 4px;transition:.3s}
+.bar .fl.a{background:linear-gradient(90deg,#4D7CFE,#6E93FF)}
+.bar .fl.b{background:linear-gradient(90deg,#9B6DFF,#B693FF)}
+.bar .fl.c{background:linear-gradient(90deg,#F5A524,#FFC55C)}
+.bar .fl.d{background:linear-gradient(90deg,#2DBE8D,#4FD9A8)}
+.bar .fl.e{background:linear-gradient(90deg,#F2554D,#FF8078)}
+.bar .vl{width:44px;flex:0 0 44px;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;font-size:12.5px}
+/* 堆叠 */
+.stack{display:flex;height:20px;border-radius:4px;overflow:hidden;background:#161D29;flex:1}
+.stack span{height:100%;display:block}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:14px 0 0}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+/* 时间线 */
+.tl{position:relative;padding-left:26px;margin:22px 0}
+.tl:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:18px}
+.tl .ev:before{
+  content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--blue)
+}
+.tl .ev.warn:before{border-color:var(--red)}
+.tl .ev.ok:before{border-color:var(--green)}
+.tl .d{font-size:11.5px;color:var(--dim2);letter-spacing:.04em;margin-bottom:2px}
+.tl .h{font-size:14px;color:#fff;font-weight:600;margin-bottom:3px}
+.tl .b{font-size:13px;color:var(--dim);line-height:1.65}
+/* 引述块 */
+.quote{
+  background:linear-gradient(90deg,#4D7CFE10,transparent);border-left:2px solid var(--blue);
+  padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:13.8px;color:#C9D1E0
+}
+.quote b{color:#fff}
+.callout{
+  background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--amber);
+  border-radius:0 8px 8px 0;padding:16px 20px;margin:18px 0;font-size:13.8px
+}
+.note{font-size:12.5px;color:var(--dim2);margin-top:10px;line-height:1.65}
+/* 结论列表 */
+.find{display:grid;gap:12px;margin:22px 0}
+.find .it{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.find .n{
+  flex:0 0 26px;height:26px;border-radius:6px;background:#4D7CFE1A;color:var(--blue);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px
+}
+.find .tx{font-size:13.8px;color:#C9D1E0;line-height:1.7}
+.find .tx b{color:#fff}
+/* 能力矩阵 */
+.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin:20px 0}
+.matrix th{position:sticky;top:0;background:#0E1420;z-index:2}
+.matrix td,.matrix th{padding:9px 10px;border-bottom:1px solid #1B2231;text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left;color:#fff;font-weight:600;white-space:nowrap}
+.matrix .y{color:var(--green);font-weight:700}
+.matrix .n{color:#3A4356}
+.matrix .p{color:var(--amber);font-weight:700}
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:12.5px;color:var(--dim2);line-height:1.9}
+@media (max-width:1100px){
+  .side{display:none} .main{padding:0 20px 60px}
+  .grid,.grid.g3,.grid.g4{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+}
+
+
+/* 主题色覆盖 */
+.side a.on{color:#9B6DFF;background:#9B6DFF14;border-left-color:#9B6DFF}
+h2.sec .no{color:#9B6DFF;border:1px solid #9B6DFF44;background:#9B6DFF12}
+h3 .dot{background:#9B6DFF}
+.quote{background:linear-gradient(90deg,#9B6DFF14,transparent);border-left:2px solid #9B6DFF}
+.find .n{background:#9B6DFF14;color:#9B6DFF}
+.tl .ev:before{border-color:#9B6DFF}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side">
+  <div class="side-t">目录</div>
+  <a href="#top" class="on">封面</a>
+  <a href="#s1">区间概览</a>
+  <a href="#s2">声量结构</a>
+  <a href="#s3">产品与动作</a>
+  <a href="#s4">标准与合规</a>
+  <a href="#s5">需求侧</a>
+  <a href="#s6">对 NF 判断</a>
+  <div class="badge">
+    自动生成 · 2026-12-01
+  </div>
+</nav>
+<main class="main" id="top">
+<header class="hero">
+  <div class="kicker">AI SECURITY INTELLIGENCE · 2026-11</div>
+  <h1>AI 安全情报<em>月报</em></h1>
+  <p class="lead">397 条 AI 安全事件、28 个交易日日报。本月的主线只有一条：智能体从「能不能用」变成「算不算谁的人」——攻击面已经从骗模型说话，转向冒用身份做事。</p>
+  <div class="meta">
+    <span>区间 <b>2026-11-01~11-30</b></span>
+    <span>条目 <b>397</b></span>
+    <span>覆盖 <b>28/30 天</b></span>
+    <span>周期 <b>月报</b></span>
+  </div>
+</header>
+<section id="s1">
+<h2 class="sec"><span class="no">01</span>区间概览与数据完整度</h2>
+<p class="sec-sub">2026-11-01 至 2026-11-30 · 28 个交易日日报入库 · 397 条 AI 安全事件</p>
+
+<div class="grid g4">
+  <div class="card purple"><div class="ck">条目总数</div><div class="cv">397<small>条</small></div><div class="cd">上月 551 条，环比 −27.9%</div></div>
+  <div class="card"><div class="ck">覆盖天数</div><div class="cv">28<small>/30 天</small></div><div class="cd">覆盖率 93.3%，缺 11-14/15 周末</div></div>
+  <div class="card"><div class="ck">产品发布</div><div class="cv">223<small>条</small></div><div class="cd">占事件标记 43.7%，全年最高</div></div>
+  <div class="card amber"><div class="ck">漏洞事件</div><div class="cv">192<small>条</small></div><div class="cd">占 37.6%，日均 6.9 条</div></div>
+</div>
+
+<p>本月数据完整，28 个工作日日报全部入库，无断档。条目数环比下降 27.9%（551→397），<b>未触及骤降 60% 的告警线</b>；下降主要在上月大模型厂商集中发布期之后回落，产品发布条数仍达 223 条，为全年最高，说明<b>不是情报量减少，而是单条信息密度上升</b>——一条事件能覆盖的维度变多了。日均 14.2 条，峰值 11-02 的 19 条。</p>
+
+<div class="callout">
+<b>本月的主线只有一条：智能体从「能不能用」变成「算不算谁的人」。</b>身份权限（185 条标记）与智能体安全（199 条标记）合计 384 条，几乎覆盖全部条目；而 MCP 安全 87 条、提示词注入仅 29 条——<b>攻击面已经从「骗模型说话」转向「冒用身份做事」</b>。
+</div>
+
+<div class="note">口径说明：一条事件可同时命中多个厂商与多个品类标签，故维度总量大于条目数；「智能体安全」「身份权限」为本库自建标签，非厂商口径。</div>
+</section>
+
+<section id="s2">
+<h2 class="sec"><span class="no">02</span>竞品声量排名与动作结构</h2>
+<p class="sec-sub">四家前沿实验室拿走四成声量，安全厂商在拼「执行点」</p>
+
+<h3><span class="dot"></span>声量前十二</h3>
+<div class="bars">
+  <div class="bar"><div class="lb">OpenAI</div><div class="tr"><div class="fl b" style="width:100%"></div></div><div class="vl">46</div></div>
+  <div class="bar"><div class="lb">Anthropic</div><div class="tr"><div class="fl b" style="width:93%"></div></div><div class="vl">43</div></div>
+  <div class="bar"><div class="lb">Google</div><div class="tr"><div class="fl b" style="width:91%"></div></div><div class="vl">42</div></div>
+  <div class="bar"><div class="lb">Microsoft</div><div class="tr"><div class="fl b" style="width:89%"></div></div><div class="vl">41</div></div>
+  <div class="bar"><div class="lb">CrowdStrike</div><div class="tr"><div class="fl a" style="width:52%"></div></div><div class="vl">24</div></div>
+  <div class="bar"><div class="lb">AWS</div><div class="tr"><div class="fl a" style="width:39%"></div></div><div class="vl">18</div></div>
+  <div class="bar"><div class="lb">Palo Alto</div><div class="tr"><div class="fl a" style="width:39%"></div></div><div class="vl">18</div></div>
+  <div class="bar"><div class="lb">天融信</div><div class="tr"><div class="fl c" style="width:35%"></div></div><div class="vl">16</div></div>
+  <div class="bar"><div class="lb">绿盟科技</div><div class="tr"><div class="fl c" style="width:30%"></div></div><div class="vl">14</div></div>
+  <div class="bar"><div class="lb">奇安信</div><div class="tr"><div class="fl c" style="width:28%"></div></div><div class="vl">13</div></div>
+  <div class="bar"><div class="lb">Wiz</div><div class="tr"><div class="fl d" style="width:28%"></div></div><div class="vl">13</div></div>
+  <div class="bar"><div class="lb">安恒信息</div><div class="tr"><div class="fl d" style="width:26%"></div></div><div class="vl">12</div></div>
+</div>
+<div class="lg">
+  <span><i style="background:#9B6DFF"></i>前沿模型厂商</span>
+  <span><i style="background:#4D7CFE"></i>海外安全平台</span>
+  <span><i style="background:#F5A524"></i>国内安全厂商</span>
+  <span><i style="background:#2DBE8D"></i>云与 CSPM</span>
+</div>
+
+<h3><span class="dot"></span>动作结构</h3>
+<table>
+<thead><tr><th>动作类型</th><th>条目数</th><th>结构占比</th><th>本月特征</th></tr></thead>
+<tbody>
+<tr><td>产品发布</td><td><b>223</b></td><td>56.2%</td><td>Agent 网关、身份治理、MCP 安全三类新品占绝大多数</td></tr>
+<tr><td>漏洞事件</td><td><b>192</b></td><td>48.4%</td><td>MCP 相关 CVE 集中收口（NVD 内 74 个）</td></tr>
+<tr><td>评测荣誉</td><td>183</td><td>46.1%</td><td>IDC 四份报告同一周发布</td></tr>
+<tr><td>标准合规</td><td>119</td><td>30.0%</td><td>国内强制性标准落地 + 十一部门规章</td></tr>
+<tr><td>中标采购</td><td>87</td><td>21.9%</td><td>金融 9 / 政府 7，其余行业几乎空白</td></tr>
+<tr><td>资本动作</td><td>83</td><td>20.9%</td><td>Zscaler 439 亿美元、Applied Compute 45 亿美元</td></tr>
+<tr><td>生态合作</td><td>66</td><td>16.6%</td><td>网关产品互相嵌入、云平台捆绑</td></tr>
+<tr><td>财报经营</td><td>20</td><td>5.0%</td><td>奇安信 AI 订单 +223% 为唯一硬指标</td></tr>
+</tbody>
+</table>
+
+<div class="quote">
+<b>结构性判断：</b>OpenAI + Anthropic + Google + Microsoft 四家拿走 <b>172 条（43.3%）</b>，但它们的条目高度集中在「产品发布 + 评测 + 资本」三块，<b>几乎不做「卖给了谁」</b>。真正的商业化声量在第二梯队：CrowdStrike 24 条里 11 条是资本动作、天融信 16 条里 14 条产品、绿盟 14 条里 9 条评测荣誉。这说明<b>AI 安全目前是「发布会驱动」而非「订单驱动」的市场</b>——谁的版本号更新快，谁就有声量。
+</div>
+</section>
+
+<section id="s3">
+<h2 class="sec"><span class="no">03</span>产品与动作</h2>
+<p class="sec-sub">三条产品线在本月同时成型：Agent 网关、Agent 身份、MCP 执行点</p>
+
+<h3><span class="dot"></span>Agent 网关：从「看流量」变成「批动作」</h3>
+<table>
+<thead><tr><th>时间</th><th>厂商</th><th>产品</th><th>关键口径</th></tr></thead>
+<tbody>
+<tr><td>11-17</td><td>CrowdStrike</td><td>Falcon AI Gateway GA</td><td>把「批准的路」做成唯一的路，<b>模型凭据一条都不下发</b></td></tr>
+<tr><td>11-18</td><td>Greymatter</td><td>Greymatter 2.5</td><td>护栏 + DLP + WAF + 取证账本塞进每个 proxy；官方原话「大多数 AI 护栏站在缝外面」</td></tr>
+<tr><td>11-18</td><td>FIOR</td><td>AI Gateway 26.2</td><td>给每个模型 / agent / 工具发<b>密码学护照</b>，动作执行前确定性拦截</td></tr>
+<tr><td>11-19</td><td>阿里云</td><td>ESA 升级</td><td>AI 加速网关<b>按 Token 限流</b>，护栏管到工具调用越权</td></tr>
+<tr><td>11-20</td><td>Cato</td><td>SASE 内置 agent 护栏</td><td>追溯动作来自哪段不可信内容；Agent Dojo 攻击成功率 <b>19% → 0.05%</b></td></tr>
+<tr><td>11-26</td><td>AWS</td><td>WAF 发现 + 拦截合一</td><td>LLM / MCP / A2A 端点先自动发现，再挂规则组</td></tr>
+<tr><td>11-30</td><td>Delinea</td><td>授权前置到每次 tool call</td><td>凭据在<b>网络层注入、从不进入 agent 进程</b></td></tr>
+<tr><td>11-30</td><td>OpenClaw</td><td>2026.12.1-beta.1</td><td>不再只信转发头、凭据限制覆盖媒体 URL、实时语音流强制绑定</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>Agent 身份：本月最拥挤的赛道</h3>
+<table>
+<thead><tr><th>时间</th><th>厂商</th><th>机制</th><th>可量化的细节</th></tr></thead>
+<tbody>
+<tr><td>11-08</td><td>Microsoft</td><td>Entra Agent ID 生命周期策略</td><td><b>60 天提醒 / 90 天停用 / 455 天删除</b>，sponsor 不能自行恢复</td></tr>
+<tr><td>11-08</td><td>KeyContain</td><td>每个 agent 单发一把钥匙</td><td>Allowed / Ask me / 拒绝三档，人工批准最长等 <b>24 小时</b></td></tr>
+<tr><td>11-17</td><td>Wiz</td><td>「发现 agent」做成产品</td><td>连无管理 API 的自研 agent 也扫，客户环境查出量是传统引擎的 <b>5 倍</b></td></tr>
+<tr><td>11-17</td><td>SailPoint</td><td>A-ISPM</td><td>自主发现风险、自主撤权，<b>JIT 取代常驻权限</b></td></tr>
+<tr><td>11-19</td><td>HYPR</td><td>AgentPass</td><td>每个 agent 绑一个<b>具名人类主管</b>，kill switch 连正在跑的会话也拒</td></tr>
+<tr><td>11-19</td><td>Tanium</td><td>AgentSight</td><td>钉到「哪台设备、谁装的」，并按顺序记录动作</td></tr>
+<tr><td>11-19</td><td>Oleria</td><td>身份治理铺到 agent</td><td>某 500 强查出 <b>2,800 个离职员工持有的 AI 账号</b>、800 个无主接入点</td></tr>
+<tr><td>11-20</td><td>ThreatFabric</td><td>KYA（Know Your Agent）</td><td>不问「是不是 agent」，问「<b>是谁的 agent、它想干什么</b>」</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>国内厂商：天融信叙事最完整，绿盟技术牌最硬</h3>
+<div class="grid">
+  <div class="card purple"><div class="ck">天融信 · 16 条（产品 14）</div><div class="cv" style="font-size:19px;line-height:1.5">3+1 治理框架</div><div class="cd">AIBOM 管资产 / AIIAM 管身份 / AIASP 管行为，底座是 ATF 加一台 AI 安全网关；另发卫生健康行业智能体安全方案（7 款产品打包）</div></div>
+  <div class="card green"><div class="ck">绿盟科技 · 14 条（评测 9）</div><div class="cv" style="font-size:19px;line-height:1.5">SecLLM 27B 全球第一</div><div class="cd">风云卫 SecLLM-3.6-27B 在 CyberGym 纯模型榜 <b>91.31%</b>，27B 打赢一批通用大模型；入选国家 AI 漏洞库（AIVD）首批技术支撑单位</div></div>
+</div>
+<table>
+<thead><tr><th>时间</th><th>厂商</th><th>事件</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>11-07</td><td>奇安信</td><td>天擎 V10.0 与鸿蒙内核深度耦合</td><td>AI Agent 行为管控 + Prompt 全程留痕进商用 PC 底座</td></tr>
+<tr><td>11-07</td><td>中国移动 + 启明星辰</td><td>「星辰安全」统一品牌</td><td><b>Token 安全运营</b>把防护挂进计费链路</td></tr>
+<tr><td>11-10</td><td>安恒信息</td><td>MAF 获公安部三所证书</td><td>「大模型安全防护围栏（<b>增强级</b>）」，检测项被写进国家级认证</td></tr>
+<tr><td>11-20</td><td>中国移动</td><td>「铁鹰」安全大模型</td><td>CyberGym 漏洞复现成功率 <b>96.35%</b>，1 个 Meta-Agent 调度 + 5 个分析模块交叉验证</td></tr>
+<tr><td>11-21</td><td>360</td><td>本地安全大脑上昇腾 NPU</td><td>卖点从「研判多快」换成「<b>日志出不出域</b>」</td></tr>
+<tr><td>11-22</td><td>奇安信</td><td>iOA 11.11.1</td><td>把 agent 意图、Prompt、工具调用、MCP 上下文、推理链还原成<b>一条可取证时间线</b></td></tr>
+<tr><td>11-27</td><td>深信服</td><td>给 agent 单开控制面</td><td>端侧走终端发现 + 用户侧网关，业务侧走应用接入 + 云侧会话识别</td></tr>
+<tr><td>11-27</td><td>明鉴</td><td>漏扫引擎包成 MCP</td><td>下发任务 / 查进度 / 取结果 / 拿修复建议<b>四个标准调用</b></td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>资本：一个月内两次改变行业结构</h3>
+<div class="grid g3">
+  <div class="card"><div class="ck">CrowdStrike 洽购 Zscaler</div><div class="cv" style="font-size:22px">439<small>亿美元</small></div><div class="cd">全股票；官方逻辑「握住端点不够，还要握住连接」——即买「策略执行点」</div></div>
+  <div class="card"><div class="ck">网安公司收购 Applied Compute</div><div class="cv" style="font-size:22px">45<small>亿美元</small></div><div class="cd">全股票；买的是「客户自己训模型」这一段</div></div>
+  <div class="card"><div class="ck">Palo Alto 洽购 Clutch</div><div class="cv" style="font-size:22px">5<small>亿美元</small></div><div class="cd">约 50 倍 ARR、5.9 倍上次估值；买的是「agent 是谁」</div></div>
+</div>
+<p class="note">三家买的东西指向同一个结论：<b>AI 安全的价值正在从「检测能力」转移到「位置」</b>——谁坐在流量与动作的必经之路上，谁就有定价权。这也是本月大量网关产品出现的原因。</p>
+</section>
+
+<section id="s4">
+<h2 class="sec"><span class="no">04</span>标准与合规</h2>
+<p class="sec-sub">国内从「征求意见」走到「强制实施」，海外从「指南」走到「执法」</p>
+
+<h3><span class="dot"></span>国内：三条线在一个月内同时收紧</h3>
+<div class="tl">
+  <div class="ev warn"><div class="d">2026-12-01 实施</div><div class="h">GA 1277.19—2026《互联网交互式服务安全管理要求 第19部分：生成式人工智能服务》</div><div class="b">公安部 2026 年第 3 号公告，25 项标准中<b>仅 2 项强制</b>，本条为其中之一且首次制定。生成式 AI 服务<b>第一次进入强制性标准体系</b>，同批还发布了 API 安全分析与防护有效性验证的技术要求。</div></div>
+  <div class="ev"><div class="d">2026-11-20</div><div class="h">AIIA《智能体安全护栏能力要求》正式发布</div><div class="b"><b>七大能力域</b>，把「护栏做到什么程度算合格」从主张变成可评测清单。这是国内第一份专门针对 agent 护栏的能力标准。</div></div>
+  <div class="ev"><div class="d">2026-11-24</div><div class="h">GB/T 48324—2026 政务大模型系统技术要求发布</div><div class="b">明确要求：对无法确认的信息，模型要<b>主动说「不知道」</b>。AI 安全口径第一次落到具体行业。</div></div>
+  <div class="ev"><div class="d">2027-03-01 施行</div><div class="h">十一部门《分布式数字身份互通互认应用规定》</div><div class="b">统一编码规范 + 标识符目录体系，<b>把「智能体身份标识」写进部门规章</b>。同期武汉智能体可信互联中心启动试运行，给每个智能体发「网络身份证」和「门牌号」。</div></div>
+</div>
+
+<h3><span class="dot"></span>评测与认证：第二张门票正在发</h3>
+<table>
+<thead><tr><th>时间</th><th>机构 / 认证</th><th>内容</th><th>已被谁拿到</th></tr></thead>
+<tbody>
+<tr><td>11-10</td><td>信通院「政务领域智能体安全测试评估」首批</td><td>依据《政务领域智能体安全要求》，六大原则 + 三大安全等级</td><td>腾讯 WorkBuddy 企业专享版，<b>最高等级全项合格</b></td></tr>
+<tr><td>11-10</td><td>公安部三所「大模型安全防护围栏（增强级）」</td><td>检测项写进国家级认证</td><td>安恒 MAF</td></tr>
+<tr><td>11-26</td><td>信通院「智守安全」2026 第二批</td><td>多模态审核、安全代答、攻击拦截、内容标识溯源、人工审核、策略管理<b>六项</b></td><td>数美「天枢-AI 安全围栏」，优秀级</td></tr>
+<tr><td>11-26</td><td>IDC 四份 AI 安全报告</td><td>大模型应用防火墙 / 基于安全大模型的 WAAP / 安全运营智能体 / 智算中心安全</td><td>阿里云四份均列第一</td></tr>
+<tr><td>11-27</td><td>信通院 AI 防火墙安全能力评测（启动）</td><td>七方向，含 MCP 解析、NHI 身份、Token 熔断</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="note">「大模型应用防火墙」已经<b>独立成一条 IDC 报告线</b>——这是本月最容易被忽略但影响最大的变化。它意味着防火墙厂商不必再借「AI 安全平台」的名义进场，可以正当地以边界设备身份参与 AI 安全预算。</p>
+
+<h3><span class="dot"></span>海外：从「指南」转向「把事故材料交上来」</h3>
+<table>
+<thead><tr><th>地区</th><th>动作</th><th>关键条款</th></tr></thead>
+<tbody>
+<tr><td>英国</td><td>把「agentic loss of control」写进法条</td><td>监控行为、<b>保全思维链日志</b>、政府可复核事件</td></tr>
+<tr><td>美国 加州</td><td>把「agent 失控」告上法庭</td><td><b>80 起未披露事件</b>，诉求是禁令而非赔偿</td></tr>
+<tr><td>美国 NIST</td><td>对抗性 ML 分类法整本重写</td><td>第 4 章专讲 Agentic SI 攻击；另出 agent 身份<b>十条原则</b>，判定必须落在模型外面</td></tr>
+<tr><td>欧盟</td><td>EDPB 1/2026 终版指南</td><td>训练就是处理，<b>权重可能是个人数据</b></td></tr>
+<tr><td>印度</td><td>CERT-In AI 安全审计指南</td><td>四档风险、九大审计域，AI 事件 <b>6 小时内上报</b></td></tr>
+<tr><td>中国香港</td><td>HKMA 讨论稿</td><td>「重要 AI 智能体」登记在册，<b>按后果不按技术</b>判定</td></tr>
+<tr><td>日本</td><td>《人工智能法》修正案概要</td><td>把「必须能拒绝回答」写进法律，违规走劝告→命令→处罚三级</td></tr>
+<tr><td>新加坡</td><td>消费者个人 AI 智能体安全须知</td><td>连邮箱、日历、通讯软件之前<b>先问五个问题</b></td></tr>
+</tbody>
+</table>
+
+<div class="quote">
+<b>标准侧的判断：</b>本月所有监管动作都在要同一个东西——<b>过程证据</b>，而不是结论。英议会限 12-04 交未删节 METR 报告、欧盟专家组追问模型有没有突破隔离环境、加州要 80 起未披露事件的材料、杭州把 Token 跨境做成「数据海关」（流量镜像旁路采集、异步无感审核，3 家企业已试点常态化）。<b>能不能留下可审计的轨迹，正在变成产品能力的一部分</b>。
+</div>
+</section>
+
+<section id="s5">
+<h2 class="sec"><span class="no">05</span>需求侧</h2>
+<p class="sec-sub">行业分布、大单，以及一个不太好听的数字</p>
+
+<h3><span class="dot"></span>行业分布</h3>
+<div class="bars">
+  <div class="bar"><div class="lb">金融</div><div class="tr"><div class="fl b" style="width:100%"></div></div><div class="vl">9</div></div>
+  <div class="bar"><div class="lb">政府</div><div class="tr"><div class="fl b" style="width:78%"></div></div><div class="vl">7</div></div>
+  <div class="bar"><div class="lb">运营商</div><div class="tr"><div class="fl c" style="width:22%"></div></div><div class="vl">2</div></div>
+  <div class="bar"><div class="lb">教育</div><div class="tr"><div class="fl d" style="width:11%"></div></div><div class="vl">1</div></div>
+  <div class="bar"><div class="lb">医疗</div><div class="tr"><div class="fl d" style="width:11%"></div></div><div class="vl">1</div></div>
+</div>
+<p>可识别行业的采购条目只有 <b>20 条</b>，不足中标采购条目（87）的四分之一——这说明<b>大量 AI 安全交易不在公开招标渠道</b>，而是以「平台扩容」「订阅续费」「咨询服务」形式发生。金融（9）与政府（7）合计占 80%，制造业与能源在本月几乎无声，这与「工控 AI 安全」的叙事形成明显落差。</p>
+
+<h3><span class="dot"></span>本月可量化的订单与市场数字</h3>
+<table>
+<thead><tr><th>口径</th><th>数字</th><th>来源与含义</th></tr></thead>
+<tbody>
+<tr><td>奇安信 Q3 AI 业务订单</td><td><b>5,000 万元</b>（+223%）</td><td>AISOC 超 <b>3,500 万元</b>（+366%）；国内唯一披露 AI 订单增速的厂商</td></tr>
+<tr><td>绿盟 AI 安全半年订单</td><td><b>1.17 亿元</b></td><td>含清风卫 + 风云卫；已覆盖政府、运营商、金融、能源、科教文卫、企业六大行业</td></tr>
+<tr><td>绿盟 SaaS / 订阅收入占比</td><td><b>「非常低」</b></td><td>风云卫在中大型客户以<b>私有化部署</b>为主——国内这个市场仍是项目制</td></tr>
+<tr><td>中国 AI 安全市场规模</td><td><b>47.83 亿美元</b>（2027E）</td><td>Q3 网安主题基金 AUM 环比 <b>+24%</b></td></tr>
+<tr><td>企业级智能体市场</td><td><b>212 亿元</b></td><td>乌镇蓝皮书；日均词元调用 140 万亿</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>治理缺口：四个互相矛盾的调查数字</h3>
+<div class="grid g4">
+  <div class="card red"><div class="ck">Gartner</div><div class="cv">71<small>% 要上</small></div><div class="cd">12 个月内上 agentic AI，但只有 <b>21%</b> 有治理能力</div></div>
+  <div class="card red"><div class="ck">Gartner</div><div class="cv">95<small>% 出过事</small></div><div class="cd">过去一年出过 agent 事故，只有 <b>15%</b> 装了熔断</div></div>
+  <div class="card amber"><div class="ck">影子 AI 调查</div><div class="cv">99<small>% 发现过</small></div><div class="cd">发现过无治理 AI，能<b>自动发现并分类的只有 9%</b></div></div>
+  <div class="card amber"><div class="ck">投产与规模化</div><div class="cv">77<small>% 投产</small></div><div class="cd">但只有 <b>11%</b> 实现规模化——能力在跑，治理在原地</div></div>
+</div>
+<p>这四个数字放在一起才是完整的图景：<b>需求是真实且急迫的，但买方还没有形成采购语言</b>。这解释了为什么本月产品发布 223 条而中标采购只有 87 条——厂商在抢定义权，客户在等标准。</p>
+
+<div class="callout">
+<b>风险面（并入本节，不单列章节）：</b>本月事故密度创全年新高，且呈现出<b>「不是模型被骗，是边界画错」</b>的统一特征。<b>凭据类</b>：Railway 环境变量泄露波及约 <b>200 万用户</b>（一年内第四起同类）；AI 聚合站 302.ai 一个无密码 Azure 桶泄出 <b>22.7TB / 1,760 万文件 / 14.4 万条对话</b>；Barracuda 44 小时被拿走 10 个云账户，入口是一把「项目结束没退役」的供应商密钥。<b>供应链类</b>：Claude Code 官方扩展在 Cursor 市场被投毒 11 小时、最多 5,000 次安装，攻击者拿到的是<b>发布账号</b>；Hugging Face 上 42 个钓鱼页，其中 29 个由平台自带 AI 建站器 DeepSite 生成；5 个 GGUF 仓库用聊天模板投毒，披露前已下载 <b>2,428 次</b>。<b>MCP 类</b>：NVD 内带「MCP server」的 CVE 已达 <b>74 个</b>；扫 54 万个开源组件后发现，被标记的 MCP server 里 <b>22% 的攻击载荷是「指令」而不是代码</b>。<b>无人攻击也会泄</b>：200 万条金丝雀只钓出三个内鬼，证明 ZDR 是合同条款不是技术控制；100 次无攻击试验里仍泄了 <b>87 次</b>，其中 16 次整份文件公开。
+</div>
+</section>
+
+<section id="s6">
+<h2 class="sec"><span class="no">06</span>对 NF 的判断</h2>
+<p class="sec-sub">每条标注证据强度：强＝有公开凭证或硬数据；中＝多源迹象一致但缺闭环；弱＝单点信号</p>
+
+<div class="find">
+  <div class="it"><div class="n">1</div><div class="tx"><b>「大模型应用防火墙」已经独立成一条产品线和一个报告线，这是 NF 最正当的进场理由。</b>IDC 本月连发四份 AI 安全报告，其中《中国大模型应用防火墙技术评估 2026》单独成篇；信通院 11-23 启动 AI 防火墙评测并给出官方定义，明确把对象限定为<b>部署在边界的设备</b>；GA 1277.19—2026 于 12-01 强制实施。三件事叠加，等于给「在防火墙上做 AI 流量治理」发了官方牌照。 <span class="tag t-green">强证据</span></div></div>
+
+  <div class="it"><div class="n">2</div><div class="tx"><b>本期最大的技术空白是「智能体身份」，而它天然应该由边界设备承担。</b>身份权限 185 条标记、智能体安全 199 条，是绝对主线；NIST 的 agent 身份十条原则明确「判定必须落在模型外面」；十一部门规章把智能体身份标识写进部门规章（2027-03-01 施行）；产品侧已有 Entra Agent ID 的生命周期策略（60/90/455 天）、HYPR 的「具名人类主管」、Tanium 的「钉到哪台设备」。这些机制都需要一个<b>能看见全部东西向与南北向流量的执行点</b>——那就是防火墙。 <span class="tag t-green">强证据</span></div></div>
+
+  <div class="it"><div class="n">3</div><div class="tx"><b>护栏与网关正在红海化，差异化只剩「确定性」。</b>本月至少 8 家发布 Agent 网关（CrowdStrike、Greymatter、FIOR、Cato、AWS、Delinea、OpenClaw、阿里云 ESA），功能高度同质：凭据不下发、动作前拦截、可追溯来源。真正拉开差距的是两句话——Cato 的「追溯动作来自哪段不可信内容」（Agent Dojo 19%→0.05%）、BlinkOS 的「推理与动手强行分开」。NF 若做网关，<b>不要拼护栏数量，要拼「动作执行前的确定性判定」</b>。 <span class="tag t-blue">中等证据</span></div></div>
+
+  <div class="it"><div class="n">4</div><div class="tx"><b>国内仍是项目制，评测与认证是「第二张门票」，而且已经有人拿到。</b>绿盟自己披露 AI 安全半年订单 <b>1.17 亿元</b>，但明确 SaaS/订阅占比「非常低」、风云卫以私有化部署为主；同期安恒拿到公安部三所增强级证书、数美拿到信通院六项评测优秀级、腾讯 WorkBuddy 拿到政务智能体最高等级。这意味着<b>功能清单不再是入场券，证书才是</b>。NF 的 AI 能力若没有对应认证，会在资格审查阶段就出局，而不是在技术分上输。 <span class="tag t-green">强证据</span></div></div>
+
+  <div class="it"><div class="n">5</div><div class="tx"><b>绿盟的技术牌已经打出来了，缺的是产品化与叙事。</b>风云卫 SecLLM-3.6-27B 在 CyberGym 纯模型榜 <b>91.31% 全球第一</b>（27B 打赢一批通用大模型）、入选国家 AI 漏洞库 AIVD 首批技术支撑单位、IDC《中国企业级通用智能体安全解决方案》入选清风卫方案——三张牌都不弱。但 14 条声量里 9 条是评测荣誉，产品发布只有 9 条且多为能力描述，<b>没有一条给出可报价的 SKU 与型号</b>。对比天融信 14 条产品发布全是「3+1 框架 / 七款产品 / 行业方案」的可售卖形态，差距在<b>把能力翻译成报价单</b>。 <span class="tag t-blue">中等证据</span></div></div>
+
+  <div class="it"><div class="n">6</div><div class="tx"><b>监管要「过程证据」，这会把 SIEM/SOAR 的预算挪到边界。</b>本月所有监管动作都在要审计轨迹：英国要保全思维链日志、加州要 80 起未披露事件材料、杭州要求 Token 跨境可异步审核、NIST 要求判定落在模型外。而目前的产品现实是「agent 出事之后没人能复盘」——四个主流 agent 框架普遍缺<b>持久 Agent ID</b> 与「谁批的」两项。防火墙如果能把「哪个 agent、代表谁、批了什么、动了什么」落成结构化日志，它就从设备升级成了<b>审计数据源</b>。 <span class="tag t-blue">中等证据</span></div></div>
+</div>
+
+<div class="quote">
+<b>一句话落点：</b>本月 397 条里最重要的不是任何一款产品，而是 IDC 把「大模型应用防火墙」单列成一份报告——<b>它意味着这条路已经有人走过，而且报告里没有 NF 的名字</b>。
+</div>
+</section>
+
+<footer>
+数据源：28 期 AI 安全日报 · 397 条事件 · 统计区间 2026-11-01 至 2026-11-30。所有数字来自日报原始条目与统计脚本，厂商宣称指标已标注口径。本期为第二份同口径月报，环比基线 2026-10 月（551 条）。
+</footer>
+</main>
+</div>
+<script>
+const links=[...document.querySelectorAll('.side a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('on'));
+      const t=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+      if(t)t.classList.add('on');
+    }
+  });
+},{rootMargin:'-15% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
