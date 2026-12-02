@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 NGFW 厂商日报 · 2026-12-02</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0a; --card:#111827; --card2:#0f1523; --line:rgba(255,255,255,.08);
+    --txt:#e8eaf0; --dim:#9aa3b2; --dim2:#6b7280;
+    --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+  }
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 420px at 12% -6%, rgba(91,108,247,.16), transparent 62%),
+      radial-gradient(760px 380px at 88% 4%, rgba(139,92,246,.13), transparent 60%),
+      radial-gradient(620px 340px at 50% 100%, rgba(236,72,153,.07), transparent 62%);
+  }
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+    background:rgba(10,10,10,.72); border-bottom:1px solid var(--line);
+  }
+  .nav-in{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+  .brand .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));
+    box-shadow:0 0 14px rgba(139,92,246,.8);
+  }
+  .nav-meta{font-size:12.5px; color:var(--dim2); letter-spacing:.4px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px 72px; position:relative; z-index:1}
+
+  .hero{padding:66px 0 30px; border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:12px; letter-spacing:2.4px; text-transform:uppercase; color:var(--dim2); margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(30px,4.6vw,50px); line-height:1.14; font-weight:800; letter-spacing:-.8px;
+    background:linear-gradient(96deg,#fff 8%,#c7cdfb 42%,var(--g2) 72%,var(--g3) 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub{margin-top:16px; color:var(--dim); font-size:14.5px}
+  .stats{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+  .stat{
+    border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+    border-radius:12px; padding:12px 18px; min-width:104px;
+  }
+  .stat b{display:block; font-size:23px; font-weight:800; letter-spacing:-.4px}
+  .stat span{font-size:11.5px; color:var(--dim2); letter-spacing:.6px}
+  .stat.hl b{background:linear-gradient(96deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  .ai{
+    margin:38px 0 10px; padding:24px 26px; border-radius:16px;
+    border:1px solid rgba(139,92,246,.26);
+    background:
+      linear-gradient(180deg,rgba(91,108,247,.10),rgba(236,72,153,.045)),
+      var(--card2);
+    position:relative; overflow:hidden;
+  }
+  .ai::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:linear-gradient(180deg,var(--g1),var(--g2),var(--g3));
+  }
+  .ai h2{
+    font-size:12.5px; letter-spacing:1.8px; text-transform:uppercase; color:#b9a7ff;
+    margin-bottom:12px; display:flex; align-items:center; gap:9px; font-weight:700;
+  }
+  .ai p{font-size:15px; color:#d6d9e4; line-height:1.86}
+  .ai b{color:#fff}
+
+  section.block{margin-top:50px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:8px}
+  .sec-head h2{font-size:19px; font-weight:750; letter-spacing:-.2px}
+  .sec-head .cnt{font-size:12.5px; color:var(--dim2)}
+  .sec-note{font-size:13px; color:var(--dim2); margin-bottom:22px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(348px,1fr)); gap:16px}
+
+  .card{
+    border:1px solid var(--line); border-radius:15px; padding:20px 20px 18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.004)),var(--card);
+    transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    display:flex; flex-direction:column;
+  }
+  .card:hover{
+    transform:translateY(-3px); border-color:rgba(139,92,246,.42);
+    box-shadow:0 16px 40px -18px rgba(91,108,247,.55);
+  }
+  .card-top{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px}
+  .tag{
+    font-size:11px; padding:3px 9px; border-radius:6px; letter-spacing:.3px;
+    border:1px solid transparent; font-weight:600;
+  }
+  .tag-ind{color:#7fe3c9; background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.26)}
+  .tag-brand{color:#c4b5fd; background:rgba(139,92,246,.13); border-color:rgba(139,92,246,.28)}
+  .card h3{font-size:15.2px; line-height:1.52; font-weight:700; letter-spacing:-.1px; margin-bottom:10px}
+  .desc{font-size:13.2px; color:#a8b0c0; line-height:1.78; flex:1}
+  .desc b{color:#e9ecf4; font-weight:650}
+  .links{margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,255,255,.07); display:flex; flex-direction:column; gap:6px}
+  .links a{
+    color:#8B5CF6; text-decoration:none; font-size:12.4px; letter-spacing:.1px;
+    transition:color .18s ease; width:fit-content;
+  }
+  .links a:hover{color:#c4b5fd; text-decoration:underline}
+
+  .empty{
+    border:1px dashed rgba(255,255,255,.14); border-radius:15px; padding:26px 26px 8px;
+    background:rgba(255,255,255,.016);
+  }
+  .empty h3{font-size:14.4px; color:#c9cfdb; margin-bottom:8px}
+  .empty .lead{font-size:13.2px; color:var(--dim2); margin-bottom:16px}
+  .empty ul{list-style:none; display:grid; gap:9px; margin-bottom:18px}
+  .empty li{font-size:12.6px; color:#8d95a5; padding-left:14px; position:relative; line-height:1.7}
+  .empty li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:rgba(139,92,246,.55)}
+  .empty li b{color:#b8bfcd; font-weight:600}
+  .empty li span{display:block}
+
+  footer{
+    margin-top:64px; padding-top:22px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--dim2); display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+
+  .reveal{opacity:0; transform:translateY(16px)}
+  .reveal.in{opacity:1; transform:none; transition:opacity .62s cubic-bezier(.22,.61,.36,1), transform .62s cubic-bezier(.22,.61,.36,1)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px 56px}
+    .hero{padding:44px 0 24px}
+    .grid{grid-template-columns:1fr}
+    .ai{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>NGFW 情报台</div>
+    <div class="nav-meta">2026-12-02 · 星期三 · 北京时间</div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Daily Firewall Intelligence</div>
+    <h1>🛡️ 中国 NGFW 厂商日报</h1>
+    <p class="hero-sub">2026-12-02（星期三）· 只收下一代防火墙主航道：产品迭代、份额与价格、中标与门槛、设备自身漏洞</p>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>总条数</span></div>
+      <div class="stat"><b>0</b><span>厂商动态</span></div>
+      <div class="stat hl"><b>9</b><span>行业动态</span></div>
+      <div class="stat"><b>2</b><span>反拍单</span></div>
+    </div>
+  </header>
+
+  <div class="ai">
+    <h2>◆ AI 解读 · NGFW 竞争格局</h2>
+    <p>今天厂商侧继续空转——国内八家已连续第七个交易日没有防火墙新型号或固件更新，所有信息都沉在标书里。行业侧给出三条硬价差：反拍市场同一周两台万兆机的预算单价 <b>7.26 万 vs 20.2 万</b>，差 2.78 倍；山石在通化把同一 SG-6000 系列按内网/外网/专线拆成 <b>5.1 / 4.3 / 3.25 万</b>三档，档差 57%；电科 300 万包把防火墙和保密自监管、网络检查清除工具捆成一包，门槛全压在「非外资 + 双体系认证 + 保密承诺」上。对 NF 的直接含义是：这个月决定成败的不是吞吐，而是「你能不能进这个包」——军工科研院所要保密资质、运营商把 5 年特征库绑进设备价、县域医疗口一台网闸能比两台墙贵 31%。</p>
+  </div>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>🏭 厂 商 动 态</h2>
+      <span class="cnt">0 条 · 版块留空</span>
+    </div>
+    <p class="sec-note">按口径不以外产品线填补。以下为今日核查后剔除的「看起来像厂商动态」条目及理由：</p>
+    <div class="empty">
+      <h3>今日厂商版块为空（连续第 7 个交易日）</h3>
+      <p class="lead">国内八家在本窗口内均无防火墙新型号、新版本或固件发布；国际厂商本窗口动作全部落在 AI 网关、SASE、SSL VPN 与评估榜单，无一落在 NGFW 本体。</p>
+      <ul>
+        <li><b>阿里云云防火墙 Agentic 形态（12-01 生效）</b><span>11-29 已推同题（「11 月底改 Agentic 形态、升级后不可回退」），本次仅补充 AI Engine 四项能力与三档版本一致性，属同题不重推</span></li>
+<li><b>Fortinet FortiAIGate-as-a-Service / FortiAppSec Cloud / FortiSASE VPC SSE（12-02）</b><span>12-01 已按「三条均无 FortiGate 本体」剔除，本次为同一批 re:Invent 发布的多家外媒复述</span></li>
+<li><b>SonicWall SMA 1000 CVE-2026-102255（CVSS 10.0 预认证 SSRF）</b><span>SMA 为独立 SSL VPN 网关形态，非 NGFW 本体；同产品线 CVE-2026-83548/49 已于 11-28 剔除</span></li>
+<li><b>锐捷 RG-WALL 1600-Z 泰尔实验室实测（2.1/2.7/4.5Gbps）</b><span>11-21 起已推多次，本次为 C114/界面等转述站重复；测试发生在 10 月</span></li>
+<li><b>天融信 2026 深圳核博会「连续 26 年市占第一」</b><span>展会与品牌宣传口径，无产品线动作</span></li>
+<li><b>IDC《中国大模型应用防火墙技术评估》15 家厂商</b><span>大模型应用防火墙属独立形态围栏，11-22/11-27 已按同一口径剔除</span></li>
+<li><b>GeoServer 利用链 / PAN-OS Fragnesia / Check Point GT13</b><span>12-01 安全速报为已推内容的合集复述；GeoServer 属应用服务器非边界设备</span></li>
+<li><b>华为 USG9560/USG9580、海康 DS-SG100、FortiGate 200G</b><span>均为 B2B 商情页或经销商报价页，上架日期非产品发布日期</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>🏭 行 业 动 态</h2>
+      <span class="cnt">9 条</span>
+    </div>
+    <p class="sec-note">政府 / 医疗 / 教育 / 运营商 / 金融 / 军工科研院所——标的明确含防火墙，尽量给到型号 × 台数 × 单价</p>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">政府</span>
+          <span class="tag tag-brand">华为</span>
+        </div>
+        <h3>国家知识产权局专利审查协作北京中心 113.24 万：华为内外网双档墙，USG6615F 9.8 万 / USG6625F 11 万</h3>
+        <p class="desc">中央政采询价 DZXJ260916010095120，预算 116 万、成交 113.24 万（97.6%）落星舟有信（北京），全部投标人通过初审、代理费免收。内网防火墙 <b>USG6615F 2 台 @9.8 万</b>、外网防火墙 <b>USG6625F 2 台 @11 万</b>，四台墙合计 <b>41.6 万占 36.7%</b>，内外网按型号分档、单价差 12.2%。同包安恒日志审计 DAS-LOG-A1200-FU 2 台 @14.5 万、APT 监测 DAS-APT-G1500-HU 2 台 @21.32 万——一台 APT 监测比两台外网墙还贵。</p>
+        <div class="links">
+          <a href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202612/t20261201_27794662.htm" target="_blank" rel="noopener">中国政府采购网 · 成交公告 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">其他</span>
+          <span class="tag tag-brand">其他</span>
+        </div>
+        <h3>中国电科信息科学研究院 2 台墙捆 300 万包：门槛不在吞吐，在「非外资 + 双体系认证 + 保密承诺」</h3>
+        <p class="desc">GXTC-A1-02QF-261620083，11-28 发标、标书 500 元/包、<b>12-18 09:00 北京开标</b>。招标范围六类：<b>下一代防火墙 2 台</b>、日志审计 1 套、网络准入 1 套、保密自监管 1 套、网络检查与清除工具 1 套、导入导出操作终端 1 套，<b>整包最高投标限价 300 万</b>，超限直接否决，交货 1 个月、质保 3 年。资格条件全部前置：非外资独资/外资控股、2025 年度第三方审计报告、<b>质量管理体系 + 信息安全管理体系双认证</b>、保密承诺书（购标即需提交）、电科集团及本院子公司负面清单禁入、不接受联合体、转让或分包即废标。</p>
+        <div class="links">
+          <a href="https://www.gxxszb.com/Html/3488091.html" target="_blank" rel="noopener">招标采购投标服务平台 · 招标公告 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">医疗</span>
+          <span class="tag tag-brand">山石网科</span>
+        </div>
+        <h3>通化市传染病医院 46.6 万：山石同系列按位置拆三档墙，内网 5.1 万 / 外网 4.3 万 / 专线 3.25 万，档差 57%</h3>
+        <p class="desc">HY-JLZB-2026-107，吉林品信网络 46.6 万。三台墙全是 <b>SG-6000/V5.0 同系列</b>，只按部署位置拆型号：内网 A2700-CN <b>5.1 万</b>、外网 A2600-CN <b>4.3 万</b>、专线 A2000-CN <b>3.25 万</b>，墙合计 12.65 万占 27.1%，<b>最高档比最低档贵 57%</b>。同包安博通 AG-6000（A6426）上网行为 4.25 万、山石网闸 GAP-M600-AC-CN 5.13 万、HSA-4H 日志审计 5.17 万、天融信 TA-DB 数据库审计 5.26 万——墙不是这个包最贵的一项。</p>
+        <div class="links">
+          <a href="https://www.cfen.com.cn/zcgg/202612/t20261201_919464.html" target="_blank" rel="noopener">中国财经报网 · 成交结果公告 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">医疗</span>
+          <span class="tag tag-brand">H3C</span>
+        </div>
+        <h3>叶城县维吾尔医医院 42.11 万：H3C F1000-AI-35-G 两台 5.1 万/台，一台网闸 13.37 万反而比两台墙贵 31%</h3>
+        <p class="desc">QXJ(GK)2026-28号，华臻智慧（新疆）42.11 万 / 91.2 分。<b>出口防火墙 H3C SecPath F1000-AI-35-G 2 台 @5.1 万</b>（10.2 万占 24.2%）、核心交换机 S7506X-G 2 台 @8.77 万、<b>网闸 GAP2000-E40-G2 1 台 @13.37 万</b>、布线 1 万。项目名直接叫「网络物理隔离建设」——县域医院做内外网隔离时，钱先给网闸再给墙，这是南疆基层医疗口的典型预算结构。</p>
+        <div class="links">
+          <a href="https://ggzy.xinjiang.gov.cn/xinjiangggzy_new/jyxx/001004/001004005/20261201/11010000391899011.html" target="_blank" rel="noopener">新疆公共资源交易网 · 中标结果 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">教育</span>
+          <span class="tag tag-brand">天融信</span>
+        </div>
+        <h3>扬州职业技术大学 66.82 万只买一台出口墙：天融信中标，限价 68 万几乎没被压（折 1.7%）</h3>
+        <p class="desc">ZDSW20261105，江苏中数博瑞 66.82 万，<b>天融信 1 台、型号「详见投标文件」</b>；此前限价 68 万，<b>折让仅 1.7%</b>，代理费 2405.52 元（按 534 号文标准 24% 计取）。回溯 11-26 公示的招标条件：只买一台互联网出口墙、<b>明确不接受进口产品</b>、无特定资格要求、无保证金、标书 300 元、12-01 09:30 开标——门槛压到最低仍没打出价格战，说明「单台高配出口墙」在高校口是卖方市场。</p>
+        <div class="links">
+          <a href="https://www.yzpc.edu.cn/2026/1201/c389a76113/page.htm" target="_blank" rel="noopener">扬州职业技术大学 · 中标结果公告 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">运营商</span>
+          <span class="tag tag-brand">其他</span>
+        </div>
+        <h3>中国移动珠海政企 76.65 万：企业防火墙 2 台把 5 年特征库写进设备，三层 ≥3Gbps / 应用层 ≥700M</h3>
+        <p class="desc">不含税总价限价 <b>766,525.47 元</b>，不分标包、综合分第一中选、框架期一年。企业防火墙（新一代防火墙）2 台：8 千电（含 1 管理）+2 千光+2 万兆+1 USB，<b>三层 ≥3Gbps / 应用层 ≥700Mbps / 适用带宽 ≥480Mbps / 带机 ≥700 人 / 并发 ≥150 万 / 新建 ≥2 万</b>，<b>含 5 年 AV+IPS+ACG+URL 组合特征库与 5 年质保</b>。同包核心交换机 2 台（24 万兆 SFP+ + 6 QSFP28、2.56Tbps）、企业路由器 2 台、超融合 1 套（2 台，须支持飞腾/鲲鹏 ARM 与 x86 混合部署统一管理）、光纤交换机 1 台。</p>
+        <div class="links">
+          <a href="https://m.yfbzb.com/inviteBid/detail/20261201_652987937.html" target="_blank" rel="noopener">乙方宝 · 询比公告 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">金融</span>
+          <span class="tag tag-brand">H3C / 天融信</span>
+        </div>
+        <h3>反拍两单同日截止：人行深圳 H3C F1000-AI-75-G 7.26 万/台 vs 宁波海关 天融信 HG-X450 20.2 万/台，差 2.78 倍</h3>
+        <p class="desc">央行深圳分行（外汇局深圳分局）FP26112710070220：<b>H3C SecPath F1000-AI-75-G 2 台</b>，预算 14.52 万＝<b>7.26 万/台</b>，12-02 17:30 截止、30 日到货。宁波海关 FP26112610036120：<b>天融信 NGFW4000-UF(HG-X450)(万兆) NG-Y9422 2 台</b>，预算 40.4 万＝<b>20.2 万/台</b>，12-02 00:00 已截止、15 日到货。同为万兆档单机、同走央采反拍，预算单价差 <b>2.78 倍</b>；规则完全一致——有效报价不足三家自动废标、满三家最低价自动成交、成交后 72 小时不确认顺延第二名。（合并 2 源）</p>
+        <div class="links">
+          <a href="https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=829256" target="_blank" rel="noopener">中央政府采购网 · 人行深圳反拍 ↗</a><a href="https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=828342" target="_blank" rel="noopener">中央政府采购网 · 宁波海关反拍 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">其他</span>
+          <span class="tag tag-brand">安恒</span>
+        </div>
+        <h3>上海业务网基础设施 193.78 万：安恒明御墙 15 万，取证航母 66.4 万吃掉三分之一预算</h3>
+        <p class="desc">310115000261028145395-15392613，上海越钰 193.78 万 / 88.82 分。<b>防火墙 安恒明御 DAS-TGFW-A1280-FU 1 台 15 万（占 7.7%）</b>；同包天融信 TopVPN6000 综合安全网关 20.58 万、TopSentry3000 IDS 17 万、羚见集控系统 SEC6000 24 万 + 3 台探针各 6.2 万、<b>国投智能取证航母 FL-2000.V2S 66.4 万（34.3%，全包最贵）</b>、手机取证方舱 8.6 万、AI 取证分析工作站 16.8 万、奇安信天擎 U 盘管控 6.8 万。安全设备在这类包里是配套，取证与集控才是立项理由。</p>
+        <div class="links">
+          <a href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261201_27789090.htm" target="_blank" rel="noopener">中国政府采购网 · 中标结果 ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top">
+          <span class="tag tag-ind">政府</span>
+          <span class="tag tag-brand">其他</span>
+        </div>
+        <h3>公安部第一研究所 159.23 万：价格扣除后按 127.38 万评审，与合同价差 31.85 万</h3>
+        <p class="desc">2641STC44963「防火墙、带外管理交换机、接入/汇聚交换机等」竞争性谈判，北京众信鹏程 159.23 万，<b>型号、数量、单价全部「详见附件」</b>，代理费 1.506 万（1980 号文下浮 30%）。关键在补充事宜：落实政府采购政策后<b>评审报价 127.38 万＝成交价 ×80%</b>，即 20% 价格扣除全额用于评分——<b>合同价与评审价差 31.85 万，这个差额就是本次排名的实际杠杆</b>。对照 11-24 公示的 162.5 万预算与「2 台 20G 网络层 / 全威胁 1G」参数，成交仅折 2%。</p>
+        <div class="links">
+          <a href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202612/t20261201_27792282.htm" target="_blank" rel="noopener">中国政府采购网 · 成交公告 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span>数据来源：中国政府采购网、中央政府采购网、各地公共资源交易平台、中国财经报网 · 每条附原链接</span>
+    <span>生成于 2026-12-02 09:00 · 内容范围严格限定 NGFW 主航道</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en, i){
+      if(en.isIntersecting){
+        var el = en.target;
+        setTimeout(function(){ el.classList.add('in'); }, (i % 6) * 55);
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
