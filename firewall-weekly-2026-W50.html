@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防火墙竞品情报周报 · NGFW WEEKLY · 2026-W50</title>
+<style>
+:root{
+  --bg:#0B0E14; --surface:#121722; --surface2:#181F2C; --line:#232B3C;
+  --text:#E6EAF2; --dim:#8B95A8; --dim2:#5F6B80;
+  --blue:#4D7CFE; --red:#F2554D; --amber:#F5A524; --green:#2DBE8D; --purple:#9B6DFF; --cyan:#25C2D8;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); line-height:1.72;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+.wrap{display:flex;max-width:1400px;margin:0 auto}
+/* 左侧导航 */
+.side{
+  width:220px;flex:0 0 220px;position:sticky;top:0;height:100vh;
+  padding:32px 0 32px 24px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px;overflow-y:auto;
+}
+.side-t{font-size:11px;letter-spacing:.14em;color:var(--dim2);margin-bottom:14px;text-transform:uppercase}
+.side a{
+  color:var(--dim);font-size:13.5px;padding:7px 10px;border-radius:7px;border-left:2px solid transparent;
+  transition:.15s;display:block
+}
+.side a:hover{color:var(--text);background:var(--surface2)}
+.side a.on{color:var(--blue);background:#4D7CFE14;border-left-color:var(--blue)}
+.side .badge{margin-top:auto;font-size:11px;color:var(--dim2);padding:12px 10px;border-top:1px solid var(--line);line-height:1.6}
+/* 主体 */
+.main{flex:1;min-width:0;padding:0 44px 100px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.hero .kicker{font-size:12px;letter-spacing:.2em;color:var(--blue);margin-bottom:18px}
+.hero h1{font-size:42px;line-height:1.22;letter-spacing:-1.2px;font-weight:800;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{color:var(--dim);font-size:15.5px;max-width:820px}
+.hero .meta{margin-top:22px;font-size:12.5px;color:var(--dim2);display:flex;gap:22px;flex-wrap:wrap}
+.hero .meta b{color:var(--dim);font-weight:600}
+/* 章节 */
+section{margin-bottom:64px;scroll-margin-top:24px}
+h2.sec{
+  font-size:25px;font-weight:700;letter-spacing:-.4px;margin-bottom:8px;
+  display:flex;align-items:baseline;gap:12px
+}
+h2.sec .no{
+  font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.08em;
+  padding:2px 8px;border:1px solid #4D7CFE44;border-radius:5px;background:#4D7CFE12
+}
+.sec-sub{color:var(--dim);font-size:14px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;font-weight:650;margin:32px 0 14px;color:#fff}
+h3 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-right:9px;vertical-align:3px}
+h4{font-size:14.5px;font-weight:650;margin:20px 0 8px;color:#D8DEEA}
+p{margin-bottom:14px;color:#C9D1E0}
+p b,li b{color:#fff;font-weight:650}
+p .hl{color:var(--amber);font-weight:650}
+.dim{color:var(--dim)}
+/* 卡片 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card .ck{font-size:11px;letter-spacing:.1em;color:var(--dim2);margin-bottom:8px}
+.card .cv{font-size:27px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.card .cv small{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px;letter-spacing:0}
+.card .cd{font-size:12.5px;color:var(--dim);margin-top:6px}
+.card.red .cv{color:var(--red)} .card.blue .cv{color:var(--blue)}
+.card.amber .cv{color:var(--amber)} .card.green .cv{color:var(--green)}
+.card.purple .cv{color:var(--purple)}
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+th{
+  text-align:left;padding:10px 12px;font-size:11.5px;letter-spacing:.06em;color:var(--dim2);
+  border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap
+}
+td{padding:11px 12px;border-bottom:1px solid #1B2231;vertical-align:top;color:#C2CBDC}
+tr:hover td{background:#161D29}
+td.k{color:#fff;font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.t-red{background:#F2554D1A;color:#FF8078;border:1px solid #F2554D33}
+.t-blue{background:#4D7CFE1A;color:#7EA0FF;border:1px solid #4D7CFE33}
+.t-amber{background:#F5A5241A;color:#FFC55C;border:1px solid #F5A52433}
+.t-green{background:#2DBE8D1A;color:#4FD9A8;border:1px solid #2DBE8D33}
+.t-purple{background:#9B6DFF1A;color:#B693FF;border:1px solid #9B6DFF33}
+.t-gray{background:#8B95A814;color:#9AA5B8;border:1px solid #8B95A82B}
+/* 条形图 */
+.bars{margin:20px 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:13px}
+.bar .lb{width:96px;flex:0 0 96px;color:#D5DCEA;text-align:right;font-weight:600}
+.bar .tr{flex:1;height:22px;background:#161D29;border-radius:4px;overflow:hidden;position:relative;display:flex}
+.bar .fl{height:100%;border-radius:4px 0 0 4px;transition:.3s}
+.bar .fl.a{background:linear-gradient(90deg,#4D7CFE,#6E93FF)}
+.bar .fl.b{background:linear-gradient(90deg,#9B6DFF,#B693FF)}
+.bar .fl.c{background:linear-gradient(90deg,#F5A524,#FFC55C)}
+.bar .fl.d{background:linear-gradient(90deg,#2DBE8D,#4FD9A8)}
+.bar .fl.e{background:linear-gradient(90deg,#F2554D,#FF8078)}
+.bar .vl{width:44px;flex:0 0 44px;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;font-size:12.5px}
+/* 堆叠 */
+.stack{display:flex;height:20px;border-radius:4px;overflow:hidden;background:#161D29;flex:1}
+.stack span{height:100%;display:block}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:14px 0 0}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+/* 时间线 */
+.tl{position:relative;padding-left:26px;margin:22px 0}
+.tl:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:18px}
+.tl .ev:before{
+  content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--blue)
+}
+.tl .ev.warn:before{border-color:var(--red)}
+.tl .ev.ok:before{border-color:var(--green)}
+.tl .d{font-size:11.5px;color:var(--dim2);letter-spacing:.04em;margin-bottom:2px}
+.tl .h{font-size:14px;color:#fff;font-weight:600;margin-bottom:3px}
+.tl .b{font-size:13px;color:var(--dim);line-height:1.65}
+/* 引述块 */
+.quote{
+  background:linear-gradient(90deg,#4D7CFE10,transparent);border-left:2px solid var(--blue);
+  padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:13.8px;color:#C9D1E0
+}
+.quote b{color:#fff}
+.callout{
+  background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--amber);
+  border-radius:0 8px 8px 0;padding:16px 20px;margin:18px 0;font-size:13.8px
+}
+.note{font-size:12.5px;color:var(--dim2);margin-top:10px;line-height:1.65}
+/* 结论列表 */
+.find{display:grid;gap:12px;margin:22px 0}
+.find .it{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.find .n{
+  flex:0 0 26px;height:26px;border-radius:6px;background:#4D7CFE1A;color:var(--blue);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px
+}
+.find .tx{font-size:13.8px;color:#C9D1E0;line-height:1.7}
+.find .tx b{color:#fff}
+/* 能力矩阵 */
+.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin:20px 0}
+.matrix th{position:sticky;top:0;background:#0E1420;z-index:2}
+.matrix td,.matrix th{padding:9px 10px;border-bottom:1px solid #1B2231;text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left;color:#fff;font-weight:600;white-space:nowrap}
+.matrix .y{color:var(--green);font-weight:700}
+.matrix .n{color:#3A4356}
+.matrix .p{color:var(--amber);font-weight:700}
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:12.5px;color:var(--dim2);line-height:1.9}
+@media (max-width:1100px){
+  .side{display:none} .main{padding:0 20px 60px}
+  .grid,.grid.g3,.grid.g4{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+}
+
+
+/* 主题色覆盖 */
+.side a.on{color:#4D7CFE;background:#4D7CFE14;border-left-color:#4D7CFE}
+h2.sec .no{color:#4D7CFE;border:1px solid #4D7CFE44;background:#4D7CFE12}
+h3 .dot{background:#4D7CFE}
+.quote{background:linear-gradient(90deg,#4D7CFE14,transparent);border-left:2px solid #4D7CFE}
+.find .n{background:#4D7CFE14;color:#4D7CFE}
+.tl .ev:before{border-color:#4D7CFE}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side">
+  <div class="side-t">目录</div>
+  <a href="#top" class="on">封面</a>
+  <a href="#s1">区间概览</a>
+  <a href="#s2">声量与结构</a>
+  <a href="#s3">产品与动作</a>
+  <a href="#s4">对NF判断</a>
+  <div class="badge">
+    自动生成
+  </div>
+</nav>
+<main class="main" id="top">
+<header class="hero">
+  <div class="kicker">NGFW WEEKLY · 2026-W50</div>
+  <h1>防火墙竞品情报<em>周报</em></h1>
+  <p class="lead">11-30 至 12-04，47 条。国内八家主力厂商连续第 9 个交易日没有一台新墙发布，而采购侧却把「防火墙」改成了六个不同的名字：AI 应用安全防火墙、智算中心防火墙、安全值守一体机、安全网关、服务器区域墙、机房墙。供给静默与需求变形，同时发生在这一周。</p>
+  <div class="meta">
+    <span>区间 <b>2026-11-30~12-04</b></span>
+    <span>条目 <b>47</b></span>
+    <span>覆盖 <b>5/7 天</b></span>
+    <span>周期 <b>周报</b></span>
+  </div>
+</header>
+<section id="s1">
+<h2 class="sec"><span class="no">01</span>区间概览</h2>
+<p class="sec-sub">2026-11-30 至 2026-12-04 · 47 条 · 覆盖 5 天 · 中标采购仍是绝对主力，但产品供给端已连续第 9 个交易日静默</p>
+
+<div class="grid g4">
+  <div class="card blue"><div class="ck">区间条目</div><div class="cv">47<small>条</small></div><div class="cd">日均 9.4 条 · 较上周日均 10.1 降 6.9%</div></div>
+  <div class="card amber"><div class="ck">覆盖天数</div><div class="cv">5<small>/7 天</small></div><div class="cd">覆盖率 71.4% · 缺 12-05、12-06 周末</div></div>
+  <div class="card green"><div class="ck">单价中位</div><div class="cv">8.4<small>万元</small></div><div class="cd">样本 35 · 较上周 7.43 万升 13.1%</div></div>
+  <div class="card red"><div class="ck">单价极差</div><div class="cv">513.7<small>倍</small></div><div class="cd">0.5 万 ↔ 256.86 万</div></div>
+</div>
+
+<div class="callout">
+<b>数据完整性说明：</b>本期日报覆盖 11-30 至 12-04 共 5 天，<b>12-05（周六）、12-06（周日）无日报产出</b>，覆盖率 71.4%，高于 50% 阈值，正常推送；但<b>日均口径可比、总量口径不与上周 7 天直接横比</b>。本周条目 47 条，上周同口径为 71 条 / 7 天 —— 按日均折算仅差 6.9%，属正常波动，非断崖。
+</div>
+
+<h3><span class="dot"></span>每日条目分布</h3>
+<div class="bars">
+  <div class="bar"><div class="lb">11-30 一</div><div class="tr"><div class="fl a" style="width:64%"></div></div><div class="vl">9</div></div>
+  <div class="bar"><div class="lb">12-01 二</div><div class="tr"><div class="fl a" style="width:71%"></div></div><div class="vl">10</div></div>
+  <div class="bar"><div class="lb">12-02 三</div><div class="tr"><div class="fl a" style="width:71%"></div></div><div class="vl">10</div></div>
+  <div class="bar"><div class="lb">12-03 四</div><div class="tr"><div class="fl a" style="width:57%"></div></div><div class="vl">8</div></div>
+  <div class="bar"><div class="lb">12-04 五</div><div class="tr"><div class="fl a" style="width:71%"></div></div><div class="vl">10</div></div>
+  <div class="bar"><div class="lb">12-05 六</div><div class="tr"><div class="fl" style="width:0%"></div></div><div class="vl">—</div></div>
+  <div class="bar"><div class="lb">12-06 日</div><div class="tr"><div class="fl" style="width:0%"></div></div><div class="vl">—</div></div>
+</div>
+<p class="note">五天产出高度均匀（8–10 条），无单日异常峰值，说明本期是常态周而非事件驱动周。</p>
+</section>
+
+<section id="s2">
+<h2 class="sec"><span class="no">02</span>竞品声量与动作结构</h2>
+<p class="sec-sub">深信服领跑但结构已变：中标与产品发布的比例从 1.74 倍收窄到 1.24 倍，供给端开始让位于需求端</p>
+
+<h3><span class="dot"></span>厂商声量（事件口径，一条可计入多个动作类型）</h3>
+<div class="bars">
+  <div class="bar"><div class="lb">深信服</div><div class="tr"><div class="fl a" style="width:100%"></div></div><div class="vl">11</div></div>
+  <div class="bar"><div class="lb">山石网科</div><div class="tr"><div class="fl a" style="width:73%"></div></div><div class="vl">8</div></div>
+  <div class="bar"><div class="lb">天融信</div><div class="tr"><div class="fl a" style="width:73%"></div></div><div class="vl">8</div></div>
+  <div class="bar"><div class="lb">华为</div><div class="tr"><div class="fl a" style="width:64%"></div></div><div class="vl">7</div></div>
+  <div class="bar"><div class="lb">中国移动</div><div class="tr"><div class="fl b" style="width:55%"></div></div><div class="vl">6</div></div>
+  <div class="bar"><div class="lb">新华三</div><div class="tr"><div class="fl a" style="width:45%"></div></div><div class="vl">5</div></div>
+  <div class="bar"><div class="lb">锐捷</div><div class="tr"><div class="fl a" style="width:36%"></div></div><div class="vl">4</div></div>
+</div>
+<p class="note">紫色为中国移动 —— 运营商以集成商身份出现 6 次（土左旗医院 170 万、东莞公安视频、山东省检察机关 487.6 万、天津城管 134.7 万等），是本期最大的"看不见的渠道"。</p>
+
+<h3><span class="dot"></span>动作类型结构</h3>
+<div class="grid">
+  <div>
+    <div class="bar"><div class="lb">中标采购</div><div class="tr"><div class="stack"><span style="width:100%;background:linear-gradient(90deg,#4D7CFE,#6E93FF)"></span></div></div><div class="vl">36</div></div>
+    <div class="bar"><div class="lb">产品发布</div><div class="tr"><div class="stack"><span style="width:81%;background:linear-gradient(90deg,#9B6DFF,#B693FF)"></span></div></div><div class="vl">29</div></div>
+    <div class="bar"><div class="lb">评测荣誉</div><div class="tr"><div class="stack"><span style="width:50%;background:linear-gradient(90deg,#F5A524,#FFC55C)"></span></div></div><div class="vl">18</div></div>
+    <div class="bar"><div class="lb">生态合作</div><div class="tr"><div class="stack"><span style="width:33%;background:linear-gradient(90deg,#25C2D8,#5FD8E8)"></span></div></div><div class="vl">12</div></div>
+    <div class="bar"><div class="lb">标准合规</div><div class="tr"><div class="stack"><span style="width:17%;background:linear-gradient(90deg,#2DBE8D,#4FD9A8)"></span></div></div><div class="vl">6</div></div>
+    <div class="bar"><div class="lb">漏洞事件</div><div class="tr"><div class="stack"><span style="width:14%;background:linear-gradient(90deg,#F2554D,#FF8078)"></span></div></div><div class="vl">5</div></div>
+    <div class="bar"><div class="lb">资本动作</div><div class="tr"><div class="stack"><span style="width:6%;background:#5F6B80"></span></div></div><div class="vl">2</div></div>
+    <div class="bar"><div class="lb">财报经营</div><div class="tr"><div class="stack"><span style="width:0%;background:#3A4356"></span></div></div><div class="vl">0</div></div>
+  </div>
+  <div class="quote" style="margin:0">
+    <b>一句话结构性判断：</b>本期是「供给端静默 × 需求端场景化」的剪刀差 —— 中标 36 条对产品发布 29 条，比值 <b>1.24 倍</b>，较上周 1.74 倍、W47 1.82 倍连续两期收窄。而 29 条「产品发布」里，国内八家厂商的具名版本发布数为 <b>0</b> —— 全部来自国际云厂商的云原生能力（AWS Network Firewall 自动化网关模式、FortiAIGate-as-a-Service、阿里云 Agentic 防火墙），以及国内采购侧的「场景化立项」。<b>不是新品少了，是新品不再以「新一代防火墙 X 型号」的形式出现。</b>
+  </div>
+</div>
+
+<h3><span class="dot"></span>行业分布</h3>
+<div class="bars">
+  <div class="bar"><div class="lb">教育</div><div class="tr"><div class="fl a" style="width:100%"></div></div><div class="vl">9</div></div>
+  <div class="bar"><div class="lb">政府</div><div class="tr"><div class="fl a" style="width:89%"></div></div><div class="vl">8</div></div>
+  <div class="bar"><div class="lb">医疗</div><div class="tr"><div class="fl a" style="width:44%"></div></div><div class="vl">4</div></div>
+  <div class="bar"><div class="lb">军队</div><div class="tr"><div class="fl c" style="width:22%"></div></div><div class="vl">2</div></div>
+  <div class="bar"><div class="lb">制造</div><div class="tr"><div class="fl d" style="width:11%"></div></div><div class="vl">1</div></div>
+  <div class="bar"><div class="lb">运营商</div><div class="tr"><div class="fl d" style="width:11%"></div></div><div class="vl">1</div></div>
+  <div class="bar"><div class="lb">金融</div><div class="tr"><div class="fl d" style="width:11%"></div></div><div class="vl">1</div></div>
+</div>
+<p><b>教育首次超过政府成为第一大买方（9 : 8）</b>，且清一色是大包：陕西理工 256.86 万、移动重庆电讯职院 458 万、云南文化艺术职院 196.8 万、上海海事智算中心 58.5 万。高校正在同时承受三件事 —— 智算中心建设、智慧校园二期、职院 ICT 集采 —— 三者都需要墙，但立项名目各不相同。</p>
+</section>
+
+<section id="s3">
+<h2 class="sec"><span class="no">03</span>产品与动作</h2>
+<p class="sec-sub">本期真正的新东西分两类：国际云厂商把防火墙「挪位置」，国内采购方把防火墙「换名目」</p>
+
+<h3><span class="dot"></span>一、国际厂商：防火墙的部署位置在被重新定义</h3>
+<table style="table-layout:fixed">
+<colgroup><col style="width:16%"><col style="width:46%"><col style="width:38%"></colgroup>
+<thead><tr><th>厂商 / 产品</th><th>动作与关键指标</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td class="k">AWS<br>Network Firewall</td><td>「automated internet firewall mode」公开预览（11-21 发布、11-24 官方博客详解）。防火墙从「子网 + 端点」搬到 <b>每个 VPC 的 internet gateway 上</b>，单 AZ <b>100Gbps</b>，内置 NAT，一条 0.0.0.0/0 路由即可。</td><td>不再是新硬件，而是把「墙」下沉为网络基础设施的默认属性 —— 这正是国内硬件墙最怕的替代路径。</td></tr>
+<tr><td class="k">Fortinet<br>FortiAIGate</td><td>11-30 re:Invent 上推出 <b>FortiAIGate-as-a-Service</b>：35 类敏感数据外泄防护、<b>50+ 条一键合规策略</b>、按组织/工作区/项目/用户<b>四级花费上限</b>。自托管版计划 2027 年跟进。</td><td>Fortinet 把 NGFW 的「策略引擎」抽象出来做 AI 网关，等于用同一套策略资产吃两个市场。</td></tr>
+<tr><td class="k">SonicWall</td><td>2 条产品发布，均落在云侧管理与订阅形态，非 NGFW 本体。</td><td>中小型企业线的厂商也在往「订阅 + 云管」迁移。</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>二、需求侧：墙的立项名目在系统性改变（本期最强信号）</h3>
+<p>本期至少 <b>6 例</b>采购把防火墙不叫「防火墙」，而是按场景单独命名并单独定价。这是比任何新品都更值得产品经理记下的变化。</p>
+<table style="table-layout:fixed">
+<colgroup><col style="width:26%"><col style="width:20%"><col style="width:22%"><col style="width:32%"></colgroup>
+<thead><tr><th>项目</th><th>场景化名目</th><th>金额 / 型号</th><th>信号</th></tr></thead>
+<tbody>
+<tr><td class="k">鄂尔多斯电化教育馆</td><td><b>「AI 应用安全防火墙」</b>（单独立项）</td><td>预算 60 万 · 12-04 开标<br>品目挂「支撑软件」</td><td><b>全国首例把 AI 应用安全防火墙当项目名发标</b>。品目不是硬件，意味着可按软件/服务定价，脱离硬件均价锚。</td></tr>
+<tr><td class="k">上海海事大学</td><td><b>「智算中心防火墙」</b></td><td>58.5 万 · 两候选人差 1.7%<br>7 个日历日供货</td><td>本月第三例把 AIDC 场景从「网络安全设备」里拆出来单独立项。</td></tr>
+<tr><td class="k">云南文化艺术职院</td><td><b>「安全值守一体机」</b></td><td>深信服 AF-1000-FH2150B<br>单台 55.23 万（占 28.1%）</td><td>墙 + 值守服务打包，单价被服务抬高到 55 万级。</td></tr>
+<tr><td class="k">土默特左旗人民医院</td><td><b>「安全网关」</b></td><td>深信服 AF-1000-L1600-SK<br>单套 2.4 万</td><td>借「网关」名目进入医共体包，避开防火墙品目比价。</td></tr>
+<tr><td class="k">大理州住房公积金</td><td><b>「下一代防火墙-服务器区域」</b></td><td>深信服 AF-1000-L2100<br>2 台 @7.23 万</td><td>按「区域」而非「型号」立品，直接对应东西向防护。</td></tr>
+<tr><td class="k">移动重庆电讯职院</td><td><b>「机房墙」</b></td><td>数据中心防火墙限价 16 万<br>零信任 14.96 万、行为管理 15 万</td><td>机房墙与零信任、行为管理<b>几乎等价</b> —— 墙被拉进同一价格带比较。</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>三、门槛在换：从「吞吐」转向「资质与认证」</h3>
+<table style="table-layout:fixed">
+<colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<thead><tr><th>项目</th><th>写死的门槛</th><th>性质</th></tr></thead>
+<tbody>
+<tr><td class="k">央行清算总中心<br>（4 台，12-01 征集）</td><td>单台整机吞吐 <b>≥50Gbps</b>、最大并发 <b>≥1600 万</b>、冗余电源+风扇、<b>写死「国产化芯片」</b>、IPv4/IPv6 双栈</td><td><span class="tag t-red">技术 + 供应链</span> 性能门槛与国产化绑定，二者缺一不可。</td></tr>
+<tr><td class="k">中国电科信息科学研究院<br>（整包 300 万）</td><td><b>非外资独资/控股</b> + 质量管理体系 + 双体系认证 + <b>保密承诺</b>；超限价直接否决</td><td><span class="tag t-amber">资质</span> 门槛不在吞吐，在「谁能投标」。</td></tr>
+<tr><td class="k">西南证券<br>（云网边界墙 50 万）</td><td>所投产品原厂<b>「曾入选 Gartner 网络防火墙魔力象限」</b> + 2023 年起金融行业案例 ≥1 个</td><td><span class="tag t-blue">品牌背书</span> 把第三方榜单写成资格条款，中小厂商直接出局。</td></tr>
+<tr><td class="k">清华一附院<br>（4.86 万/台）</td><td><b>「支持自然语言多轮对话做状态分析、策略分析、威胁分析」</b> + <b>识别 11 家厂商终端</b></td><td><span class="tag t-purple">AI 运维</span> AI 运维从加分项变硬指标，且要求在 4.86 万的单台上实现。</td></tr>
+<tr><td class="k">绵阳涪城疾控<br>（预算 4 万）</td><td>网络层 ≥10Gbps / 应用层 ≥5.5Gbps、<b>出厂原装双冗余电源（不接受后期加装）</b>、禁 OEM</td><td><span class="tag t-gray">配置刚性</span> 4 万预算要求 10G 级 + 双冗余，逼近成本线。</td></tr>
+</tbody>
+</table>
+
+<h3><span class="dot"></span>四、价格信号：墙在整包里的占比持续被压缩</h3>
+<table style="table-layout:fixed">
+<colgroup><col style="width:30%"><col style="width:24%"><col style="width:46%"></colgroup>
+<thead><tr><th>整包</th><th>墙 / 整包</th><th>同包参照物</th></tr></thead>
+<tbody>
+<tr><td class="k">芮城县公安局视频专网 165.76 万</td><td class="num">7.6%</td><td>视频交换前置/后置各 15.66 万、单向隔离光闸 2 台 @15.65 万 —— <b>视频类吃掉 57%</b></td></tr>
+<tr><td class="k">军队 330 万打包</td><td class="num">7.3%</td><td>防火墙 3 台 @8 万列核心产品，但服务器 140.4 万、存储 105 万才是大头</td></tr>
+<tr><td class="k">大理州住房公积金 95.13 万</td><td class="num">15.2%</td><td>两台 AF-1000-L2100 合计 14.45 万</td></tr>
+<tr><td class="k">通化市传染病医院 46.6 万</td><td class="num">27.1%</td><td>山石同系列三档（内网 5.1 万 / 外网 4.3 万 / 专线 3.25 万），档差 57%</td></tr>
+<tr><td class="k">市场监管总局召回中心 52 万</td><td class="num">15.0%</td><td><b>防火墙 7.8 万 &lt; 同包 WAF 8.1 万</b> —— 墙比 WAF 便宜</td></tr>
+<tr><td class="k">叶城县维吾尔医医院 42.11 万</td><td class="num">24.2%</td><td><b>网闸 1 台 13.37 万 &gt; 两台墙 10.2 万（高 31%）</b></td></tr>
+</tbody>
+</table>
+<p class="note">上表六例共同指向一件事：墙正在从「整包主角」退化为「必要配件」。唯一例外是山东检察机关 487.6 万包里天融信 NGFW4000-UF(HG-A80) 万兆 2 台混在「交换设备」品目 —— 连品目都换了。</p>
+
+<h3><span class="dot"></span>五、弃标与流标：供给侧开始不愿意做低价单</h3>
+<div class="tl">
+  <div class="ev warn">
+    <div class="d">2026-12-04 公告</div>
+    <div class="h">广东北江监狱：5.5 万成交后中标人书面弃标，废标重采</div>
+    <div class="b">原成交深信服 AF-1000-L1600B-5H 1 台，预算 6.5 万、成交 <b>5.4985 万</b>，4 家密封报价极差仅 9993 元。中标方广州鸿德 11-26 提交自愿放弃中标资格申请，12-03 公告取消资格、作废标处理。</div>
+  </div>
+  <div class="ev warn">
+    <div class="d">2026-11-30 公告</div>
+    <div class="h">市场监管总局召回中心：原成交人拒签合同，项目重新采购</div>
+    <div class="b">预算 90 万、成交 52 万。初审栏原文写明「因本项目为原成交人拒绝签订政府采购合同而重新开展的采购活动，你公司作为原成交人响应无效」。<b>询价低价中标后弃标，在中央采购里已会直接导致重招</b>。</div>
+  </div>
+</div>
+
+<h3><span class="dot"></span>六、绿盟自身：本期唯一高价值命中</h3>
+<div class="quote">
+山西卫生健康职业学院 158.9 万（1499002026AGK03797，11-30 18:00 结果公告），中标 山西并州网络科技 89.77 分。三项主要标的：超融合扩容云宏 CNware WinStack V9.4 1 套 127.6 万、<b>下一代防火墙 绿盟 NFNX5-HHC6000（万兆）1 台 25.6 万</b>、日志审计 绿盟 LASNX3-H 系列。<b>这 25.6 万是全日最贵的一台墙</b>，且以万兆型号进入教育口 —— 与"教育口只买便宜墙"的通常印象相反。
+</div>
+</section>
+
+<section id="s4">
+<h2 class="sec"><span class="no">04</span>对 NF 的判断</h2>
+<p class="sec-sub">五条，按证据强度排序；每条标注可复用的证据</p>
+
+<div class="find">
+  <div class="it"><div class="n">1</div><div class="tx"><b>国内 NGFW 供给端进入「静默期」，且这是趋势不是偶发。</b>本期 11-30 至 12-04 连续 5 个交易日厂商版块为空，日报自述已累计至<b>连续第 9 个交易日</b>无国内八家具名型号/固件发布；上周 W48 已连续两周零发布。<b>结论：竞品不靠新品打市场，靠存量型号 + 场景包装 + 资质卡位。</b>反过来，NF 的版本发布窗口是当前稀缺的注意力资源 —— 建议在 12 月把 R06F04 的发布节奏与竞品静默期对齐，做「唯一发声者」。<span class="tag t-green">证据强</span></div></div>
+
+  <div class="it"><div class="n">2</div><div class="tx"><b>采购方已按「场景」立项，场景名直接决定预算位置与限价。</b>鄂尔多斯「AI 应用安全防火墙」单独立项 60 万、品目挂<b>支撑软件</b>（不是硬件），是全国首例；上海海事「智算中心防火墙」58.5 万；云南艺术「安全值守一体机」55.23 万。<b>结论：AIDC/AI 场景的墙可以脱离「网络安全设备」的均价锚，拿到 2–5 倍预算。</b>NF 应把 AIDC 与 AI 应用防护做成<b>独立 SKU + 独立话术 + 独立报价表</b>，而不是塞进 NGFW 型号表里。<span class="tag t-amber">证据中强</span> 仅 1 例 AI 专项，但 6 例场景化立项方向一致。</div></div>
+
+  <div class="it"><div class="n">3</div><div class="tx"><b>资质门槛正在替代吞吐门槛成为胜负手。</b>四个包写死了四类不同门槛：央行清算总中心（国产化芯片 + ≥50Gbps/1600 万并发）、中国电科（非外资 + 双体系认证 + 保密承诺）、西南证券（<b>原厂曾入选 Gartner NGFW 魔力象限</b>）、清华一附院（AI 多轮对话运维 + 识别 11 家终端）。<b>结论：NF 需要按标包类型预置四套「资质话术包」，并在报价前先做资格预判，而不是拿到标书再算价。</b>尤其「Gartner 入选史」这类条款，绿盟有连续三届 Forrester 与 Gartner 记录，是可直接兑现的差异点。<span class="tag t-green">证据强</span></div></div>
+
+  <div class="it"><div class="n">4</div><div class="tx"><b>价格带已断成两截，中间价位最危险。</b>单价中位回升 13.1% 至 8.4 万，但极差达 <b>513.7 倍</b>（0.5 万 ↔ 256.86 万）。低端是 4 万预算要 10G + 双冗余的疾控单（逼近成本线、已出现弃标），高端是 25.6 万的绿盟万兆 / 256.86 万的陕西理工大包。<b>结论：中间 10–20 万区间的标准化墙最容易被「场景化名目 + 服务打包」绕过，应主动放弃该段价格战，把资源压到核心墙（≥20 万）与场景墙（AI/智算）。</b><span class="tag t-blue">证据中</span></div></div>
+
+  <div class="it"><div class="n">5</div><div class="tx"><b>「以墙带包」的模式已失效，必须改成「以场景带墙」。</b>六个整包里墙的占比：芮城 7.6%、军队 7.3%、大理 15.2%、市场监管总局 15.0%、叶城 24.2%、通化 27.1%。同包参照物是视频光闸（57%）、服务器存储（74%）、WAF（比墙贵）、网闸（比两台墙贵 31%）。<b>结论：客户预算表里「墙」的权重在系统性下降，NF 若仍以「墙为核心产品」做方案，会在整包议价中持续被压。应改为以 AI 应用防护 / 智算边界为方案主体，把墙作为其中的执行组件。</b><span class="tag t-green">证据强</span></div></div>
+</div>
+
+<div class="callout">
+<b>下期观察点：</b>① 国内厂商静默是否突破第 10 个交易日（若突破，需在报告中明确这是「行业级供给节奏变化」而非新闻缺失）；② 12-09 中海油工控防火墙专有协议开标（五档 SKU，含两档信创，验产线与贴片机）；③ 12-18 中国电科 300 万包开标，看非外资条款是否真的筛掉了外资品牌；④ 鄂尔多斯 60 万 AI 应用安全防火墙 12-04 开标结果 —— 首个 AI 专项标的成交价将成为该品类的定价基准。
+</div>
+</section>
+
+<footer>
+数据源：5 期防火墙厂商日报（11-30 至 12-04）· 47 条 · 12-05/12-06 周末无日报，覆盖率 71.4%。所有金额单位为人民币，来自采购公告原文；厂商宣称指标已标注「厂商口径」。本报告由自动化任务生成，仅供内部参考。
+</footer>
+</main>
+</div>
+<script>
+const links=[...document.querySelectorAll('.side a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('on'));
+      const t=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+      if(t)t.classList.add('on');
+    }
+  });
+},{rootMargin:'-15% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
