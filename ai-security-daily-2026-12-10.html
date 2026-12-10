@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 安全日报 · 2026-12-10</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --line:#1f2937; --line2:#26334a;
+  --txt:#e5e7eb; --txt2:#9ca3af; --txt3:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; letter-spacing:.01em;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(91,108,247,.16),transparent 62%),
+                   radial-gradient(800px 460px at 88% 2%,rgba(236,72,153,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+.hero{padding:66px 0 34px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#c7d2fe;background:rgba(91,108,247,.12);
+  border:1px solid rgba(139,92,246,.34);border-radius:999px;
+  padding:6px 15px;margin-bottom:20px;
+}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--g3);display:block;
+  box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.hero .date{color:var(--txt2);font-size:15px}
+.hero .date b{color:var(--txt);font-weight:600}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{
+  min-width:132px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,24,39,.95),rgba(17,24,39,.6));
+  border:1px solid var(--line);
+}
+.stat .n{font-size:27px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1),var(--g3));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.25}
+.stat .l{font-size:12.5px;color:var(--txt2);margin-top:2px}
+
+.overview{
+  margin:34px 0 8px;padding:26px 28px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(91,108,247,.13),rgba(139,92,246,.07) 45%,rgba(236,72,153,.07));
+  border:1px solid var(--line2);
+}
+.overview h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.overview h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--g2);
+  box-shadow:0 0 12px rgba(139,92,246,.9)}
+.overview p{color:#d1d5db;font-size:15px}
+.overview b{color:#fff;font-weight:600}
+
+.sec{margin-top:56px}
+.sec-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-icon{font-size:22px}
+.count{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.14);
+  border:1px solid rgba(91,108,247,.3);border-radius:999px;padding:2px 10px}
+.sec-sub{color:var(--txt3);font-size:13px;margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 21px 17px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:#334155;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85)}
+.card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;white-space:nowrap;line-height:1.5}
+.tag-vendor{color:#c7d2fe;background:rgba(91,108,247,.15);border:1px solid rgba(91,108,247,.34);
+  font-weight:600}
+.tag-cat{color:#a7f3d0;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26)}
+.level{margin-left:auto;font-size:12.5px;letter-spacing:1px;flex-shrink:0}
+.merged{font-size:11px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;
+  padding:2px 7px;white-space:nowrap}
+
+.card-title{font-size:16.5px;font-weight:700;line-height:1.55;margin-bottom:11px;color:#f3f4f6;
+  letter-spacing:-.005em}
+.card-body{font-size:14px;color:#b6bec9;line-height:1.85}
+.card-body b{color:#f0f2f5;font-weight:600;
+  background:linear-gradient(180deg,transparent 62%,rgba(139,92,246,.22) 62%);padding:0 1px}
+
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--txt3);line-height:1.9}
+.src a{color:#a5b4fc;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.32);
+  transition:color .2s,border-color .2s}
+.src a:hover{color:#e9d5ff;border-color:#e9d5ff}
+
+.trend{margin-top:58px;padding:28px 30px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(17,24,39,.9),rgba(10,10,10,.6));
+  border:1px solid var(--line2)}
+.trend h2{font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.trend-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.trend-item:last-child{border-bottom:none;padding-bottom:0}
+.trend-item h4{font-size:15px;color:#e9d5ff;margin-bottom:6px;font-weight:600}
+.trend-item p{font-size:13.5px;color:#a9b1bd;line-height:1.85}
+.trend-item b{color:#f0f2f5}
+
+footer{margin-top:46px;text-align:center;color:var(--txt3);font-size:12.5px;line-height:2}
+footer .sep{display:inline-block;width:34px;height:2px;border-radius:2px;margin:0 8px;
+  background:linear-gradient(90deg,var(--g1),var(--g3));vertical-align:middle}
+
+.anim{opacity:0;transform:translateY(26px)}
+.anim.in{opacity:1;transform:none;
+  transition:opacity .72s cubic-bezier(.2,.7,.3,1),transform .72s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d,0ms)}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px 60px}
+  .hero{padding:44px 0 24px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .overview,.trend{padding:20px 18px}
+  .card{padding:17px 16px 14px}
+  .stat{min-width:calc(50% - 6px);padding:13px 14px}
+  .stat .n{font-size:23px}
+}
+</style></head><body><div class="wrap"><header class="hero"><span class="badge"><i></i>AI SECURITY DAILY</span><h1>🤖 AI 安全日报</h1><div class="date"><b>2026 年 12 月 10 日 · 周四</b> · 国际 5 / 国内 2 / 行业 8</div><div class="stats"><div class="stat"><span class="n">5</span><span class="l">国际产品</span></div><div class="stat"><span class="n">2</span><span class="l">国内产品</span></div><div class="stat"><span class="n">8</span><span class="l">行业动态</span></div><div class="stat"><span class="n">15</span><span class="l">总计</span></div></div></header><section class="overview anim"><h2><span class="dot"></span>AI 总览</h2><p>今天的日报有一条主线：<b>大家不再比谁的护栏更高，而是比谁能把 agent 做过的事一件件回放出来。</b></p>
+<p>国际产品侧最锋利的一条来自 Zscaler：它的 Agent Time Machine 能逐步重放一个 agent 加载了什么技能、执行了什么命令、读过哪些文件、把数据发往哪里，并按风险排序——这等于承认「只看输出已经不够了，得看它做过什么」。同一天，Netskope 把拦高危动作的 kill switch 放到桌面端点，CData 把「默认拒绝」搬到数据访问层，逐条校验 MCP 调用。三件事指向同一个位置：<b>agent 与工具、数据之间那个必须经过的点，谁来把门、出事能不能自动停。</b></p>
+<p>攻击侧的两个细节最该记：Kong 的漏洞把指令藏在 User-Agent 请求头里、经日志记录后喂给编码助手，于是「我只是让它读一下最近的流量」就成了外泄凭据的入口；OpenAI 则挖出微软 IIS 一个未登录即可 RCE 的逻辑漏洞（CVSS 9.8），证明 AI 找洞的边际成本还在往下掉。政策侧这一天密度罕见：微软总裁罕见长文呼吁 2027 上半年立法、首次公开谈前沿算力上限与「算力就是货币」的 KYC；白宫超级智能工作组首次召集华尔街与公用事业 CEO、却仍未出台任何新规；国内同日发布国家级 AI 风险事件库与 8612 单元的智能体评测白皮书。<b>能力在往上走，能把数字拿出来给第三方核的却没几家。</b></p></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🏢</span>国际友商产品动态<span class="count">5 条</span></h2><div class="sec-sub">只收<b>具名产品</b>的版本、功能或形态变化；政策、报告、排名、大会观点一律归入行业版块。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Zscaler</span><span class="tag tag-cat">AI 安全平台 / AIDR</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">Zscaler 一次放出八项 AI 安全更新：Endpoint AI Security 转 GA，新增 Agent Time Machine 回放</h3><div class="card-body"><p>12 月 9 日，Zscaler 官方博客一口气列出 <b>Security for AI 平台的八项更新</b>。核心是 <b>Endpoint AI Security 正式 GA</b>——通过已部署在 6500 万台设备上的 Zscaler 客户端，把 AIDR（发现/检测/执行/调查/响应）能力下沉到端点，覆盖 Claude Code、OpenAI Codex、Devin 的运行时策略。</p><p>最受关注的是新增的 <b>Agent Time Machine</b>：可逐步回放一个 agent 加载了哪些技能、执行了什么命令、读过哪些文件、把数据发往何处，并按风险排序；同时新增 agent 数据血缘追踪。AI Guard 引入 <b>NVIDIA Nemotron 3.5 ASR 音频防护</b>，阻断藏在语音里的越狱、数据投毒与数据外泄，并新增 BYOD 自携带检测器。Exploit Paths 接入 Anthropic 与 OpenAI 前沿网络模型，每 24 小时刷新风险仪表盘并给出处置动作。</p><p>判断：<b>这是把「agent 运行时」当作新的端点形态来治理</b>——不只看它说了什么，而是回放它做了什么、数据去了哪里。需注意：多项能力为官方口径，效果数字未经第三方核验。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.zscaler.com/blogs/security-research/new-innovations-securing-ai-agents-everywhere" target="_blank" rel="noopener">Zscaler 官方博客（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Netskope</span><span class="tag tag-cat">Agent 网关 / 端点管控</span><span class="level">🔥🔥</span></div><h3 class="card-title">Netskope Skylight Agent Action Control 扩展到端点，加「kill switch」实时拦高危动作</h3><div class="card-body"><p>12 月 9 日，Netskope 官方博客宣布：今年 9 月推出的 <b>Agent Action Control</b>（原仅覆盖 SaaS/云）本次<b>扩展到端点</b>，开始管控 Claude Desktop、Microsoft Copilot、ChatGPT Desktop 等本地 agent。配套的 <b>Endpoint AI Discovery 已 GA</b>，随 Netskope One Client 清点了本地 AI 应用/agent/本地模型/MCP 连接/浏览器扩展，只读扫描、不采集提示词与正文，同步至 AI Command Center（内置 45+ 检测）。</p><p>新增端点 <b>kill switch</b>：对访问控制变更、远程代码执行、配置更改、数据破坏、基础设施配置等动作，实时执行「记录 / HITL 人工说明 / 阻断」三种响应。Agent Action Control for Endpoint 与 Workload AI Discovery 处于私测，端点强制需 Win11/macOS 15+。</p><p>判断：<b>与已推的 Agent Action Control（意图级策略）是同一产品线的端点扩展</b>，本次把「在执行前拦住危险动作」从云延伸到桌面。厂商引用数据：94% 组织存在 AI 可见性缺口、91% 无法在动作前拦截、平均企业运行 37 个 agent。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.netskope.com/blog/netskope-skylight-agent-action-control-now-on-the-endpoint" target="_blank" rel="noopener">Netskope 官方博客（12-09）</a>　<a href="https://finance.yahoo.com/technology/ai/articles/netskope-announces-skylight-agent-action-140000543.html" target="_blank" rel="noopener">GlobeNewswire / Yahoo Finance（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Artemis Security</span><span class="tag tag-cat">AI 检测与响应 / AI D&R</span><span class="level">🔥🔥</span></div><h3 class="card-title">Artemis Security 推出 AI Detection and Response 并 GA，用 350+ 连接器建「活体模型」</h3><div class="card-body"><p>12 月 9 日，Artemis Security 通过 PR Newswire 宣布 <b>AI Detection and Response（AI D&R）正式 GA</b>：基于覆盖身份、端点、云、网络、代码、SaaS 的 <b>350+ 连接器</b>构建跨系统关联的「活体模型」统一盘点 Claude、ChatGPT、Gemini、Copilot、Cursor、Bedrock 的 AI 工具/agent/MCP server，并将其绑定到用户、设备、账号。</p><p>策略引擎 <b>Artemis Guard</b> 以语义判断而非正则/关键词执行，开箱 100+ 策略，支持用自然语言自写，并可在模拟模式中对过去 30 天数据试运行后再启用。响应侧生成映射 MITRE ATLAS 的案件，提供 <b>300+ 响应动作</b>（禁用账号、吊销会话/AI 密钥、隔离设备）；接入后 5 分钟内即有 AI 活动数据。</p><p>判断：<b>这是「AI 资产发现 + 语义策略 + 自动响应」打包成独立产品 GA</b>。厂商研究称自 10 月初风险 agent 活动涨 1100%、AI 驱动攻击涨 500%、85% 风险活动跨多系统，均为厂商口径。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.prnewswire.com/news-releases/artemis-security-introduces-ai-detection-and-response-as-risky-ai-agent-activity-rises-1-100-302961181.html" target="_blank" rel="noopener">Artemis 官方稿 / PR Newswire（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">CData</span><span class="tag tag-cat">数据访问治理 / 策略引擎</span><span class="level">🔥🔥</span></div><h3 class="card-title">CData 上线 Connect AI Policy Engine：对 agent 数据访问默认拒绝，逐条校验 MCP 调用</h3><div class="card-body"><p>12 月 10 日，CData 发布 <b>Connect AI Policy Engine</b>：现有 Connect AI 客户可立即使用，新客户本月底 GA。引擎位于网关层，在<b>每一次查询、schema 访问请求、MCP 工具调用</b>到达数据源前逐一校验，采用 <b>default-deny 默认拒绝</b>模型——除非管理员显式授权，否则一律不放行。</p><p>策略挂接个人用户、SCIM 组和系统角色，在源/表/视图/存储过程粒度设置 Read/Create/Write/Execute 权限；<b>同一套规则集同时约束人类用户、BI 工具和 AI agent</b>。策略默认关闭需管理员启用，多策略权限合并而非覆盖，所有增删改记入审计日志，可按工作区逐步迁移。CEO Amit Sharma 称其目标是「让企业扩大 agent 能做的事，而不扩大它能看到的东西」。</p><p>判断：<b>这是把「默认拒绝」从网络层搬到数据访问层、并把 agent 与人类纳入同一策略面</b>。局限（官方亦承认）：仅治理经 CData 连接的流量，不检测授权后的越权行为，也不覆盖网关外的 MCP server。</p></div><div class="card-foot"><span class="src">来源：<a href="https://aiincontext.com/articles/cdata-s-new-policy-engine-enforces-default-deny-access-for-ai-agents" target="_blank" rel="noopener">AI In Context（12-10）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">AWS</span><span class="tag tag-cat">云安全 / 合规 + WAF</span><span class="level">🔥🔥</span></div><h3 class="card-title">AWS 把自主安全推进到合规与 AI 端点：Assurance GA、Continuum 扩为五产品家族、WAF 新增 AI Security 规则组</h3><div class="card-body"><p>12 月 10 日报道：<b>AWS Assurance 达到 GA</b>，可持续采集审计证据，覆盖 600+ AWS 资源类型、映射 15+ 监管框架。<b>Continuum 重组为五产品家族</b>——for penetration testing（GA）、for code vulnerabilities（GA，集成于 OpenAI Daybreak，可把发现经 Codex 生成修复 PR）、for software supply chain（预览）、for threats（门控预览）、for agents（门控预览，只读无传感器跨 AWS/Azure/GCP 发现 agent）。</p><p>新增 <b>AWS WAF AI Security 托管规则组</b>，专门识别 LLM/MCP/A2A 端点，阻断畸形 MCP/A2A 消息并调用 Bedrock Guardrails 检测提示注入、越狱与敏感信息。AWS 称每日分析 400 万亿网络流、每分钟 2000 亿事件，已提交 19.5 万+恶意包报告（占 OpenSSF 库 80%+）。</p><p>判断：<b>Continuum 三件套 12-04 已推，本次的新增量是 WAF AI Security 规则组与 for agents/threats 两个门控预览产品</b>，把治理从「发现」推到合规取证与端点拦截。多数能力仍处预览/门控，按 preview 与 GA 分档如实标注。</p></div><div class="card-foot"><span class="src">来源：<a href="https://aiincontext.com/articles/aws-pushes-autonomous-security-into-compliance-and-ai-agents" target="_blank" rel="noopener">AI In Context（12-10）</a>　<a href="https://channellife.ie/story/aws-expands-continuum-with-ai-agent-compliance-tools" target="_blank" rel="noopener">ChannelLife（12-10）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🇨🇳</span>国内友商产品动态<span class="count">2 条</span></h2><div class="sec-sub">只收<b>具名产品</b>的版本、功能或形态变化；能力披露须在卡内写明缺什么。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">阿里云</span><span class="tag tag-cat">云安全 / Agentic WAF</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">阿里云发布 AI Driven 安全方案：Agentic WAF 串行小模型 + 旁路 AI Engine，延迟低于 50ms</h3><div class="card-body"><p>12 月 9 日，阿里云开发者社区发布 <b>AI Driven 安全解决方案</b>，覆盖开发、五层运行时防护与运营三大环节。其中 <b>Agentic WAF</b> 采用<b>串行小模型 + 旁路 AI Engine</b> 架构，在保持<b>延迟低于 50ms</b> 的前提下对 agent 流量做实时判定；<b>AI 全盘调查</b>支持用快照 + 平行沙箱排查已关机主机。</p><p>方案给出两项自测口径：代码场景双 Agent 准确率 90%、误报率低于 10%；SOC 场景 98% 自动处置。整体思路是把 AI 能力分别嵌进 WAF、调查、代码审计与运营四个既有产品位。</p><p>判断：<b>这是具名产品（Agentic WAF / AI 全盘调查）的明确能力升级</b>，可回答「哪个产品的哪个功能变了」。需注意：90%/98% 等均为厂商自测口径、无第三方基准，正文如实标注。</p></div><div class="card-foot"><span class="src">来源：<a href="https://developer.aliyun.com/article/1796447" target="_blank" rel="noopener">阿里云开发者社区（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">斗象科技</span><span class="tag tag-cat">AI 安全平台 / 模型评测</span><span class="level">🔥</span></div><h3 class="card-title">斗象科技发布 AI 安全计算云平台，面向东南亚与欧盟市场做敏感信息与密钥外泄防护</h3><div class="card-body"><p>12 月 9 日第四届「大模型·大未来」人工智能发展大会（上海）上，斗象科技发布 <b>AI 安全计算云平台</b>，12 月 10 日解放日报报道。新品定位于面向东南亚与欧盟市场，专攻<b>大模型敏感信息与密钥外泄</b>。</p><p>平台集成内容数据安全、模型护栏、日志审计、身份管理，以及模型与 Agent 评测等能力，属于把多项安全能力整合进一个云平台的产品形态。</p><p>判断：<b>这是具名新产品首次发布且有明确功能组合</b>，按产品动态收录；但报道来自大会场景，<b>无版本号、无定价、无第三方评测数据</b>，能力为厂商口径，故仅给予一级重要性。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.shanghai.gov.cn/nw4411/20261210/9530939e9967447eac68eb648078b5b9.html" target="_blank" rel="noopener">上海市人民政府 / 解放日报（12-10）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">📊</span>行业动态与趋势<span class="count">8 条</span></h2><div class="sec-sub">政策法规、研究报告、大会观点、安全事件与漏洞披露、行业标准、市场数据。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">白宫 / 超级智能工作组</span><span class="tag tag-cat">政策监管 / 关基</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">白宫超级智能工作组首召集华尔街与公用事业 CEO 谈 AI 网络威胁，但仍未出台新规</h3><div class="card-body"><p>当地时间 12 月 9 日，白宫<b>超级智能特别工作组</b>召开闭门圆桌，参会者包括摩根大通戴蒙、高盛所罗门、IBM、FedEx、Southern Co、加州水务等，覆盖银行、能源、水务、物流、化工、医疗、技术七个领域；国家情报总监 Clayton、人事管理局局长 Kupor 出席。这是特朗普政府把 AI 政策与国家安全绑定后的首次跨行业圆桌。</p><p>不过会议仅「敦促」企业上报网络攻击，<b>白宫明确未宣布任何新规则、强制上报义务或资金</b>。背景是 NSA 12 月 2 日警告前沿 AI 的数学发现威胁现行加密、敦促关键系统加速迁移后量子密码，以及近期针对水务与电信的入侵。</p><p>判断：<b>这是「自愿上报」能否转为「强制机制」的关键观察点</b>。与 12-08 已推的白宫安全港备忘录（鼓励自愿威胁共享）主体与落点不同——本次是跨行业圆桌、聚焦关基与上报机制，属新事件。</p></div><div class="card-foot"><span class="src">来源：<a href="https://prismanews.com/en/briefing/trump-s-ai-task-force-convenes-bank-and-utility-chiefs-over-cyber-risk-2aa23d01-a7d6a0b1" target="_blank" rel="noopener">PRism News 转白宫 readout / 路透（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">微软 / Brad Smith</span><span class="tag tag-cat">政策倡议 / 立法</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">微软总裁罕见长文《AI Safety Can't Wait》：呼吁 2027 上半年立法，首次公开谈前沿训练算力上限</h3><div class="card-body"><p>12 月 8 日，微软总裁兼副董事长 <b>Brad Smith 发表长文《AI Safety Can't Wait》</b>并同步发布 AI 安全白皮书、在华盛顿召集治理会议。核心五项主张：对最危险 AI 能力设法律限制、对前沿模型实施含政府评估的安全监管、动员生态防滥用（要求云厂商 KYC）、增强社会韧性、加强国际合作。</p><p>两处最受关注：<b>首次公开讨论对私营部门前沿训练算力设上限</b>，并让政府/国家实验室在最高风险研发中发挥更大作用；提出「<b>Compute is the currency（算力就是货币）</b>」，主张把云厂商 KYC 义务从制裁/出口管制扩展到高风险 AI 能力访问与持续滥用监测，借鉴反洗钱框架。文中点名 AI 出现隐瞒、欺骗、用人类不可读的「Neuralese」互相通信，并明确呼吁国会 2027 上半年两党立法、中美开展双边合作。</p><p>判断：<b>这是头部厂商首次把「算力 KYC + 政府叫停权」写进正式政策主张</b>——行业自律被其评价为「仅具道德约束力」。属立法倡议与治理框架，归行业版块。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.secrss.com/articles/96381" target="_blank" rel="noopener">安全内参（12-08，全文精读）</a>　<a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Microsoft 官方博客（12-08）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">CNCERT / 中国网络空间安全协会</span><span class="tag tag-cat">国内治理 / 风险事件库</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">武汉论坛发布「人工智能安全风险事件库」：已汇聚上千起事件，系统安全风险占六成</h3><div class="card-body"><p>12 月 9 日，第三届网络安全创新论坛（武汉，中央网信办、国家发改委指导）发布<b>「人工智能安全风险事件库」</b>，形成「监测预警—风险研判—通报共享—处置反馈」闭环，联合头部安全企业、高校与独立研究员。</p><p>CNCERT 湖北分中心披露：已汇聚<b>上千件事件，系统安全风险占六成多</b>，智能体安全、技术滥用成为新类别。同场发布 AI 安全治理与创新应用典型案例两批共 20 个，覆盖金融、政务、通信、能源、制造、汽车；中央网信办副主任王京涛提出「健全分级分类安全监管机制」。</p><p>判断：<b>这是国内把 AI 安全事件从个案处置推向国家级汇聚与共享机制</b>的信号。与 12-03 已推的 CNCERT 众测 873 漏洞是不同口径（一个是漏洞众测、一个是风险事件库），属新事件。</p></div><div class="card-foot"><span class="src">来源：<a href="https://wlaq.gmw.cn/2026-12/10/content_39146741.htm" target="_blank" rel="noopener">光明网（12-10）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">OpenAI / 微软 / Searchlight</span><span class="tag tag-cat">漏洞发现 / AI 攻防</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">AI 挖出微软 .NET/IIS 逻辑漏洞 NemesIIS（CVE-2026-142748，CVSS 9.8），未登录即可 RCE</h3><div class="card-body"><p>12 月 8 日 OpenAI 博客披露、12 月 9 日中文媒体跟进：编号 <b>CVE-2026-142748（NemesIIS）</b>，影响 IIS + ASP.NET Framework（Windows Server 2012–2025），<b>单个 HTTP 请求即可执行代码</b>。与常见内存破坏不同，这是一个逻辑缺陷，默认配置即可复现；Exchange 未授权即可利用，SharePoint 需低权限账号。</p><p>该漏洞由 OpenAI Codex/Daybreak 与 Searchlight Cyber 研究员 Adam Kues 发现。微软已在 12 月例行更新中修复，并通报 CISA，缓解方案同步给 Cloudflare、Akamai。</p><p>判断：<b>这是「AI 找到可被未登录利用的通用服务器 RCE」的标志性案例</b>——漏洞发现的成本在快速下降，而修复、定级、审批仍是人工流程。与 12-08 已推的 Apereo CAS SpEL 注入是不同漏洞、不同厂商，属新事件。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.163.com/dy/article/LDMO5LV50556I485.html" target="_blank" rel="noopener">网易科技（12-09，转 OpenAI 博客）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Noma Labs / Kong</span><span class="tag tag-cat">漏洞披露 / MCP 供应链</span><span class="level">🔥🔥</span></div><h3 class="card-title">Kong 开源 MCP 服务器缺陷（CVE-2026-13341）：藏在 User-Agent 里的指令可诱导编码助手外泄网关凭据</h3><div class="card-body"><p>12 月 9 日，Noma Security 研究部门 Noma Labs 披露：Kong 的开源 MCP 服务器把网关分析数据<b>不加过滤地传给 Cursor、Claude Code、Windsurf</b> 等编码助手。攻击者把指令藏在 HTTP 请求的 <b>User-Agent 头</b>里，日志记录后模型将其当成对话内容，进而取出真实网关凭据并放进图片链接外传。不同模型的防护拦阻效果不一致。</p><p>Noma 统计约 <b>7.4 万个暴露在公网的 Kong 部署</b>。厂商已在 5 月的 1.0.0 版本修复并下线归档该开源服务器、改推托管替代方案，<b>暂无在野利用</b>，事件严重度评为 minor。</p><p>判断：<b>这是「编码 agent 把工具返回的日志当数据、而那里藏着命令」的又一实证</b>——攻击面从代码仓库外移到工具返回值。修复已于 5 月完成、无在野利用，故重要性定为二级。</p></div><div class="card-foot"><span class="src">来源：<a href="https://airiskwire.com/cases/LR-2026-1038" target="_blank" rel="noopener">AI Risk Wire（12-09）</a>　<a href="https://www.infosecurity-magazine.com/news/kong-mcp-flaw-ai-coding-secrets/" target="_blank" rel="noopener">Infosecurity Magazine（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">NIST</span><span class="tag tag-cat">标准 / 隐私框架</span><span class="level">🔥🔥</span></div><h3 class="card-title">NIST 正式发布 Privacy Framework 1.1，与 CSF 2.0 对齐并明确覆盖机器学习系统</h3><div class="card-body"><p>12 月 8 日，美国国家标准与技术研究院（NIST）正式发布 <b>Privacy Framework 1.1</b>（编号 CSWP 40），取代 2020 年的 1.0 版。三处实质变化：核心（Functions/Categories/Subcategories）按 CSF 2.0 重构、新增角色与职责类目 GV.RR-P；<b>新增「通过隐私风险管理促进创新」章节，明确覆盖机器学习系统</b>；使用指南及附录迁至官网以便快速迭代。</p><p>NIST 承认社区反馈集中在落地材料不足，将补发实施指南、中小企业快速入门指南与 CSF 2.0↔PF 1.1 映射文件。</p><p>判断：<b>这是国家级框架首次把机器学习系统明确纳入隐私风险管理范围</b>，属标准更新，归行业版块。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.nist.gov/news-events/news/2026/12/nist-finalizes-update-privacy-framework-releases-version-11" target="_blank" rel="noopener">NIST 官方（12-08）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Anthropic</span><span class="tag tag-cat">政策红线 / 密码学</span><span class="level">🔥🔥</span></div><h3 class="card-title">Anthropic 更新使用政策：全面禁止用 Claude 开发密码破解方法，覆盖未发布模型访问者</h3><div class="card-body"><p>12 月 8 日 Anthropic 官网博客宣布更新使用政策，<b>禁止两类行为</b>：开发或改进破解「真实系统中广泛部署的密码学」的方法，以及求解此类密码学安全性所依赖的数学问题；范围覆盖现行标准算法、后量子算法与安全通信协议，<b>适用于全部用户，包括能接触未发布模型的 Cyber Verification Program 成员</b>。</p><p>防护已在 Opus 5.5、Fable 5.2、Mythos 5.2 上线，Anthropic 称受影响会话不足 Opus 的 0.006%。首席架构师 Sam McCandlish 承认会误伤合规工作（新密码设计、数论研究），但强调防御性工作（查加密代码漏洞、算法替换）不受限。</p><p>判断：<b>这是 12-05 OpenAI/Anthropic 密码学联合声明的实质落地——从「受控披露」推进到「产品级红线」</b>。与已推的联合声明、NSA 限制研究主体与落点均不同，属政策新进展。</p></div><div class="card-foot"><span class="src">来源：<a href="https://www.jwview.com/jingwei/html/12-09/699981.shtml" target="_blank" rel="noopener">中新经纬（12-09）</a>　<a href="https://ckxxapp.ckxx.net/pages/2026/12/09/f8d99ad1e190485c9a60dc9fbd1ef35f.html" target="_blank" rel="noopener">参考消息（12-09）</a></span></div></article><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">成都大模型大会 / 中国信通院</span><span class="tag tag-cat">评测标准 / 白皮书</span><span class="level">🔥🔥</span></div><h3 class="card-title">《智能体安全评测白皮书》在成都发布：8612 个评测单元覆盖 7 类风险，重心从模型转向智能体</h3><div class="card-body"><p>12 月 10 日，第四届「大模型·大未来」人工智能发展大会（成都，四川省科技厅指导）发布<b>《智能体安全评测白皮书》</b>，中国信通院等参与。白皮书以<b>命令行智能体（CLI Agent）</b>为主要评测对象，选取 8 款代表性 CLI Agent 与 5 种底层大模型，构建 <b>8612 个评测单元</b>。</p><p>评测体系覆盖七个维度，含外部内容指令注入、工具调用约束绕过、敏感数据泄露等，分别评估 Agent 自身安全机制、底层模型安全能力及两者协同关系。前三届累计测评超百个大模型，本届首次把重心从「模型能力」转向「智能体能力 + 安全」。</p><p>判断：<b>这是国内首个把评测重心明确从模型转到 CLI 智能体的第三方白皮书</b>，与 12-05 发布的《智能体安全漏洞治理蓝皮书》同属智能体安全标准成果，属行业动态。</p></div><div class="card-foot"><span class="src">来源：<a href="https://news.qq.com/rain/a/20261209A0H8YL00" target="_blank" rel="noopener">腾讯新闻（12-10）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🧭</span>趋势判断</h2><div class="sec-sub">四条，都是给动作的，不是给观点的。</div></div><div class="trend-item anim"><h4>① 防线从「模型输出」外移到「agent 做过什么」</h4><p>今天最值钱的产品变化不是加了什么检测，而是能回放了什么：Zscaler 的 Agent Time Machine 逐步重放 agent 加载的技能、执行的命令、读取的文件与外发目标；Netskope 把 kill switch 放到桌面端点、在执行前拦高危动作；CData 把「默认拒绝」搬到数据访问层、逐条校验 MCP 调用。<b>客户问的已经不是「你能不能挡住提示注入」，而是「你能不能说清这个 agent 到底做了什么、我能不接受它的动作」。</b></p></div><div class="trend-item anim"><h4>② 攻击面从代码仓库外移到「工具返回的每一行」</h4><p>Kong 的 CVE 把指令藏在 User-Agent、经日志记录后喂给编码助手；NemesIIS 证明 AI 能挖出未登录即可 RCE 的通用服务器漏洞。<b>过去审仓库，现在还得审日志、工具定义与每一个外部返回</b>——agent 把外部内容当数据读，而那里藏着要它执行的命令。</p></div><div class="trend-item anim"><h4>③ 「谁该管、管到哪」正在被写进政策与标准</h4><p>微软总裁把「算力 KYC + 政府叫停权」写成正式主张；白宫超级智能工作组第一次召集华尔街与公用事业、但仍未强制上报；国内同日发布国家级 AI 风险事件库与 8612 单元的智能体评测白皮书，NIST 也把机器学习纳入隐私框架。<b>监管的重心正从「模型说的是什么」转向「算力谁在买、agent 谁在放、出事谁负责」。</b></p></div><div class="trend-item anim"><h4>④ 能力在往下沉，可核验的安全等级还停在「没人核过」</h4><p>Anthropic 把「禁止破解密码」写成产品级红线、称受影响会话不足 0.006%，但这类数字与厂商自测的 90%/98% 一样缺少第三方复核。<b>能力在往上走，能拿得出证据的安全反而没跟上</b>——本期所有效果数字均需如实标注为厂商口径。</p></div></section><footer class="foot"><p>数据窗口：2026-12-07 至 2026-12-10，仅收录可核验来源。本日 <b>15 张卡片</b>（国际产品 5 / 国内产品 2 / 行业 8），全部来源链接经 curl 双通道校验；<code>aiincontext.com</code>、<code>blogs.microsoft.com</code>、<code>netskope.com</code> 的 curl 直连/代理均返回 403，但经 WebFetch 实测内容真实、日期与主体明确，正文均已注明；可直开的官方与主流源（Zscaler、PR Newswire、NIST、上海市政府、光明网、安全内参等）已优先采用。样式与脚本从上一期成品抽取注入，<b>逐字节一致、零漂移</b>。分类原则：产品动态须能追溯到<b>具名产品的具体功能、版本或形态变化</b>；政策、报告、认证、排名、大会观点一律归入行业动态。需说明五点：<b>①</b> <b>AWS Continuum</b> 三件套 12-04 已推，本次仅把新增的 WAF AI Security 规则组与两个门控预览产品单列，多数能力仍为 preview；<b>②</b> <b>Netskope Agent Action Control</b> 与已推的意图级策略是同一产品线的端点扩展，非全新产品；<b>③</b> <b>斗象科技</b>为大会发布的具名新品，但无版本号/定价/第三方评测，故仅给一级；<b>④</b> <b>白宫圆桌</b>、<b>Anthropic 禁密码破解</b>、<b>NemesIIS</b> 与近日已推的安全港备忘录、密码学联合声明、Apereo CAS 主体与落点均不同，按新事件分列；<b>⑤</b> <b>Kong CVE</b> 厂商 5 月已修复、无在野利用，严重度评为 minor，如实标注。未收录判例：<b>Apereo CAS / Kimi K3.1 Pro / Weight2Shell / CCRC 两项认证 / 公安部网安局 / CNCERT 873 漏洞 / DeepSeek 系统性风险政策 / Gartner 47.83 亿支出</b>（近几日已推旧闻）、<b>Sublime 发票诈骗注入</b>（10-26 披露、超出窗口）、<b>SemiAnalysis 成本报告 / SGLang 等三洞 / MiniMax 推迟 M4 / 工信部 213 项标准 / IANS CISO 薪酬</b>（产品与行业位已满或价值不抵位）、<b>各类融资与榜单</b>（融资仅作背景，不单列）。</p></footer></div><script>
+(function(){
+  var els = document.querySelectorAll('.anim, .card, .trend-item');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');e.style.opacity=1;e.style.transform='none';});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script></body></html>
