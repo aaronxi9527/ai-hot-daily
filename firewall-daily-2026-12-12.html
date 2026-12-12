@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 NGFW 厂商日报 · 2026-12-12</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --card2:#0f1626; --line:#1f2937;
+  --txt:#e5e7eb; --dim:#9ca3af; --dimmer:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+  padding-top:64px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(91,108,247,.14), transparent 62%),
+    radial-gradient(800px 460px at 88% 4%, rgba(236,72,153,.10), transparent 60%);
+}
+nav{
+  position:fixed;top:0;left:0;right:0;height:64px;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;
+  background:rgba(10,10,10,.72);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.02em}
+nav .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 0 14px rgba(139,92,246,.75)}
+nav .meta{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+nav .meta b{color:#c7d2fe;font-weight:600}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px 88px}
+
+.hero{padding:52px 0 8px}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#a5b4fc;border:1px solid rgba(139,92,246,.32);
+  background:rgba(139,92,246,.09);border-radius:999px;padding:5px 13px;margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.22;letter-spacing:-.02em;
+  background:linear-gradient(96deg,var(--g1) 0%,var(--g2) 46%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .sub{margin-top:14px;color:var(--dim);font-size:14.5px}
+.hero .sub span{color:var(--txt);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.stat .n{font-size:28px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,#c7d2fe,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{font-size:12px;color:var(--dimmer);letter-spacing:.08em;margin-top:2px}
+
+.ai{
+  margin:38px 0 12px;border-radius:18px;padding:1px;
+  background:linear-gradient(135deg,rgba(91,108,247,.55),rgba(139,92,246,.35),rgba(236,72,153,.45));
+}
+.ai-in{background:linear-gradient(180deg,#0d1322,#0b101b);border-radius:17px;padding:26px 28px}
+.ai h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd;margin-bottom:14px;font-weight:700}
+.ai p{font-size:15px;color:#d1d5db;line-height:1.95}
+.ai p b{color:#fbcfe8;font-weight:650}
+
+.sec{margin-top:56px}
+.sec h2{font-size:19px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sec h2 .cnt{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.13);
+  border:1px solid rgba(91,108,247,.26);border-radius:999px;padding:2px 9px}
+.sec .note{font-size:13px;color:var(--dimmer);margin-bottom:24px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:15px;padding:22px 22px 18px;
+  display:flex;flex-direction:column;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1),border-color .28s,box-shadow .28s;
+  transition-delay:var(--d,0ms);
+}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:rgba(139,92,246,.45);box-shadow:0 12px 34px -14px rgba(91,108,247,.42)}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:11px;font-weight:650;letter-spacing:.06em;padding:3px 9px;border-radius:6px;border:1px solid transparent}
+.tag.brand{color:#c4b5fd;background:rgba(139,92,246,.13);border-color:rgba(139,92,246,.3)}
+.tag.ind{color:#93c5fd;background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.28)}
+.card h3{font-size:15.5px;font-weight:700;line-height:1.62;letter-spacing:-.005em;color:#f3f4f6;margin-bottom:11px}
+.card p{font-size:13.4px;color:#b7bdc9;line-height:1.9;flex:1}
+.src{margin-top:15px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.07);
+  display:flex;flex-direction:column;gap:6px}
+.src a{font-size:12.3px;color:#8B5CF6;text-decoration:none;transition:color .2s;
+  display:inline-block;word-break:break-all}
+.src a:hover{color:#c4b5fd;text-decoration:underline}
+
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--dimmer);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:640px){
+  nav{padding:0 16px}
+  nav .meta{display:none}
+  main{padding:0 15px 64px}
+  .hero{padding:34px 0 4px}
+  .stats{gap:22px}
+  .ai-in{padding:20px}
+  .grid{grid-template-columns:1fr}
+}
+.card p b,.card p strong{color:#e8ebf2;font-weight:700}
+.ai-in p b,.ai-in p strong{color:#e8ebf2;font-weight:700}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><span class="dot"></span>NGFW DAILY</div>
+  <div class="meta">2026-12-12 周六 · 厂商 <b>2</b> · 行业 <b>8</b> · 共 <b>10</b> 条</div>
+</nav>
+<main>
+  <header class="hero">
+    <div class="kicker">NGFW · 中国 · 每日</div>
+    <h1>🛡️ 中国 NGFW 厂商日报</h1>
+    <div class="sub">2026年12月12日 星期六 ｜ 只收录与下一代防火墙强相关的产品、份额、价格与竞品动作</div>
+    <div class="stats">
+      <div class="stat"><div class="n">10</div><div class="l">今日动态</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">厂商版块</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">行业版块</div></div>
+      <div class="stat"><div class="n">30</div><div class="l">时效窗口 / 天</div></div>
+    </div>
+  </header>
+
+  <section class="ai">
+    <div class="ai-in">
+      <h2>AI 解读 · 今日 NGFW 竞争格局</h2>
+      <p>今天没有一家发新品，但有三件事比新品更值得看。<b>深信服 AF8.0.107 那条官方案例是本周最硬的信息</b>：本机 ACL 在快路径上拦不住未放通目的端口的首包，流量照样到达<b>墙体本身</b>并建成 session，后续反向媒体流优先命中这条「指向本机」的会话，外线通话就变成单向——这不是漏洞，是<b>控制面与数据面耦合</b>带来的业务故障，升 8.0.107 之前把「本机 DoS 防护 + 会话清理流程」写进割接方案，比背十个 CVE 编号有用。<b>华为把 AI 防火墙的定语换了</b>：防护对象从 IP/会话改成 <b>AI Agent</b>、范围延伸到<b>「意图边界」</b>、软件层改用 <b>Agent OS</b>，这比前几天的「金融三层围栏」更接近产品形态，但成败在一个可验证点——<b>它能不能纳管第三方 Agent</b>，还是只跑自家的。<b>价格侧今天给了口径证据</b>：同一个绿盟 <b>NFNX3-HH1200</b>，在国家统计局重庆是 <b>9 万/台</b>、在东安县人民医院是 <b>6.8 万/台</b>，差 <b>32%</b>；而极地研究中心一台山石 ISC 平台（22.75 万）比三台墙（17.7 万）还贵 28.5%。<b>同型号跨项目的价差已经大于同档位跨品牌的价差</b>，谁还按型号挂一张价目表报价，谁在框架标里就会踩空。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>🏷️ 厂商动态 <span class="cnt">2</span></h2>
+    <div class="note">产品迭代、固件与规则库版本、漏洞响应、技术路线与防火墙业务面数据</div>
+    <div class="grid">
+    <article class="card" style="--d:0ms">
+      <div class="tags"><span class="tag brand">厂商 · 华为</span><span class="tag ind">技术路线</span></div>
+      <h3>华为把 AI 防火墙的定语换了：防护对象改成 <b>AI Agent</b>、范围延伸到<b>「意图边界」</b>、软件层改用 <b>Agent OS</b></h3>
+      <p><b>12-04 南京</b>，第六届新一代通信网内生安全学术大会（年度议题「AI 攻防大变局，内生安全大趋势」），华为数据通信产品线安全产品领域产业发展专家<b>张光明</b>做《筑牢数字安全底座：人工智能防火墙的演进与未来》，把 AI 防火墙拆成三个改造方向：<br>① <b>防护对象</b>从传统 IP、会话、应用，转向<b>具备自主决策能力的 AI Agent</b>；<b>防护手段</b>从静态规则匹配与被动拦截，升级为<b>基于语义理解的主动防御与策略自治</b>；<b>安全重心</b>从「边界封堵」转向「<b>行为治理</b>」，防护范围从物理与身份边界延伸到<b>「意图边界」</b>。<br>② <b>硬件</b>集成<b>原生 AI 专用算力引擎</b>，支持纵横向扩展与<b>算力统一调度</b>，同时挂「高效能与绿色低碳」的措辞。<br>③ <b>软件</b>层换成 <b>Agent OS</b>：统一的 Agent 运行平台 + 多模型管理 + <b>自然语言意图接口</b>，用来支撑攻击意图识别与智能化运维。<br>落地形态是「<b>星河 AI 三层围栏</b>」：<b>网络围栏</b>靠新一代 AI 防火墙在<b>保障低时延推理</b>的前提下识别未知威胁；<b>Agent 围栏</b>靠 AI 语义检测算法拦截<b>提示词注入与数据泄露</b>；<b>主机围栏</b>靠轻量化 <b>eBPF 采集 + 行为图谱</b>识别高危操作与窃密行为，面向政府、金融、能源、交通。<br>三点判断：① 这段话真正的分量在「<b>防护对象变成 Agent</b>」——一旦承认 Agent 是新的边界实体，防火墙的策略模型就得从五元组/应用 ID 长到「任务目标 + 工具权限」，这会连带改掉策略编排、审计口径和等保测评的对照项；② 「<b>Agent OS</b>」是个可验证的承诺：如果它只是自家 AI 模块的运行容器，那和「AI 引擎」没本质区别；<b>如果它能纳管第三方 Agent（MCP/Skill 级），华为就拿下了 AI 时代的策略执行点</b>，这才是护城河；③ 对 NF 的含义：客户很快会拿「你的墙认不认 Agent 意图」来问，<b>先把「Agent 流量可视 + 越权工具调用可拦」做成能演示的功能</b>，比讲三层围栏更早进入技术交流。</p>
+      <div class="src">
+        <a href="https://news.10jqka.com.cn/20261207/c682625635.shtml" target="_blank" rel="noopener">华为 · 出席内生安全学术大会，共探 AI 防火墙（AIFW）演进与未来 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:60ms">
+      <div class="tags"><span class="tag brand">厂商 · 深信服</span><span class="tag ind">产品缺陷</span></div>
+      <h3>深信服 <b>AF8.0.107 本机 ACL 缺陷</b>：对端首包先到 WAN 口就建「本机会话」，外线通话直接变单向——官方解法是先开本机 DoS 防护</h3>
+      <p><b>12-09</b> 深信服技术支持案例库更新（【AF】AF8.0.107 本机 ACL 缺陷导致外线通话单向无声）。<br><b>现象</b>：AF8.0.107 <b>替换旧防火墙后</b>，云座机拨打外线出现单向通话——本机听不到对方、对方能听到本机；外网 UDP 回包到达 WAN 口后<b>未转发至内网口</b>。<br><b>定位过程</b>：系统排障定向抓流显示「放行 4、阻断 0」，<b>流量已放行但业务仍单向</b>；eth1 内网口 / eth3 外网口抓包（udp.port==12394）可见外网回包<b>没有转发到内网口</b>；会话表 <code>show session src-ip</code> 显示 <b>session id 24399、"话机到云"策略 action=PERMIT、seen reply: false、up 195 包 / 349440 bit、down 0 包</b>——反向媒体流压根没转发。<br><b>根因两条</b>：① <b>对端 WAN IP 的首包先抵 WAN 口时，会建立一条「指向 AF 本机」的 session</b>，使后续反向媒体流优先走本机会话，外网回包不能正常转发到内网；② <b>本机 ACL 在快路径无法拦截未放通目的端口的流量</b>，该流量照样到达本机并建立 session，表现为 seen reply: false / down packets 0。<br><b>官方临时解法</b>：【策略】→【本机 DoS 防护】启用并勾选「检测攻击后 → 阻断」（<b>保持启用，勿禁用</b>）；再在控制台执行 <code>clear session srcip &lt;话机IP&gt;</code> 清理异常会话。<b>操作影响</b>：清理会话会中断该 IP 当前所有会话，正在进行的通话会断；启用后不影响其他业务。<br>三点判断：① 这是<b>快路径/慢路径分离带来的结构性缺陷</b>，不是配置错——凡是把「本机防护/本机 ACL」做在快路径上的实现都可能踩同一个坑，厂商自己的产品经理应该拿它当<b>回归用例</b>；② 对客户的含义很直接：<b>升级到 8.0.107 的割接方案里必须预先开启本机 DoS 防护</b>，否则语音、SIP、RTP 这类 UDP 双向流会在上线后才暴露，且现场第一反应一定怀疑运营商；③ 这条案例最有价值的地方是它把<b>「wall 自己也是故障源」这件事写成了可复现的排查路径</b>——抓放行/阻断计数、内外口对比抓包、正反向会话三件套，NF 的技术支持手册里应当有同样格式的条目。</p>
+      <div class="src">
+        <a href="https://support.sangfor.com.cn/cases/list?category_id=61959&amp;product_id=13" target="_blank" rel="noopener">深信服技术支持 · AF8.0.107 本机 ACL 缺陷导致外线通话单向无声 ↗</a>
+      </div>
+    </article>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>🏭 行业动态 <span class="cnt">8</span></h2>
+    <div class="note">政府 / 金融 / 运营商 / 军队 / 能源 / 医疗等行业的防火墙相关中标、招标与合规动作</div>
+    <div class="grid">
+    <article class="card" style="--d:0ms">
+      <div class="tags"><span class="tag brand">行业 · 政府</span><span class="tag ind">政府</span></div>
+      <h3>铜川市数据中心 <b>103.62 万</b>：华为 <b>USG6655F 四台</b>占 34.5%，<b>一台上网行为管理顶 1.87 台墙</b></h3>
+      <p><b>12-11</b> 陕西分网中标公告（<b>XBZB-SE20261103-130</b>），成交方<b>联通数字科技有限公司陕西分公司</b>，<b>103.62 万元</b>、综合评分 <b>97.08</b>，价格扣除「是」。五个品目<b>全套华为</b>：出口交换机 <b>CloudEngine S6730-S24X6Q-V2</b> 2 台 × 2.41 万（4.82 万）；<b>防火墙 USG6655F 被拆成 1-2、1-3 两个品目、各 2 台、各 8.95 万</b>（合计 4 台 <b>35.80 万，占整包 34.5%</b>）；核心交换机 <b>S12700H-8</b> 2 台 × 14.75 万（29.50 万）；<b>上网行为管理 ASG6000F-D2500</b> 2 台 × <b>16.75 万</b>（33.50 万）。<br>三点判断：① <b>单台 ASG6000F-D2500（16.75 万）是单台 USG6655F（8.95 万）的 1.87 倍</b>，2 台上网行为管理的钱（33.5 万）几乎等于 4 台防火墙（35.8 万）——同一个包里<b>「行为管理」比「墙」贵是常态</b>，NF 报出口方案若只报墙、把 AC 让给伙伴，总包毛利会很难看；② <b>同一型号拆成两个品目各 2 台</b>，是把 4 台墙压进两个预算科目的常见做法，投标时必须按品目分别出分项报价，不能报「4 台打包价」；③ 这是<b>数据中心</b>项目而非政务外网项目——铜川市数据中心此前已有人社局 99.7 万（绿盟 NFNX3-HF200 + 启明星辰 NGIPS8000）、政务云 679.76 万（绿盟 NFNX5-HH2050 单台 3.5 万）落地，说明<b>地市级数据中心的墙是持续性预算</b>，值得单独建客户档案。</p>
+      <div class="src">
+        <a href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261211_27866031.htm" target="_blank" rel="noopener">中国政府采购网 · 铜川市数据中心网络设备采购项目中标结果公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:60ms">
+      <div class="tags"><span class="tag brand">行业 · 其他</span><span class="tag ind">科研</span></div>
+      <h3>中国极地研究中心 <b>74.18 万</b>（省 27.3%）：山石 <b>K3280-A 三台 17.7 万</b>，<b>一台安全感知平台比三台墙还贵 28.5%</b></h3>
+      <p><b>12-11</b> 中央公告（<b>DZXJ261027110032620</b>），询价方式，预算 <b>102 万</b> → 成交 <b>74.18 万</b>（<b>72.7%</b>，省 27.3%），成交方<b>四川省数字城市大数据有限公司</b>。<b>两家响应人（上海山屹实业、上海汉澄电子）因未按格式提供「电子询价报价响应函」被拒初审</b>——形式性废标，与价格无关。清单<b>全套山石网科</b>：<b>防火墙 SG-6000-K3280-A 3 台 × 5.9 万 = 17.70 万（占 23.9%）</b>；日志分析 SG-6000-HSA-P1020-GC 1 台 8.85 万；数据库审计 HS-DBA2000-DBA2290G 1 台 14.85 万；<b>安全感知管理平台 SG-6000-ISC6310A-GC 1 台 22.75 万（占 30.7%）</b>；交换机 JT-S5800-48Y8C 2 台 4.72 万、JT-S506CL-284TSC 1 台 0.59 万。<br>三点判断：① <b>单台 ISC 安全感知平台（22.75 万）比三台墙合计（17.70 万）贵 28.5%</b>，墙在这个包里是<b>被平台带走的配件</b>——这就是「墙 + 平台」捆绑的标准形态，<b>谁的平台拿不出可交付的分析能力，谁就只能卖 5.9 万/台的裸墙</b>；② 3 台墙对应极地研究中心这种「多站点 + 科研专网」场景，单台 5.9 万属中端档，说明<b>科研院所的墙预算集中在 5–6 万/台</b>，高于医疗系统低位、低于高校 AI 型号；③ 两家因<b>响应函格式</b>被拒，是询价/竞价类项目最容易被忽略的丢标原因——<b>格式性条款（报价响应函、声明函、社保/授权书）的失分率远高于技术参数</b>，标书团队应把这类清单做成逐项 checklist。</p>
+      <div class="src">
+        <a href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202612/t20261211_27863780.htm" target="_blank" rel="noopener">中国政府采购网 · 中国极地研究中心计算机网络设备询价成交公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:120ms">
+      <div class="tags"><span class="tag brand">行业 · 医疗</span><span class="tag ind">医疗</span></div>
+      <h3>东安县人民医院 <b>75.8 万</b>：绿盟 <b>NFNX3-HH1200 四台 6.8 万/台</b>——同型号在重庆统计局是 <b>9 万/台</b>，差 32%</h3>
+      <p><b>12-11</b> 合同公告（永州市公共资源交易中心），采购方式<b>询价</b>，合同额 <b>75.8 万</b>，供应商<b>湖南煜数信息有限公司</b>，履约期 <b>2026-12-01 至 12-31</b>（当月签、当月履约）。<b>防火墙（下一代）绿盟 NFNX3-HH1200 × 4 套 × 6.8 万 = 27.2 万（占 35.9%）</b>；同包另有 WAF NX3-HH1000 7.5 万、<b>IPS NIPSNX3-HH2000 2 套 × 8.7 万 = 17.4 万</b>、漏扫 3.8 万、运维审计 4.5 万、上网行为 3.3 万、数据库审计（天融信 TA-DB/FT-B20）7.3 万、日志审计 4.8 万——<b>绿盟 7 项、天融信 1 项</b>。<br>三点判断：① 最关键的是<b>同一型号的跨项目价差</b>：<b>NFNX3-HH1200</b> 在<b>国家统计局重庆调查总队（12-07 中标 267.95 万）是 9.0 万/台</b>，这里是 <b>6.8 万/台</b>，<b>差 32.4%</b>；两个项目都是绿盟体系、都是「★项把 12Gbps 吞吐写进核心指标」的同一档产品——<b>同型号跨项目的价差已大于同档位跨品牌的价差</b>，报价基准必须按「行业 × 采购方式」分档，不能按型号挂一张价目表；② 询价 + 当月履约，意味着<b>价格权重接近 100%</b>，这类单子是纯价格战，拼渠道成本和交付速度，不是拼参数；③ 这个包的结构值得记：<b>墙 27.2 万 / IPS 17.4 万 / WAF 7.5 万</b>，<b>IPS 单价 8.7 万反而高于墙 6.8 万</b>——在「墙 + IPS 分开立项」的项目里 IPS 的单价天花板比墙高，这是 NF 可以把 IPS 模块授权单独拆出来报价的依据。</p>
+      <div class="src">
+        <a href="https://ggzy.yzcity.gov.cn/jyxx/003002/003002004/20261211/92a25725-ea36-461d-a958-5c1166fa702b.html" target="_blank" rel="noopener">永州市公共资源交易中心 · 东安县人民医院网络安全设备更新改造（第二次）合同公告 ↗</a>
+        <a href="https://www.ccgp.gov.cn/cggg/zygg/zbgg/202612/t20261207_27831629.htm" target="_blank" rel="noopener">对照源：国家统计局重庆调查总队 NFNX3-HH1200 单台 9 万（12-07）↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:180ms">
+      <div class="tags"><span class="tag brand">行业 · 医疗</span><span class="tag ind">医疗</span></div>
+      <h3>北京一家<b>社区卫生服务中心</b>要 <b>20G 吞吐 + 600 万并发</b>：信创 NGFW 一台，<b>飞腾 D2000 + 麒麟 V10 写成★实质性条款</b></h3>
+      <p><b>12-08</b> 北京招标网（怀柔区汤河口镇社区卫生服务中心），项目名「政务网出口边界安全防护建设」，按《北京市卫生健康行业网络安全隐患排查表》与怀柔卫健委网络安全工作部署会要求立项。采购内容 = <b>下一代防火墙（信创 NGFW）1 台</b> + 全网终端高危漏洞整改 1 项 + 全网弱口令账号整改 1 项 + 网络安全整改方案 1 项。<br><b>★实质性条款（不满足即无效响应）</b>：处理器<b>国产信创 CPU（飞腾腾锐 D2000 或同等性能）</b>；操作系统<b>国产银河麒麟 V10 或同等</b>；网络层吞吐 <b>≥20Gbps</b>、TCP 每秒新建 <b>≥12 万</b>、TCP 最大并发 <b>≥600 万</b>；标配 <b>IPSec VPN + SSL VPN（SSL VPN ≥200 并发用户）</b>；<b>防火墙访问控制 + IPS + AV 三个模块授权必须全开</b>；1U、双冗余电源、≥6 千兆电 + ≥4 千兆 SFP、≥2 扩展槽、≥128G SSD、IPv4/IPv6 全栈。资质要 <b>CCRC 信息安全认证</b> + <b>2023 年 10 月至今不少于 3 份类似案例合同</b>。<br>三点判断：① 这是一份典型的「<b>参数照抄区县模板</b>」标书——<b>一个社区卫生服务中心</b>的政务网出口写 <b>20Gbps / 600 万并发</b>，等于把区县级出口规格直接下沉到社区，<b>预算与规格严重不匹配</b>，能中的一定是「低配高标」（用 10G 档设备靠测试口径过 ≥20G），这类单子对厂商是<b>合规风险而非利润</b>；② <b>飞腾 D2000 + 麒麟 V10 写了「或同等」</b>，但★条款一旦落进评审表就变成<b>指向性条款</b>——国内信创墙的可投标面其实只有 5–6 家，这就是 NF 在信创产品线上的直接对手清单；③ 医疗信创改造已从三甲下沉到<b>社区卫生服务中心</b>，量在放大、单值在缩小（这台大概率 3–8 万），<b>渠道铺货 + 标准化配置单</b>比项目制打法更有效。</p>
+      <div class="src">
+        <a href="https://beijing.jianyu360.cn/jybx/20261208_261207112397396.html" target="_blank" rel="noopener">北京招标网 · 怀柔区汤河口镇社区卫生服务中心网络安全整改项目竞选公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:240ms">
+      <div class="tags"><span class="tag brand">行业 · 运营商</span><span class="tag ind">运营商</span></div>
+      <h3>江苏有线 <b>8 万买 2 台墙</b>：整机 <b>5G</b>／IPS <b>3G</b>／AV <b>3.4G</b>——运营商把「开满只剩 60%」直接写进参数</h3>
+      <p><b>12-11</b> 江苏有线「2026 年前端支撑 EPG 系统防火墙设备采购」竞争性谈判（<b>ESZ26AQ001-A</b>），预算 = 最高限价 <b>8 万元</b>，采购<b>中低端硬件防火墙 2 台</b>，<b>不接受联合体、不接受进口产品</b>，最低评标价法，<b>5 年原厂软硬件质保</b>（含免费系统版本升级、特征库升级、配套技术支持）。参数：1U 机架、交流双电源、8 千兆电（<b>其中 1 对支持 Bypass</b>）+ 1 CON + 1 MGT + 2 USB2.0；<b>整机吞吐 ≥5Gbps</b>、最大并发 <b>≥185 万</b>、每秒新建 <b>≥12 万</b>、<b>IPS 吞吐 ≥3Gbps</b>、<b>AV 吞吐 ≥3.4Gbps</b>。<br>三点判断：① 这是少见的<b>把三个口径同时写死</b>的标书：<b>IPS 3G / 整机 5G = 60%</b>、<b>AV 3.4G / 5G = 68%</b>——运营商已经默认「开 IPS 至少留六成」，比只写整机吞吐的政采标书专业得多，也意味着<b>虚标整机吞吐在这里过不了关</b>；② <b>8 万 / 2 台 = 4 万/台</b>，含 5 年原厂质保与特征库升级——按 5 年 TCO 折算，<b>硬件在这单里基本不赚钱，赚的是 5 年服务</b>；③ 「<b>1 对 Bypass 口</b>」+「<b>不接受进口产品</b>」放在一起，指向的是<b>广电 EPG 这种不能断流的播出链路</b>，NF 若有广电行业案例可直接套模板；没有案例的话，光靠参数对不上「播出安全」这条隐性门槛。</p>
+      <div class="src">
+        <a href="https://www.jscnnet.com/sz/dtgg/zbcg/202612/t20261211_8600888.shtml" target="_blank" rel="noopener">江苏有线 · 2026 年前端支撑 EPG 系统防火墙设备采购竞争性谈判公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:300ms">
+      <div class="tags"><span class="tag brand">行业 · 政府</span><span class="tag ind">政府</span></div>
+      <h3>内蒙古消防 <b>106 万</b>等保包：出口「下一代防火墙」<b>8 万</b>、web 应用「下一代防火墙」<b>6 万</b>——墙只占 <b>13.2%</b></h3>
+      <p><b>12-10</b> 内蒙古分网公开招标（<b>ZYZC-G-H-260163</b>），预算 = 最高限价 <b>106 万</b>，<b>2027-01-05 09:30</b> 开标，合同期 90 天，不接受联合体。12 个品目逐项列预算：<b>互联网出口下一代防火墙 1 套 8 万</b>、日志审计分析 8 万、数据库审计分析 9 万、防病毒软件管理中心 7 万、<b>web 应用下一代防火墙 1 套 6 万</b>、网络准入控制 7 万、网站防篡改 3 万、<b>集控室管理系统升级改造 17 万</b>、备份一体机 10 万、漏洞扫描 9 万、等保测评服务 10 万、重要时期保障 + 运维 + 系统集成服务 12 万。<br>三点判断：① <b>两台「下一代防火墙」合计 14 万，只占 106 万的 13.2%</b>，而「集控室管理系统升级改造」一项就 17 万——<b>消防/应急类项目的钱在「集控 + 测评 + 运维」，墙是入场券不是主角</b>；② 品目名把 WAF 写成「<b>web 应用下一代防火墙</b>」，这是 2026 年招标文件里越来越常见的<b>品类命名混用</b>，投标时若按「独立 WAF」理解会错配产品线（按防火墙形态报 WAF 模块反而更贴条款）；③ 8 万/套的出口墙预算，对应千兆档中低端——与前面社区卫生服务中心「20G 吞吐」形成直接倒挂：<b>同一时期，预算 8 万的单位要 20G、预算 8 万的单位只要千兆，参数与预算的关系已经彻底脱钩</b>，报价前必须逐单核参数合理性。</p>
+      <div class="src">
+        <a href="https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261210_27852257.htm" target="_blank" rel="noopener">中国政府采购网 · 内蒙古消防救援机动总队网络安全三级（2.0）等级保护建设项目招标公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:360ms">
+      <div class="tags"><span class="tag brand">行业 · 运营商</span><span class="tag ind">广电</span></div>
+      <h3>东台市融媒体中心三级等保：一台 <b>H3C F100-C-G5</b> 加全套安全服务，成交 <b>1.8 万</b></h3>
+      <p><b>12-09</b> 东台市政府网成交公告，项目「三级等保防火墙及安全服务采购」，成交 <b>1.8 万元</b>，供应商 <b>南京盛科信安信息科技有限公司</b>。标的只有两项：<b>防火墙 1 台，H3C（新华三）SecPath F100-C-G5</b>；<b>安全服务 1 项</b>。<br>三点判断：① <b>1.8 万含设备 + 等保服务</b>，是目前见过最低的「等保三级墙」成交价之一——F100-C-G5 是新华三 F100-C 系列的<b>入门千兆型号</b>，单机渠道价本身就在万元级，这个价格说明<b>设备按成本出、服务按人力最低配</b>；② 融媒体中心（县级广电）的三级等保是<b>政策刚性需求</b>，但预算天花板极低，这类客户的产品策略应是「一台入门墙 + 云化服务」，推中端机型必输；③ 与 12-11 的江苏有线（8 万 / 2 台含 5 年质保）对照：<b>同为广电系，省级有线 4 万/台、县级融媒体 1.8 万含服务</b>——广电的墙价格带横跨 2 倍以上，<b>按「广电」一个行业定报价必错，要按「省网 / 地市 / 县级融媒体」再分三层</b>。</p>
+      <div class="src">
+        <a href="https://www.dongtai.gov.cn/art/2026/12/9/art_7629_4474373.html" target="_blank" rel="noopener">东台市人民政府 · 东台市融媒体中心三级等保防火墙及安全服务采购项目成交结果公告 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" style="--d:420ms">
+      <div class="tags"><span class="tag brand">行业 · 教育</span><span class="tag ind">教育</span></div>
+      <h3>贵州财经职业学院 <b>43.8 万</b>竞价：品目直接写「<b>物理防火墙</b>」，参考品牌只列<b>锐捷／安恒／深信服</b></h3>
+      <p><b>12-07</b> 政采云贵州在线询价（<b>62026120705177147</b>），采购单位<b>贵州财经职业学院</b>，项目「校园网络边界行为管控与安全防护设备采购」，控制金额 <b>43.8 万元</b>（1 项打包，含安装调试、设备配置、运费、装卸、在途运输保险、税费、培训，采购人不再承担额外费用），报价窗口 12-07 23:57 至 <b>12-10 18:00</b>。商品类目<b>直接标「物理防火墙」</b>，<b>参考品牌：锐捷 / 安恒 / 深信服</b>，并注明「参考品牌为参考档次，接受同等及以上技术水平的其他品牌」。另附现场踏勘（机房位置与机柜空间、供电与接地、核心与出口拓扑、<b>现有边界设备型号及运行状态</b>、出口链路数量与带宽、综合布线走向）、到货核验（开箱验型号/序列号，不符可拒收，5 工作日内无条件更换）、正品保障条款。<br>三点判断：① 品目写「物理防火墙」而项目名写「边界行为管控与安全防护」——<b>这一包的主体是墙（含行为管控模块），不是纯 AC</b>，投标应按 NGFW + 应用控制授权组合报价；② <b>参考品牌只列三家</b>，这是院校竞价典型的「品牌池」写法，池外厂商要么找池内伙伴贴牌、要么在「同等及以上技术水平」上做参数证明，<b>能进池本身就是渠道能力</b>；③ 43.8 万含安装/培训/税费，实际设备预算约 <b>35–38 万</b>，对一所职业学院是「中端出口 + 行为管控」的标准配置——教育行业的墙预算在 2026 年已明显向「行为管控 + 等保合规」合并立项倾斜。</p>
+      <div class="src">
+        <a href="https://zxxj.guizhou.zcygov.cn/bidding/detail?requisitionId=62026120705177147&amp;type=BIDDING_INVITATION" target="_blank" rel="noopener">政采云贵州 · 校园网络边界行为管控与安全防护设备采购竞价公告 ↗</a>
+      </div>
+    </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>数据来源：中国政府采购网、中央政府采购网、各省公共资源交易平台、厂商技术支持库与行业媒体，均附原文链接</div>
+    <div>口径：仅收录 NGFW / 下一代防火墙 / UTM / 防火墙一体机 / 安全网关；独立 WAF、独立 IPS、EDR、SOC/SIEM、数据安全、非网关零信任、独立大模型安全网关不计入</div>
+    <div>生成于 2026-12-12 · 上轮 12-11 后间隔 1 天，未触发 5–7 天补搜窗口 · 内容范围严格限定 NGFW / 下一代防火墙</div>
+  </footer>
+</main>
+<script>
+(function(){
+  var cards = document.querySelectorAll('.card');
+  if(!('IntersectionObserver' in window)){
+    cards.forEach(function(c){ c.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  cards.forEach(function(c){ io.observe(c); });
+})();
+</script>
+</body>
+</html>
