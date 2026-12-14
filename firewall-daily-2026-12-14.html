@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 NGFW 厂商日报 · 2026-12-14</title>
+<style>
+  :root {
+    --bg:#0a0a0a; --card:#111827; --card-2:#0f1524;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+    --txt:#e5e7eb; --txt-2:#9ca3af; --txt-3:#6b7280;
+    --a:#5B6CF7; --b:#8B5CF6; --c:#EC4899; --link:#8B5CF6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, rgba(91,108,247,.14), transparent 62%),
+      radial-gradient(760px 380px at 88% -4%, rgba(236,72,153,.10), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 22px 80px; }
+
+  /* 顶栏 */
+  .topbar {
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    background:rgba(10,10,10,.74); border-bottom:1px solid var(--line);
+  }
+  .topbar-in { max-width:1180px; margin:0 auto; padding:13px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; letter-spacing:.2px; }
+  .brand i {
+    width:9px; height:9px; border-radius:50%; display:inline-block;
+    background:linear-gradient(135deg,var(--a),var(--b),var(--c));
+    box-shadow:0 0 0 4px rgba(139,92,246,.14);
+  }
+  .topbar .meta { font-size:12.5px; color:var(--txt-3); letter-spacing:.3px; }
+
+  /* Hero */
+  .hero { padding:64px 0 34px; }
+  .hero .kicker {
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.6px;
+    color:var(--txt-3); text-transform:uppercase; margin-bottom:18px;
+  }
+  .hero h1 {
+    font-size:clamp(30px,4.6vw,46px); line-height:1.18; font-weight:800; letter-spacing:-.8px;
+    background:linear-gradient(100deg,#fff 8%,#c7d2fe 42%,#a5b4fc 66%,#f9a8d4 96%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero .sub { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13.5px; color:var(--txt-2); }
+  .hero .sub b { color:#fff; font-weight:600; }
+  .hr-grad { height:1px; margin:30px 0 0; background:linear-gradient(90deg,rgba(91,108,247,.55),rgba(139,92,246,.35),rgba(236,72,153,.25),transparent); }
+
+  /* AI 解读 */
+  .ai {
+    margin:34px 0 8px; padding:1px; border-radius:18px;
+    background:linear-gradient(130deg,rgba(91,108,247,.55),rgba(139,92,246,.35) 45%,rgba(236,72,153,.3));
+  }
+  .ai-in { background:linear-gradient(180deg,#101728,#0d1220); border-radius:17px; padding:26px 26px 22px; }
+  .ai-h { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:1.2px; color:#c7d2fe; margin-bottom:14px; }
+  .ai-h span.pill {
+    font-size:10.5px; letter-spacing:.6px; padding:2px 8px; border-radius:999px;
+    background:linear-gradient(135deg,rgba(91,108,247,.28),rgba(236,72,153,.24));
+    border:1px solid rgba(139,92,246,.35); color:#ddd6fe; font-weight:600;
+  }
+  .ai p { font-size:14.5px; color:#cbd5e1; line-height:1.9; margin-bottom:12px; }
+  .ai p:last-child { margin-bottom:0; }
+  .ai strong { color:#fff; font-weight:600; }
+
+  /* 版块 */
+  .sec { margin-top:52px; }
+  .sec-h { display:flex; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .sec-h h2 { font-size:19px; font-weight:700; letter-spacing:-.2px; }
+  .sec-h .bar { width:26px; height:3px; border-radius:2px; background:linear-gradient(90deg,var(--a),var(--b),var(--c)); }
+  .sec-h .cnt { font-size:12.5px; color:var(--txt-3); }
+  .sec-d { font-size:12.8px; color:var(--txt-3); margin-bottom:22px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; }
+
+  .card {
+    position:relative; background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--line); border-radius:15px; padding:20px 20px 17px;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1), border-color .28s, box-shadow .28s;
+  }
+  .card:hover {
+    transform:translateY(-3px); border-color:rgba(139,92,246,.42);
+    box-shadow:0 14px 36px -18px rgba(91,108,247,.55);
+  }
+  .card-top { margin-bottom:11px; }
+  .tag {
+    display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.5px;
+    padding:3px 10px; border-radius:999px; border:1px solid transparent;
+  }
+  .tag-vendor {
+    color:#c7d2fe; background:rgba(91,108,247,.14); border-color:rgba(91,108,247,.36);
+  }
+  .tag-industry {
+    color:#fbcfe8; background:rgba(236,72,153,.12); border-color:rgba(236,72,153,.32);
+  }
+  .card-title { font-size:16.5px; font-weight:650; line-height:1.62; letter-spacing:-.1px; margin-bottom:11px; color:#f3f4f6; }
+  .card-sum { font-size:13.6px; color:var(--txt-2); line-height:1.86; }
+  .card-sum strong { color:#e9d5ff; font-weight:600; }
+  .insight {
+    margin-top:14px; padding:11px 13px; border-radius:10px;
+    background:rgba(91,108,247,.07); border-left:2px solid rgba(139,92,246,.6);
+    font-size:12.9px; color:#a5b4fc; line-height:1.8;
+  }
+  .insight-k {
+    display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.8px;
+    color:#818cf8; margin-right:7px;
+  }
+  .card-links { margin-top:15px; padding-top:13px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:8px 16px; }
+  .card-links a {
+    font-size:12.6px; color:var(--link); text-decoration:none; font-weight:500;
+    transition:color .2s;
+  }
+  .card-links a:hover { color:#c4b5fd; text-decoration:underline; }
+
+  .empty {
+    padding:26px; border-radius:14px; border:1px dashed var(--line-2);
+    color:var(--txt-3); font-size:13.5px; text-align:center; background:rgba(255,255,255,.012);
+  }
+
+  footer { margin-top:64px; padding-top:22px; border-top:1px solid var(--line); font-size:12px; color:var(--txt-3); display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; }
+
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .62s ease, transform .62s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:640px) {
+    .wrap { padding:0 16px 60px; }
+    .topbar-in { padding:11px 16px; }
+    .hero { padding:44px 0 26px; }
+    .grid { grid-template-columns:1fr; }
+    .ai-in { padding:20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><i></i>NGFW DAILY · 防火墙赛道情报</div>
+    <div class="meta">2026-12-14 · 北京时间</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Next-Generation Firewall Intelligence</div>
+    <h1>🛡️ 中国 NGFW 厂商日报</h1>
+    <div class="sub">
+      <div>📅 <b>2026年12月14日 · 周一</b></div>
+      <div>📊 共 <b>8</b> 条 · 厂商 <b>2</b> · 行业 <b>6</b></div>
+      <div>🎯 口径：仅收录 NGFW / 下一代防火墙强相关</div>
+    </div>
+    <div class="hr-grad"></div>
+  </header>
+
+  <section class="ai reveal">
+    <div class="ai-in">
+      <div class="ai-h">AI 解读 <span class="pill">NGFW 竞争格局</span></div>
+      <p>今天没有发布会，但三条线同时在动。一是<strong>AI 防火墙的判据在往上走</strong>：新华三把「语义识别」单列成一层引擎、按 1 万多种 AI 应用 + 400 余项 AI 行为特征去抓影子 AI，等于承认只看应用识别的老路已经不够用了。</p><p>二是<strong>价格在往下沉且分档极开</strong>：应急总医院 21.24 万/台的万兆墙、深圳创智 7.8 万含 3 年订阅与安装的信创 4G 墙、武川职教 4.5 万的锐捷墙——同一天三档价位并存；而信创在铁塔这类运营商单子里已从加分项变成<strong>资格性条款（CPU + OS 双项挂公告）</strong>。</p><p>三是<strong>金融数据中心的份额在单子上重排</strong>：成方金融 21 台、7 年维保被迪普拿走第一候选，胜负手从「单台性能」挪到「7 年服务成本 + 存量替换能力」。产品经理今天最该算的，是自家 4G 与万兆两档的<strong>含订阅、含安装的整包价</strong>，而不是裸机价。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="bar"></span><h2>🏭 厂商动态</h2><span class="cnt">2 条</span></div>
+    <div class="sec-d">产品迭代 · 版本发布 · 技术路线 · 设备自身问题</div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-vendor">新华三</span></div>
+        <h3 class="card-title">新华三把四类 AI 引擎塞进安全网关：旗舰 M9000-X18 认 1 万多种 AI 应用、400 余项 AI 行为特征，专抓「影子 AI」</h3>
+        <p class="card-sum">12-09 北京 GDTC 2026（第三届全球数智技术大会），新华三信息安全技术有限公司总工程师郭天奇讲「AI 时代安全新范式」：从<strong>网元、网络、管控</strong>三层升级内生安全体系，构建 <strong>Token 可信网络接入底座</strong>；把<strong>语义识别、威胁检测、异常行为检测、内容治理</strong>四类 AI 引擎融进安全网关，靠「指令语义 + 流量特征 + 通信行为」三重判据识别风险，而不是只看特征库。落地到旗舰机型：<strong>M9000-X18 可识别 10000 余种 AI 应用，结合 400 余项 AI 行为特征</strong>，专门发现未经统一纳管的「影子 AI」；配套 Agentic SOC 平台，以自决策、自协同、自进化的安全智能体做运营大脑。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>「应用识别」这条老护城河已经不够用了——把「语义识别」单独列一层引擎、再叠一层 AI 行为特征，等于承认判据要从「流量长什么样」转到「意图是什么」。这与 T/CCIA 006-2026 把 NHI（非人类身份）纳入防护对象的取向同频。</div>
+        <div class="card-links"><a href="https://wwwsg.h3c.com/cn/d_202612/2986216_30008_0.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-vendor">深信服</span></div>
+        <h3 class="card-title">深信服 AF 换机迁移的三个隐性坑：ARP 缓存、NAT64 只放单向、回包不按带宽选路</h3>
+        <p class="card-sum">12-09 / 12-10 三条官方技术支持案例（AF 8.0.107、AF 8.0.45）串成一条「换机迁移风险带」。① <strong>老 AF 换新 AF、按原双向地址转换配置部署后内外网全断</strong>：新 AF 本机 ping 内网服务器报「ping 获取不到数据」，抓包 172.xx→192.xx 的 ICMP 全是 no response；根因是<strong>内网设备没刷新新 AF 接口的 MAC，ARP 缓存里还留着老防火墙</strong>——而回切老 AF 后「同样 ping 不通、业务却正常」，这条对照恰好证明 ping 不通 ≠ 故障。② AF 8.0.45 双机主备做 NAT64（外 IPv6 / 内 IPv4），把应用控制策略从「自动放行」改成「手动放行」后<strong>只配了内→外一条 ACL</strong>，反向流量直接被应用控制策略阻断，适用区间 AF 7.4–8.0.107，必须正反各一条。③ 多线路<strong>未配策略路由时选路顺序是「静态路由优先 → 度量值最低的默认路由」</strong>，不按接口带宽挑路，分支走专线却回包绕道即源于此。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>三条都不算「缺陷」，全是交付现场行为：换机割接的验收清单里如果没有「ARP 老化确认 + 双向 ACL 确认 + 回程路由确认」三项，故障会被误判成墙坏了，而真正的原因是墙外的东西没跟上。</div>
+        <div class="card-links"><a href="https://support.sangfor.com.cn/cases/list?category_id=54641&product_id=13" target="_blank" rel="noopener">来源 1 →</a><a href="https://support.sangfor.com.cn/cases/list?category_id=55607&product_id=13" target="_blank" rel="noopener">来源 2 →</a><a href="https://support.sangfor.com.cn/cases/list?category_id=52516&product_id=13" target="_blank" rel="noopener">来源 3 →</a></div>
+      </article></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="bar"></span><h2>🏛️ 行业动态</h2><span class="cnt">6 条</span></div>
+    <div class="sec-d">政府 / 金融 / 运营商 / 军队 / 能源 / 医疗 / 教育等行业的防火墙采购、中标与合规要求</div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">军队</span></div>
+        <h3 class="card-title">成都某部 149.5 万信息安全包：下一代防火墙 2 台 20 万，一台网络准入系统 32.5 万</h3>
+        <p class="card-sum">12-14 起公示至 12-18，军队采购网公开招标，采购单位在<strong>四川成都锦江区</strong>。8 个品目逐项列预算：<strong>下一代防火墙 2 台 20 万（10 万/台）</strong>、Web 应用防火墙 1 台 15 万、入侵检测 1 台 20 万、数据库审计 10 万、运维审计 15 万、日志审计 10 万、<strong>网络准入 1 台 32.5 万</strong>、<strong>终端防护 1 台 27 万</strong>。防火墙只占整包 13.4%，而<strong>单台网络准入（32.5 万）已超过两台墙合计的 1.6 倍</strong>。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>军队包的预算结构一贯偏「准入 + 终端」，墙是合规必需件而非预算重心；10 万/台的预算档落在中端信创机型，且与 WAF、IDS 分列不打包。</div>
+        <div class="card-links"><a href="https://www.plap.mil.cn/freecms/site/juncai/ggxx/info/2026/8a1d03b1a239c3a601a2631a8be2196b.html" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">医疗</span></div>
+        <h3 class="card-title">应急总医院 1188 万落地：天融信万兆墙 2 台 21.24 万/台，单台 40G 吞吐/1000 万并发</h3>
+        <p class="card-sum">12-08 中央国家机关政府采购中心公告（GC-HGX261475），预算 1350 万 → 联通数字科技 <strong>1188.06 万</strong>（87.9%）。<strong>边界防火墙 2：天融信 NGFW4000-UF（万兆）V3，2 台 @ 212,371 元</strong>——2U 机架式、冗余电源、32G 内存 + 4T 机械盘、1 MGMT + 1 HA + 16 千兆电口（<strong>支持 4 对 Bypass</strong>）+ 8 万兆光口（含 6 个万兆多模模块）；性能<strong>防火墙吞吐 40G、并发 1000 万、新建 30 万/秒</strong>。北京众和海特因「安全感知平台系统硬件规格指标项证明材料不满足」未过初审（★ 条款直接废标）。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>21.24 万/台 是本期单价最高的一台墙，而且标的把「Bypass 对数」和「光模块数量」写进参数——招标方已经在按接口明细核价，裸报整机吞吐的时代过去了。</div>
+        <div class="card-links"><a href="https://www.zycg.gov.cn/freecms/site/zygjjgzfcgzx/ggxx/info/2026/75f0c481-d4bf-41b7-9718-aa8452a12826.html?id=5a509a60-f2d7-11f1-9615-fa163ee0ead6" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">金融</span></div>
+        <h3 class="card-title">成方金融数据中心 21 台防火墙：迪普第一候选人，天融信第二——7 年维保打包成一张单</h3>
+        <p class="card-sum">12-08 公示（至 12-11），中招国际代理、供方口径披露。采购<strong>防火墙（配置 1）20 台 + 防火墙（配置 2）1 台，全部含 7 年维保</strong>。<strong>第一中标候选人杭州迪普科技</strong>，第二北京天融信网络安全技术，第三北京商海文天科技发展。公告未披露金额与具体型号。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>央行系数据中心把 21 台墙的维保直接拉到 7 年，等于把设备生命周期和合同期锁死——这类单子拼的不是首年裸机价，是「7 年备件 + 版本支持 + 现场响应」的总成本，也是迪普在金融数据中心持续拿位的典型打法。</div>
+        <div class="card-links"><a href="https://fintecher.news/items/rsjvuecwcxge5y4g9cygir24o" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">运营商</span></div>
+        <h3 class="card-title">中国铁塔新疆 7 台防火墙 50 万：CPU 和操作系统必须挂在测评中心「安全可靠」公告里</h3>
+        <p class="card-sum">12-11 询比（比选）公告（ZJZB-2026-27925），中捷通信代理，文件获取 12-11 14:00–12-14 14:30，响应截止 <strong>12-18 15:00</strong>。<strong>采购 7 台防火墙，含税限价 50 万（≈ 7.14 万/台）</strong>；订单下发后 15 天到货，终验合格后 <strong>36 个月</strong>质保。资格条款单列一条：<strong>响应产品（防火墙）所用 CPU 与操作系统须纳入中国信息安全测评中心「安全可靠测评结果公告」且在公告有效期内</strong>。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>信创从「建议国产化」变成资格性条款，而且卡的是 <strong>CPU 与 OS 双项公告</strong>而不是品牌白名单——这会把「只换壳、不换芯」的型号直接挡在门外，也让同档 7 万级产品的信创适配深度成了硬门槛。</div>
+        <div class="card-links"><a href="https://ebid.chinatowercom.cn/zgtt/gggs/003001/20261211/c874f525-5ee4-46ea-b7d9-2a5917ef60be.html" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">其他</span></div>
+        <h3 class="card-title">深圳创智中心指挥中心 7.8 万：奇安信信创墙一台，报价里含安装调试与 3 年订阅</h3>
+        <p class="card-sum">12-12 公示（TQJG20261201HW0002，深圳阳光采购平台），深圳市容大数字技术 <strong>78,000 元</strong>。标的是<strong>奇安信 NSG2600-DG40（满足信创要求）</strong>：网络层吞吐 <strong>4G</strong>、并发 ≥ <strong>200 万</strong>、每秒新建 <strong>6 万</strong>；标准 1U 单电源，<strong>飞腾 CPU + 麒麟 V10</strong>，板载 4 千兆电口 + 1 扩展槽 + Console + 2 USB；含防火墙系统软件、<strong>3 年产品质保 + 3 年安全组合升级订阅</strong>；报价同时覆盖<strong>安装部署、策略配置与 7×24 咨询</strong>。采购场景为监控中心及智慧指挥中心。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>7.8 万把「4G 信创墙 + 3 年订阅 + 安装运维」打成一个价，硬件的权重正在被服务和订阅稀释——同一档机器，裸机价与服务包价必须分开报，否则整包比价一定吃亏。</div>
+        <div class="card-links"><a href="https://chinabiding.cn/bid/detail?id=3059063" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">教育</span></div>
+        <h3 class="card-title">武川县职教中心 101.94 万、126 个品目：唯一的安全设备是一台锐捷墙，4.5 万</h3>
+        <p class="card-sum">12-09 内蒙古公告（150125-SMZB-GK-20260002），江苏桥水信息科技 <strong>1,019,432 元</strong>、87.20 分。126 个品目里只有 1-1 是安全设备：<strong>锐捷 RG-WALL 1600-NBW7000-05 1 台 45,000 元</strong>，占整包 <strong>4.4%</strong>；其余是护理与解剖教学模型、体育器材、书法与扩声设备，单项最大的是标枪围网 12.2 万（<strong>是这台墙的 2.7 倍</strong>），监控系统改造 16 万。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>锐捷 NBW7000 这一档（此前已过 GB/T 20281-2020 检测）在县级职教落到 4.5 万/台——高检测认证的型号开始往 5 万以下价位下沉，教育包的「墙」正在变成整包里的零头。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261209_27845260.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article></div>
+  </section>
+
+  <footer>
+    <div>数据来源：政府采购网、军队采购网、央企电子采购平台、厂商官网与安全社区公开信息</div>
+    <div>时效窗口 30 天 · 已去重 · 生成于 2026-12-14</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
