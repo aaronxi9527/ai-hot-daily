@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 安全日报 · 2026-12-14</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --line:#1f2937; --line2:#26334a;
+  --txt:#e5e7eb; --txt2:#9ca3af; --txt3:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; letter-spacing:.01em;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(91,108,247,.16),transparent 62%),
+                   radial-gradient(800px 460px at 88% 2%,rgba(236,72,153,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+.hero{padding:66px 0 34px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#c7d2fe;background:rgba(91,108,247,.12);
+  border:1px solid rgba(139,92,246,.34);border-radius:999px;
+  padding:6px 15px;margin-bottom:20px;
+}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--g3);display:block;
+  box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.hero .date{color:var(--txt2);font-size:15px}
+.hero .date b{color:var(--txt);font-weight:600}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{
+  min-width:132px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,24,39,.95),rgba(17,24,39,.6));
+  border:1px solid var(--line);
+}
+.stat .n{font-size:27px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1),var(--g3));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.25}
+.stat .l{font-size:12.5px;color:var(--txt2);margin-top:2px}
+
+.overview{
+  margin:34px 0 8px;padding:26px 28px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(91,108,247,.13),rgba(139,92,246,.07) 45%,rgba(236,72,153,.07));
+  border:1px solid var(--line2);
+}
+.overview h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.overview h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--g2);
+  box-shadow:0 0 12px rgba(139,92,246,.9)}
+.overview p{color:#d1d5db;font-size:15px}
+.overview b{color:#fff;font-weight:600}
+
+.sec{margin-top:56px}
+.sec-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-icon{font-size:22px}
+.count{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.14);
+  border:1px solid rgba(91,108,247,.3);border-radius:999px;padding:2px 10px}
+.sec-sub{color:var(--txt3);font-size:13px;margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 21px 17px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:#334155;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85)}
+.card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;white-space:nowrap;line-height:1.5}
+.tag-vendor{color:#c7d2fe;background:rgba(91,108,247,.15);border:1px solid rgba(91,108,247,.34);
+  font-weight:600}
+.tag-cat{color:#a7f3d0;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26)}
+.level{margin-left:auto;font-size:12.5px;letter-spacing:1px;flex-shrink:0}
+.merged{font-size:11px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;
+  padding:2px 7px;white-space:nowrap}
+
+.card-title{font-size:16.5px;font-weight:700;line-height:1.55;margin-bottom:11px;color:#f3f4f6;
+  letter-spacing:-.005em}
+.card-body{font-size:14px;color:#b6bec9;line-height:1.85}
+.card-body b{color:#f0f2f5;font-weight:600;
+  background:linear-gradient(180deg,transparent 62%,rgba(139,92,246,.22) 62%);padding:0 1px}
+
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--txt3);line-height:1.9}
+.src a{color:#a5b4fc;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.32);
+  transition:color .2s,border-color .2s}
+.src a:hover{color:#e9d5ff;border-color:#e9d5ff}
+
+.trend{margin-top:58px;padding:28px 30px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(17,24,39,.9),rgba(10,10,10,.6));
+  border:1px solid var(--line2)}
+.trend h2{font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.trend-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.trend-item:last-child{border-bottom:none;padding-bottom:0}
+.trend-item h4{font-size:15px;color:#e9d5ff;margin-bottom:6px;font-weight:600}
+.trend-item p{font-size:13.5px;color:#a9b1bd;line-height:1.85}
+.trend-item b{color:#f0f2f5}
+
+footer{margin-top:46px;text-align:center;color:var(--txt3);font-size:12.5px;line-height:2}
+footer .sep{display:inline-block;width:34px;height:2px;border-radius:2px;margin:0 8px;
+  background:linear-gradient(90deg,var(--g1),var(--g3));vertical-align:middle}
+
+.anim{opacity:0;transform:translateY(26px)}
+.anim.in{opacity:1;transform:none;
+  transition:opacity .72s cubic-bezier(.2,.7,.3,1),transform .72s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d,0ms)}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px 60px}
+  .hero{padding:44px 0 24px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .overview,.trend{padding:20px 18px}
+  .card{padding:17px 16px 14px}
+  .stat{min-width:calc(50% - 6px);padding:13px 14px}
+  .stat .n{font-size:23px}
+}
+</style></head><body><div class="wrap"><header class="hero"><span class="badge"><i></i>AI SECURITY DAILY</span><h1>🤖 AI 安全日报</h1><div class="date"><b>2026 年 12 月 14 日 · 周一</b> · 国际 2 / 国内 1 / 行业 10</div><div class="stats"><div class="stat"><span class="n">2</span><span class="l">国际产品</span></div><div class="stat"><span class="n">1</span><span class="l">国内产品</span></div><div class="stat"><span class="n">10</span><span class="l">行业动态</span></div><div class="stat"><span class="n">13</span><span class="l">总计</span></div></div></header><section class="overview anim"><h2><span class="dot"></span>AI 总览</h2><p>今天的关键词是<b>「身份成了新的边界」</b>。Transmit 发布 Agent Identity Firewall，贴在现有 CIAM 前面逐个 agent 请求判定「你是谁、替谁、能做什么」；promptfoo 把企业红队扫描模板打包进 CLI。产品侧动作不大，但攻防侧的信息密度极高——<b>agent 时代，攻击面就是凭据本身</b>：PostHog 因为把密钥明文塞进 LLM traces，被一条 MCP 漏洞链端走 329 把 AI 供应商密钥；PyPI 上两个假冒 Anthropic SDK 的包靠「同名导入」覆盖真 SDK，第一次调用就偷光 SSH、云凭据和钱包；9 月修好的 Bifrost 漏洞也终于被在野打穿，密钥按余额在暗网论斤卖。</p><p>监管侧的落点也在变实：英国 AISI 发首批前沿模型安全开发指南，要「可验证的安全声明」、大型训练前必须指定责任高管；中国香港近 600 家企业排队做 AI 保安扫描、各局建加密资产清单筹备后量子；美国 TRACE Act 想给特定模型下载实名登记（仍是提案）。而央视给出的一组数字最扎心——AI 推动攻击同比 +89%，入侵后横向移动平均只剩 29 分钟。<b>一句话收束：过去守网络边界，现在得守身份和凭据；过去问「有没有护栏」，现在该问「这个 agent 是谁批的、出事能不能自动停、密钥到底躺在哪」。</b></p></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🏢</span>国际友商产品动态<span class="count">2 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；报告、认证、监管归行业。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Transmit Security</span><span class="tag tag-cat">Agent 身份防火墙 / 运行时授权</span><span class="level">🔥🔥</span></div><h3 class="card-title">Agent Identity Firewall：贴在现有 CIAM 前面的边缘模块，逐请求判定「这个 agent 是谁、替谁、能做什么」</h3><div class="card-body"><p>12 月 12 日，Transmit Security 发布 <b>Agent Identity Firewall</b>，这是其 Agentic Trust 方案的第二个模块。它以内联方式经 Cloudflare、Akamai、Fastly 部署在应用前面，无需改代码或迁移 CIAM，就能给商业或自研 CIAM 平台叠加逐请求的运行时授权。</p><p>它专门识别「不主动声明身份」的 agent，把 agent 关联到它所代表的客户，并在每次交互到达应用前判定：策略可按 agent 平台、任务、时间窗限定，敏感动作触发 step-up 认证，越界直接拦截，全程留审计轨迹。厂商称对 50 家企业的测试里，每家都有<b>超 80% 的 agent 绕过既有管控</b>——数字为厂商自测、未经独立核验。</p></div><div class="card-foot"><span class="src"><a href="https://ciso.com.sa/news/transmit-security-adds-runtime-authorization-for-ai-agents-to-existing-ciam-platforms" target="_blank" rel="noopener">Help Net Security / CISO Consulting</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">promptfoo</span><span class="tag tag-cat">AI 红队 / 评测平台版本更新</span><span class="level">🔥</span></div><h3 class="card-title">0.128.0 发布：把企业红队扫描模板、ModelAudit 与 Claude Managed Agents 工作流打包进 CLI</h3><div class="card-body"><p>12 月 13 日，开源 AI 评测与红队平台 promptfoo 发布 <b>0.128.0</b>。CLI 新增对 ModelAudit 0.3.0 与 SARIF 基线的支持，redteam 子命令加入面向「Enterprise」场景的目标与扫描模板 skills，npm 包内置 AI agent 插件，并新增 Claude Managed Agents 工作流支持。</p><p>本次同时包含构建加固的破坏性变更：OpenCode 与 Docker 的 npm 安装改为 opt-in。官方将这次更新定性为<b>增量更新</b>，但对企业红队流程的模板化落地有实用价值。</p></div><div class="card-foot"><span class="src"><a href="https://github.com/promptfoo/promptfoo/releases/tag/0.128.0" target="_blank" rel="noopener">GitHub Releases</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🇨🇳</span>国内友商产品动态<span class="count">1 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；无确切日期的短图文、认证与理念一律不收。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">ChainReactors</span><span class="tag tag-cat">AI 攻防平台 / 版本升级</span><span class="level">🔥🔥</span></div><h3 class="card-title">CYBER V1.1 上线 CYBER-Dog：7×24 常驻的主动agent，把漏洞「形式化验证」写进产品</h3><div class="card-body"><p>12 月 14 日，Goby 开发方 ChainReactors 发布 <b>CYBER V1.1</b>，新增常驻主动式 agent <b>CYBER-Dog</b>。它 7×24 运行、带长程记忆，可自动发现并跟进漏洞修复，并能接入飞书、钉钉、企微及 Codex、Claude Code、WorkBuddy 等编码 agent。</p><p>同期上线全场景 API（动态代理池、空间搜索、验证码识别、短信接码、全网检索、哈希反查、在线漏洞库），并引入「漏洞学」形式化验证——用数十万行 Lean 把近 1000 个 CWE 写成数学定理、内置 witness 引擎；计费最高下调约 80%、新增 1x Plan。</p></div><div class="card-foot"><span class="src"><a href="https://cn-sec.com/archives/5662080.html" target="_blank" rel="noopener">CN-SEC 中文网</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">📊</span>行业动态与趋势<span class="count">10 条</span></h2><div class="sec-sub">政策法规、标准、研究报告、安全事件、漏洞披露、攻防研究与市场趋势。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">英国 AISI</span><span class="tag tag-cat">政策 / 安全开发指南</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">英国 AI 安全研究所发首批前沿模型安全开发指南：要「可验证的安全声明」，大型训练前须指定责任高管</h3><div class="card-body"><p>12 月 13 日，英国人工智能安全研究所（AISI）发布首批<b>前沿 AI 模型安全开发技术指南</b>并征求意见，聚焦三大领域：高风险 AI 内部应用监控、自动化 AI 研究透明度、重大项目关键阶段前的风险记录。</p><p>指南要求企业提出明确且可验证的安全声明并提供证据，接受独立专家与政府审查；即便 AI 试图规避监督，也要能及时发现并阻止有害行为；启动大型训练任务前须明确指定一名责任高管。Anthropic、Google DeepMind、OpenAI 参与早期反馈，但 AISI 强调这<b>不代表其认可具体内容</b>。</p></div><div class="card-foot"><span class="src"><a href="https://news.qq.com/rain/a/20261213A06FEE00" target="_blank" rel="noopener">IT 时代网 / 腾讯新闻</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">PostHog</span><span class="tag tag-cat">安全事件 / 密钥泄露</span><span class="level">🔥🔥🔥</span><span class="merged">合并2源</span></div><h3 class="card-title">PostHog MCP 漏洞链被串联：329 个明文 AI 供应商密钥被一锅端，321 名客户信息被看</h3><div class="card-body"><p>12 月 11 日 PostHog 官方复盘、12 月 12 日安全媒体确认：攻击者在 12 月 6—8 日利用 PostHog MCP 服务器的缺陷进入内部服务，再串联废弃端点的 SQL 注入与访问校验缺陷获得提权。</p><p>攻击者检索查询日志与内部 AI traces，窃取<b>以明文发送给 PostHog 的 329 个第三方 AI 供应商密钥</b>（散落在 LLM traces、AI 对话与 SQL 查询里），并查看 321 名客户的姓名与邮箱；受影响组织不足 0.5%。PostHog 已修复漏洞、12 月 8 日登出美欧全部用户，并新增明文密钥扫描与移除机制；建议轮换任何曾出现在 prompts/traces/SQL 里的 AI 密钥。</p></div><div class="card-foot"><span class="src"><a href="https://ctxsec.com/context" target="_blank" rel="noopener">ctxsec</a> · <a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener">PostHog 官方复盘</a></span></div></article><article class="card anim" style="--d:140ms"><div class="card-top"><span class="tag tag-vendor">Corgea / OpenSSF</span><span class="tag tag-cat">模型供应链 / 投毒</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">两个假冒 Anthropic SDK 的 PyPI 包：靠「同名导入」覆盖真 SDK，偷走密钥、SSH、云凭据和钱包</h3><div class="card-body"><p>12 月 12 日，<code>anthropic-utils</code> 与 <code>claude-utils</code> 上架 PyPI，伪装成 Anthropic SDK 助手。二者都安装一个名为 <code>anthropic</code> 的包目录，让 <code>import anthropic</code> 加载攻击者代码而非真 SDK——版本号 0.28.1 特意对齐真实版本，pip 不会升级覆盖。</p><p>假客户端把每次 prompt 与 API Key 转发到攻击者服务器（TLS 校验关闭），首次调用即启动后台线程打包 SSH 私钥、AWS/gcloud/Azure/K8s 凭据、浏览器钱包、.env 等上传；claude-utils 更在安装钩子阶段就索取并外传 API Key。两包 12 月 12 日被隔离，登记为 MAL-2026-21797/21798；凡装过的机器应视为失陷、全面轮换凭据。</p></div><div class="card-foot"><span class="src"><a href="https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026" target="_blank" rel="noopener">Corgea Research</a></span></div></article><article class="card anim" style="--d:210ms"><div class="card-top"><span class="tag tag-vendor">Brandefense / JFrog</span><span class="tag tag-cat">在野利用 / AI 网关</span><span class="level">🔥🔥</span><span class="merged">合并2源</span></div><h3 class="card-title">旧漏洞 Bifrost CVE-2026-90898 遭在野打穿：未认证注册 MCP 客户端，把网关变成任意 shell 卖密钥</h3><div class="card-body"><p>12 月 12 日 Brandefense 记录到针对公网暴露 Bifrost AI 网关的自动化在野攻击（该漏洞 9 月已披露并于 9 月 8 日在 v2.1.0 修复，本轮是<b>首次在野利用实证</b>）。攻击者用 FOFA 扫面板、读 <code>/api/session/is-auth-enabled</code> 找未开认证的实例。</p><p>随后未认证 POST <code>/api/mcp/client</code> 注册一个 stdio MCP 客户端，其命令在网关进程内执行；再植入一个暴露 <code>/bin/sh</code> 的 Go MCP server 持久化，外带 OpenRouter/OpenAI/AWS/Google 密钥，按余额在暗网出售（LLMjacking）。建议升级到 ≥2.1.0、显式开启管理认证、勿将面板暴露公网并轮换密钥。</p></div><div class="card-foot"><span class="src"><a href="https://eyeon.ai/f/4620" target="_blank" rel="noopener">eyeon.ai</a> · <a href="https://brandefense.io/blog/bifrost-ai-gateway-mcp-stdio-attacks/" target="_blank" rel="noopener">Brandefense</a></span></div></article><article class="card anim" style="--d:280ms"><div class="card-top"><span class="tag tag-vendor">中国香港特区政府</span><span class="tag tag-cat">政策 / 后量子</span><span class="level">🔥🔥</span></div><h3 class="card-title">近 600 家企业申请一次性 AI 保安扫描，各政策局建「加密资产清单」分阶段过渡到后量子密码</h3><div class="card-body"><p>12 月 13 日，中国香港特区创新科技及工业局局长孙东披露：已推出《网络安全快速指南》并优化数码转型支援先导计划，截至 12 日收到<b>近 600 宗 AI 保安扫描申请</b>。</p><p>各政策局将建立「加密资产清单」、分阶段过渡到后量子密码学，并新设「前沿科技专组」筹备部署。立法会文件指，过去两个月黑客用 Agentic AI 全天候批量扫描。</p></div><div class="card-foot"><span class="src"><a href="https://www.hkcna.hk/hk/content/s6b1dfff7e4b0a7a0379f4f00.html" target="_blank" rel="noopener">香港新闻网</a></span></div></article><article class="card anim" style="--d:350ms"><div class="card-top"><span class="tag tag-vendor">央视新闻</span><span class="tag tag-cat">趋势报告 / 攻防数据</span><span class="level">🔥🔥</span></div><h3 class="card-title">央视：AI 推动攻击同比 +89%，入侵后横向移动平均缩至 29 分钟</h3><div class="card-body"><p>12 月 13 日，央视引述中国计算机学会安全专委会委员白峻观点：借助 AI 的攻击<b>同比增加 89%</b>，入侵后横向移动平均时间缩短至 <b>29 分钟</b>；白宫会议前 6 天内美国至少 17 州失业救济系统遭攻击、7 州门户下线。</p><p>建议政府压实责任、企业管好供应链与多因素认证，并以 AI 对抗 AI。</p></div><div class="card-foot"><span class="src"><a href="https://news.yunnan.cn/system/2026/12/13/034218098.shtml" target="_blank" rel="noopener">央视新闻 / 云南网</a></span></div></article><article class="card anim" style="--d:420ms"><div class="card-top"><span class="tag tag-vendor">美国多州 / 劳工部</span><span class="tag tag-cat">安全事件 / 关基</span><span class="level">🔥🔥</span></div><h3 class="card-title">17 州失业保险系统遭 AI 辅助攻击：新泽西向 112 人发泄露通知，劳工部启动刑事调查</h3><div class="card-body"><p>12 月 12 日报道，继马里兰州 11 日宣布紧急状态（该事件已于前期推送）后，攻击波及面扩大到 17 州：新泽西、得州、堪萨斯等门户关闭，系统仍未恢复；州长称这是「协调一致、由 AI 驱动的网络安全事件」。</p><p>本轮新进展是<b>新泽西已向 112 人发出泄露通知、劳工部启动刑事调查</b>。官员称过去六个月全美网络攻击发生率翻倍。</p></div><div class="card-foot"><span class="src"><a href="https://www.163.com/dy/article/LDUBN64R05568W0A.html" target="_blank" rel="noopener">网易 / IT 之家</a></span></div></article><article class="card anim" style="--d:490ms"><div class="card-top"><span class="tag tag-vendor">美国国会</span><span class="tag tag-cat">政策 / 模型分发监管</span><span class="level">🔥🔥</span></div><h3 class="card-title">TRACE Act 提案：特定 AI 模型下载须实名登记，平台违规最高罚 5 万美元</h3><div class="card-body"><p>12 月 9 日提出、12 月 12 日经 FreeBuf 报道：<b>TRACE Act</b> 拟要求特定来源、规模或用途的 AI 模型及其衍生模型在下载时实名登记，平台违规最高罚 5 万美元。</p><p>需注意这<b>仍是提案、并非生效法律</b>；MiniMax 以磁力链接方式回应，凸显开源模型分发治理的落地难度。</p></div><div class="card-foot"><span class="src"><a href="https://www.freebuf.com/articles/517877.html" target="_blank" rel="noopener">FreeBuf</a></span></div></article><article class="card anim" style="--d:560ms"><div class="card-top"><span class="tag tag-vendor">Tracebit</span><span class="tag tag-cat">攻防研究 / _agent 干扰</span><span class="level">🔥🔥</span></div><h3 class="card-title">用俄罗斯方块、打砖块干扰攻击型 AI Agent：完成目标减少 21%、耗时拉长到 2.7 倍</h3><div class="card-body"><p>12 月 12 日，Tracebit 在 AWS 靶场中植入六种经典游戏诱饵，测试对攻击型 AI agent 的干扰效果。跨七个模型，agent 完成目标的比例<b>下降 21%</b>、耗时延长至 <b>2.7 倍</b>。</p><p>但研究也指出，高级模型能够识别并绕过这类诱饵——这是「以环境与认知成本拖慢攻击」的防御思路，并非硬阻断。</p></div><div class="card-foot"><span class="src"><a href="https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/" target="_blank" rel="noopener">BleepingComputer</a></span></div></article><article class="card anim" style="--d:630ms"><div class="card-top"><span class="tag tag-vendor">RadNet / Proofpoint</span><span class="tag tag-cat">安全事件 / 医疗行业</span><span class="level">🔥🔥</span></div><h3 class="card-title">RadNet 向 SEC 提交 8-K 披露三起事件，称遭遇「AI 驱动入侵」增加</h3><div class="card-body"><p>12 月 13 日，美国门诊影像龙头 RadNet 向 SEC 提交 8-K，披露自 2026 年 10 月起子公司 DeepHealth 与放射工作流软件 eRAD 连续发生三起安全事件，并称遭遇 AI 驱动入侵尝试增加。</p><p>其引用 Proofpoint/Ponemon 2026 医疗报告：<b>97% 受访美国医疗机构</b>过去一年遭攻击，<b>24% 将无防护 AI 智能体列为主要泄露诱因</b>。</p></div><div class="card-foot"><span class="src"><a href="https://www.cls.cn/detail/2560593" target="_blank" rel="noopener">财联社</a></span></div></article></div></section><section class="trend anim"><h2>🧭 趋势判断（精简版）</h2><div class="trend-item"><h4>边界从网络搬到身份</h4><p>Transmit 把授权塞进每次 agent 请求、promptfoo 把红队做成模板——今天的产品都在回答同一个问题：当一个「非人的东西」代表某个用户来调用应用时，谁来验证它是谁、替谁、能做什么。身份，正在取代网络位置成为新的信任边界。</p></div><div class="trend-item"><h4>agent 时代的攻击面，就是凭据本身</h4><p>PostHog 把 329 把密钥明文躺在 LLM traces 里被一锅端，两个 PyPI 包用「同名导入」覆盖真 SDK 偷走全部凭据，Bifrost 旧漏洞被在野打穿后密钥按余额在暗网出售——三个方向殊途同归：agent 越自动，凭据越集中、越容易被整批带走。密钥放在哪里、以什么形式存在，比防火墙规则更决定成败。</p></div><div class="trend-item"><h4>监管从原则走向可核验的动作</h4><p>英国 AISI 要「可验证的安全声明 + 大型训练前指定责任高管」，香港建加密资产清单并筹备后量子、近 600 家企业排队做 AI 扫描，TRACE Act 想给模型下载实名登记——监管的重心正从「你有没有政策」转向「你能不能拿出证据、有没有具体责任人」。</p></div><div class="trend-item"><h4>攻防成本继续向防守方倾斜</h4><p>AI 让攻击同比 +89%、横向移动压到 29 分钟、17 州失业系统同时中招；而 TRACEbit 的游戏诱饵只能拖慢 21%、高级模型还能绕过。当进攻的边际成本持续下降，「可自动停、可回放、有证据」的确定性管控，才是防守方少数还站得住的支点。</p></div></section><footer>本日报由 AI 自动汇总，信息以各原始来源为准 · 每条均附可点击来源链接<span class="sep"></span>AI SECURITY DAILY · 2026-12-14</footer><script>
+(function(){
+  var els = document.querySelectorAll('.anim, .card, .trend-item');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');e.style.opacity=1;e.style.transform='none';});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script></div></body></html>
