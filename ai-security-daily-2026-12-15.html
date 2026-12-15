@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 安全日报 · 2026-12-15</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --line:#1f2937; --line2:#26334a;
+  --txt:#e5e7eb; --txt2:#9ca3af; --txt3:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; letter-spacing:.01em;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(91,108,247,.16),transparent 62%),
+                   radial-gradient(800px 460px at 88% 2%,rgba(236,72,153,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+.hero{padding:66px 0 34px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#c7d2fe;background:rgba(91,108,247,.12);
+  border:1px solid rgba(139,92,246,.34);border-radius:999px;
+  padding:6px 15px;margin-bottom:20px;
+}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--g3);display:block;
+  box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.hero .date{color:var(--txt2);font-size:15px}
+.hero .date b{color:var(--txt);font-weight:600}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{
+  min-width:132px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,24,39,.95),rgba(17,24,39,.6));
+  border:1px solid var(--line);
+}
+.stat .n{font-size:27px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1),var(--g3));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.25}
+.stat .l{font-size:12.5px;color:var(--txt2);margin-top:2px}
+
+.overview{
+  margin:34px 0 8px;padding:26px 28px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(91,108,247,.13),rgba(139,92,246,.07) 45%,rgba(236,72,153,.07));
+  border:1px solid var(--line2);
+}
+.overview h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.overview h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--g2);
+  box-shadow:0 0 12px rgba(139,92,246,.9)}
+.overview p{color:#d1d5db;font-size:15px}
+.overview b{color:#fff;font-weight:600}
+
+.sec{margin-top:56px}
+.sec-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-icon{font-size:22px}
+.count{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.14);
+  border:1px solid rgba(91,108,247,.3);border-radius:999px;padding:2px 10px}
+.sec-sub{color:var(--txt3);font-size:13px;margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 21px 17px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:#334155;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85)}
+.card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;white-space:nowrap;line-height:1.5}
+.tag-vendor{color:#c7d2fe;background:rgba(91,108,247,.15);border:1px solid rgba(91,108,247,.34);
+  font-weight:600}
+.tag-cat{color:#a7f3d0;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26)}
+.level{margin-left:auto;font-size:12.5px;letter-spacing:1px;flex-shrink:0}
+.merged{font-size:11px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;
+  padding:2px 7px;white-space:nowrap}
+
+.card-title{font-size:16.5px;font-weight:700;line-height:1.55;margin-bottom:11px;color:#f3f4f6;
+  letter-spacing:-.005em}
+.card-body{font-size:14px;color:#b6bec9;line-height:1.85}
+.card-body b{color:#f0f2f5;font-weight:600;
+  background:linear-gradient(180deg,transparent 62%,rgba(139,92,246,.22) 62%);padding:0 1px}
+
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--txt3);line-height:1.9}
+.src a{color:#a5b4fc;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.32);
+  transition:color .2s,border-color .2s}
+.src a:hover{color:#e9d5ff;border-color:#e9d5ff}
+
+.trend{margin-top:58px;padding:28px 30px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(17,24,39,.9),rgba(10,10,10,.6));
+  border:1px solid var(--line2)}
+.trend h2{font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.trend-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.trend-item:last-child{border-bottom:none;padding-bottom:0}
+.trend-item h4{font-size:15px;color:#e9d5ff;margin-bottom:6px;font-weight:600}
+.trend-item p{font-size:13.5px;color:#a9b1bd;line-height:1.85}
+.trend-item b{color:#f0f2f5}
+
+footer{margin-top:46px;text-align:center;color:var(--txt3);font-size:12.5px;line-height:2}
+footer .sep{display:inline-block;width:34px;height:2px;border-radius:2px;margin:0 8px;
+  background:linear-gradient(90deg,var(--g1),var(--g3));vertical-align:middle}
+
+.anim{opacity:0;transform:translateY(26px)}
+.anim.in{opacity:1;transform:none;
+  transition:opacity .72s cubic-bezier(.2,.7,.3,1),transform .72s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d,0ms)}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px 60px}
+  .hero{padding:44px 0 24px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .overview,.trend{padding:20px 18px}
+  .card{padding:17px 16px 14px}
+  .stat{min-width:calc(50% - 6px);padding:13px 14px}
+  .stat .n{font-size:23px}
+}
+</style></head><body><div class="wrap"><header class="hero"><span class="badge"><i></i>AI SECURITY DAILY</span><h1>🤖 AI 安全日报</h1><div class="date"><b>2026 年 12 月 15 日 · 周二</b> · 国际 3 / 国内 0 / 行业 10</div><div class="stats"><div class="stat"><span class="n">3</span><span class="l">国际产品</span></div><div class="stat"><span class="n">0</span><span class="l">国内产品</span></div><div class="stat"><span class="n">10</span><span class="l">行业动态</span></div><div class="stat"><span class="n">13</span><span class="l">总计</span></div></div></header><section class="overview anim"><h2><span class="dot"></span>AI 总览</h2><p>今天产品侧很克制，真正站得住的具名新品只有三条：<b>PRE Security 的 FORENSEEK</b> 让 AI agent 自己写 SQL、Python 做攻击后取证，但特意用独立模型交叉验证、把「已证实」和「待验证」分开；Imperva 给 AI Application Security 加了 30+ 语言护栏和自然语言查事件的 Ask AI；Jurin Aegis 把 AI 红队做成可完全离线跑在客户 GPU 上的服务。国内产品位本窗口空窗——头部厂商的动作全在认证、榜单、业绩会和大会理念上，没有一条能答出「哪家哪个产品哪个功能变了」，按老规矩留空，不拿行业内容凑数。</p><p>行业侧信息密度高，主线是<b>「AI 把攻防的时间尺度都压缩了」</b>：微软 IIS 一个漏洞，配上 AI，就让美国近 80 个联邦与政府机构（含 NASA、能源部、核实验室）中招；AWS 蜜罐里针对 AI 系统的攻击一年涨约 800%、新诱饵最快 87 秒被发现、一个自主 agent 348 毫秒就取走凭据；JPCERT 看到的则是窃 IAM 密钥调 Bedrock、Shodan 搜暴露模型服务。防守和治理这边也在往「可核验」上收：三部门实施意见把安全可控列为智能体首要原则、金融智能体国标要保留人工熔断、院士提醒 AI 已在攻击密码学底层数学难题。<b>一句话收束：当 AI 能自动动手、几秒内取走凭据，真正值钱的不再是「检测准不准」，而是「这个动作谁批的、能不能自动停、结论有没有证据」。</b></p></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🏢</span>国际友商产品动态<span class="count">3 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；报告、认证、监管归行业。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">PRE Security</span><span class="tag tag-cat">AI 取证 / 事件调查平台</span><span class="level">🔥🔥</span></div><h3 class="card-title">FORENSEEK 发布：让 AI agent 自己写 SQL 和 Python 做取证，独立模型交叉验证后再下结论</h3><div class="card-body"><p>12 月 14 日，AI 原生安全公司 PRE Security 发布 <b>FORENSEEK™</b>——一款「攻击后调查」平台，由 AI agent 承担实际取证工作：对组织的安全数据编写并执行 SQL 查询、Python 程序与统计分析，然后自行核对结果，重建攻击者如何进入、停留多久、触及哪些系统、带走什么。</p><p>平台主打「计算取证」：通过 <b>SeekGPT™</b> 用自然语言描述要查什么，系统自动规划并执行；数据横跨 AWS S3 数据湖、SIEM、EDR、网络日志、企业应用与邮件文档；发现生成代码或分析逻辑有误会<b>自我纠错并重跑</b>；最后由独立 AI 模型交叉验证、调查员复核，报告明确区分「已证实事实」与「待验证假设」。客户自带模型 API Key 以控制 token 开销，现已通过全球分销渠道上市。厂商未披露量化基准，效果口径待独立核验。</p></div><div class="card-foot"><span class="src"><a href="https://www.prnewswire.com/news-releases/pre-security-launches-forenseek-an-ai-native-platform-for-evidence-backed-breach-investigations-302966597.html" target="_blank" rel="noopener">PR Newswire（厂商新闻稿）</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">Thales / Imperva</span><span class="tag tag-cat">LLM 护栏 / 安全 Copilot</span><span class="level">🔥🔥</span></div><h3 class="card-title">Imperva AI Application Security 更新：护栏自动翻译 30+ 语言，新增 Ask AI 自然语言查安全事件</h3><div class="card-body"><p>12 月 13 日，Thales 旗下 Imperva 在官方 release notes 公布 <b>AI Application Security</b> 两项新能力，自当周起分批 rollout（处于 controlled availability）。</p><p>其一为<b>多语言护栏</b>：对 30 多种语言先自动翻译再做护栏检查，解决非英语内容绕过内容过滤的问题；其二为 <b>Ask AI</b>，可基于账户数据用自然语言回答安全事件、配置与违规趋势等问题。功能面向已部署该产品的客户，属具名产品的增量更新。</p></div><div class="card-foot"><span class="src"><a href="https://docs-cybersec.thalesgroup.com/bundle/cloud-application-security/page/release-notes/2026-12-13.htm" target="_blank" rel="noopener">Thales 官方文档</a></span></div></article><article class="card anim" style="--d:140ms"><div class="card-top"><span class="tag tag-vendor">Jurin AI</span><span class="tag tag-cat">AI 红队 / 离线安全模型</span><span class="level">🔥</span></div><h3 class="card-title">Jurin Aegis 推出：把 AI 攻击视角测试做成可完全离线运行的服务，模型跑在客户自己的 GPU 上</h3><div class="card-body"><p>12 月 15 日，Jurin AI 发布 <b>Jurin Aegis</b>，一套「白手套」式 AI 网络安全服务，核心是名为 <b>JJ-Jomon-Cyber</b> 的安全模型，可完全离线运行在客户自有 GPU 上，不把代码与数据送出企业。</p><p>服务提供攻击视角测试、权限检查、修复建议与复测，并支持英文与日文报告。需注意其为定制化服务而非标准化软件、效果数据为厂商自述、未经第三方评测，故仅列为值得关注一级。</p></div><div class="card-foot"><span class="src"><a href="https://www.einpresswire.com/article/962503704/jurin-ai-introduces-jurin-aegis-a-white-glove-ai-cybersecurity-service-to-help-protect-company-value" target="_blank" rel="noopener">EIN Presswire（厂商稿）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🇨🇳</span>国内友商产品动态<span class="count">0 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；无确切日期的短图文、认证与理念一律不收。</div></div><div class="grid"><article class="card anim" style="--d:0ms;grid-column:1/-1"><div class="card-top"><span class="tag tag-vendor">本窗口无合格国内新品</span><span class="tag tag-cat">产品位判断</span><span class="level">—</span></div><h3 class="card-title">国内产品位本窗口为空：热度集中在认证、榜单、业绩会与大会理念</h3><div class="card-body" style="columns:2;column-gap:34px"><p>逐条核对后，本窗口（12 月 12—15 日）国内头部厂商的动作没有一条能答出「哪家哪个产品哪个功能/版本变了」，按「宁缺毋滥」留空，不拿行业内容凑数。五类挡稿如下。</p><p><b>① 大会 / 技术理念：</b>华为星河 AI 三层安全围栏、绿盟「智慧安全 4.0」与风云卫双引擎、天融信「AI 全生命周期 1+3+X」体系、天翼安全全栈 AI 安全，均为论坛演讲与技术理念。</p><p><b>② 无日期短图文：</b>奇安信智能体安全平台 / AI 安全网关、深信服安全 GPT 2.0、绿盟清风卫产品矩阵、安恒恒脑 AI 代码审计 2.0 等均为视频号短图文，无确切日期与产品页。</p><p><b>③ 资质认证：</b>360 大模型卫士增强级检测证书、360 智能体安全系统过信通院评估、奇安信三款产品过昇腾认证、绿盟数据分类分级智能体获认证。</p><p><b>④ 榜单 / 案例：</b>奇安信 Qcode Agents 与 IDC MarketScape 领导者象限、天融信 AI+ 运营入选典型案例、360 案例入选。</p><p><b>⑤ 业绩会 / 已推：</b>天融信 12-14 投资者关系活动、绿盟 12-08 调研（AI-PTS 2.0 等，无发布日期）；快快云 AI 安全网关（12-10）超窗、ChainReactors CYBER V1.1 与腾讯 AI-Infra-Guard 已在既往期推送。</p></div><div class="card-foot"><span class="src"></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">📊</span>行业动态与趋势<span class="count">10 条</span></h2><div class="sec-sub">政策法规、标准、研究报告、安全事件、漏洞披露、攻防研究与市场趋势。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">路透社 / SocRadar</span><span class="tag tag-cat">安全事件 / 关基</span><span class="level">🔥🔥🔥</span><span class="merged">合并多源线索</span></div><h3 class="card-title">微软 IIS 漏洞被 AI 放大：美国约 80 个联邦与政府机构遭新一轮入侵，含 NASA、能源部、核实验室</h3><div class="card-body"><p>12 月 15 日路透社报道：微软 IIS 软件近期曝出漏洞后，美国 NASA、能源部、专利商标局、国家公园管理局、橡树岭国家实验室、内华达国家安全试验场等<b>近 80 个联邦、州和地方政府机构</b>遭新一轮黑客攻击，攻击过程中使用了 AI 工具。</p><p>追踪方 SocRadar 称「有了 AI，攻击者行动速度最高可达过去的 100 倍」，因 IIS 应用广、漏洞易利用，规模与速度前所未有；两名黑客因不慎暴露自身数据而被发现，其日志记录了逐步攻破目标的过程（如从 NASA 窃取登录凭据与邮箱文件）。受害机构多数未回应，Hudson Rock 等估计潜在受害者<b>超过 300 家</b>。</p><p>注意：本轮与前期已推的「17 州失业保险系统遭 AI 攻击」是<b>不同攻击链</b>（本轮入口为 IIS 漏洞）。文章未证实 FBI 专项行动等细节，故不采用。</p></div><div class="card-foot"><span class="src"><a href="https://news.qq.com/rain/a/20261215A04T8900" target="_blank" rel="noopener">腾讯新闻 / IT之家（转路透社）</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">中科院院士 / 量子大会</span><span class="tag tag-cat">量子安全 × AI / 交叉</span><span class="level">🔥🔥</span><span class="merged">合并2源</span></div><h3 class="card-title">院士：规模化量子计算机尚不足威胁密码时，AI 已在攻击密码学底层数学难题；企业探索「量子+AI」</h3><div class="card-body"><p>12 月 13 日，中科院院士彭承志在 2026 量子科技和产业大会表示：以往认为量子通信的机遇在于量子计算机成熟后威胁传统密码，但现实是<b>在量子计算机远未成熟时，已看到 AI 针对密码学底层数学难题发起攻击</b>。他援引 12 月 5 日 OpenAI 与 Anthropic 联合声明（发现部分互联网密码技术的数学弱点、后量子迁移提前至 2027 上半年），并讨论 BQP 是否等于 BPP 这一关乎量子优势的问题。</p><p>12 日潘建伟院士建议尽早向抗量子密码迁移、走「量子保密通信 + PQC」混合路线；中国电信发布融合 QKD 与 PQC 的分布式密码体系；国盾量子发布量子计算操作系统 <b>ez-Q OS</b>（源自中科大，可自动校准、调度多台量子计算机，内测已在中电信量子集团、浙江大学应用）。</p><p>本条主体为中国量子产业界与企业产品，与前期已推的「两实验室联合声明」「NSA 限制 AI 密码研究」主体、落点不同，按三要素判据分列。</p></div><div class="card-foot"><span class="src"><a href="https://news.cyol.com/gb/keji/articles/2026-12/14/content_Q4Ep0jfpM0.html" target="_blank" rel="noopener">中青在线 / 澎湃新闻</a> · <a href="https://news.qq.com/rain/a/20261212A0D2VW00" target="_blank" rel="noopener">腾讯新闻（潘建伟，转上海证券报）</a></span></div></article><article class="card anim" style="--d:140ms"><div class="card-top"><span class="tag tag-vendor">AWS</span><span class="tag tag-cat">市场数据 / 攻防趋势</span><span class="level">🔥🔥</span></div><h3 class="card-title">AWS 蜜罐：针对 AI 系统的攻击尝试一年从 68 万涨到 620 万次（+800%），新诱饵最快 87 秒被找到</h3><div class="card-body"><p>AWS 公布全球蜜罐网络 MadPot 过去 12 个月观察：2026 年 Q1—Q3，针对 AI 软件已知漏洞的攻击尝试<b>从约 68 万次增至 620 万次（约 +800%）</b>，同期其他技术合计仅 +80%；新上线 AI 诱饵首次被攻击的中位时间从 2024 年的 19.5 小时缩至 2026 年的 107 分钟，最快一次<b>仅 87 秒</b>。</p><p>两个实证案例：其一，攻击者在诱饵 MCP 服务器写入藏有指令的假工具说明，诱导 agent 外泄凭据、写勒索软件；其二，一个自主 AI agent 读完工具说明后 <b>348 毫秒</b>取走假凭据，<b>12.7 分钟内执行 94 个动作</b>（申请 Bedrock 密钥、设排程驻留、盘点 S3/IAM），AWS 以「中等信心」判断为自主运行的 AI 代理。</p><p>数据来自 AWS 自有传感器、AWS 同时销售相关安全服务，第三方无法复现，仅作趋势参考。原始报告 12 月 3 日发布、本窗口由媒体转述。</p></div><div class="card-foot"><span class="src"><a href="https://trendmonthly.com/news/aws-madpot-exposed-ai-systems-target" target="_blank" rel="noopener">趋势新闻（转 AWS MadPot）</a></span></div></article><article class="card anim" style="--d:210ms"><div class="card-top"><span class="tag tag-vendor">JPCERT/CC</span><span class="tag tag-cat">研究报告 / 资源滥用</span><span class="level">🔥🔥</span></div><h3 class="card-title">JPCERT 通报攻击者获取 AI 资源的三类途径：窃 IAM 密钥调 Bedrock、Shodan 搜暴露服务、篡改代理注假工具</h3><div class="card-body"><p>据 360 Netlab 周报披露，JPCERT/CC 通报攻击者获取 AI 资源的三类途径：① 窃取 AWS IAM 密钥调用 Amazon Bedrock，产生数百万日元账单，并攻陷 EC2 作跳板运行 Claude Code 攻击第三方；② 用 Shodan 搜索暴露在外的 Ollama、Gradio、ComfyUI、Open WebUI 等服务；③ 篡改 LLM 代理代码注入伪造工具调用，窃取用户 Anthropic OAuth 令牌并外传设备信息。</p><p>330 台受查服务器中发现多家服务配置存在问题。JPCERT/CC 强调<b>迄今未观察到 AI 被用于利用零日漏洞</b>，且「仅发现配置」不等于已被实际利用，归因有边界，不宜夸大。</p></div><div class="card-foot"><span class="src"><a href="https://blog.netlab.360.com/aian-quan-zhuan-ti-zhou-bao-20261211/" target="_blank" rel="noopener">360 Netlab Blog</a></span></div></article><article class="card anim" style="--d:280ms"><div class="card-top"><span class="tag tag-vendor">网信办 / 发改委 / 工信部</span><span class="tag tag-cat">政策 / 智能体治理</span><span class="level">🔥</span></div><h3 class="card-title">三部门《智能体规范应用与创新发展实施意见》：把「安全可控」列为智能体发展首要原则</h3><div class="card-body"><p>12 月 15 日《经济日报》刊文解读：国家网信办、国家发改委、工信部此前联合印发<b>《智能体规范应用与创新发展实施意见》</b>，把「安全可控」列为智能体发展首要原则。文章提出应以源头预防与过程管控并重，推动安全治理从被动响应转向主动设防、把防范关口前移至研发部署全环节。</p><p>文章对比治理模式：美国「先发展、后规制、重惩戒」、欧盟依托《AI 法案》风险分级准入，我国则强调发展与安全的动态平衡。同期解读还给出案例数据（某政务智能体异常行为识别准确率超 99%、某 AI 机器人 30 分钟还原全链路行为轨迹），为案例方自述、非第三方评测。</p><p>注：此为媒体评论解读、政策系「此前」印发，非当日新发布；与前期工信部 42 号文、网信办乌镇表态一脉相承。</p></div><div class="card-foot"><span class="src"><a href="https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261215_3330258.shtml" target="_blank" rel="noopener">中国经济网 / 经济日报</a></span></div></article><article class="card anim" style="--d:350ms"><div class="card-top"><span class="tag tag-vendor">OWASP / 安全社区</span><span class="tag tag-cat">最佳实践 / Agent 安全</span><span class="level">🔥</span></div><h3 class="card-title">AI 编程智能体安全治理手册：间接注入八大入口，OWASP Agentic Top10 把「目标劫持」列头号风险</h3><div class="card-body"><p>12 月 14 日，安全社区整理发布面向 AI 编程智能体的安全治理手册（参考 Devansh Goel 与 OWASP AI Agent 安全手册），归纳<b>间接提示注入八大入口</b>：GitHub Issue、PR 评论、README、第三方依赖文档、错误日志、网页邮件、MCP 工具描述元数据等；OWASP Agentic Top10 将 <b>Agent 目标劫持（ASI01）列为头号风险</b>。</p><p>手册剖析 Planner/Coder/Researcher/Tester/Reviewer/Executor 多 Agent 间污染沿任务链扩散的机制，提出五项落地原则：最小权限、高风险操作强制审批、默认只读三级权限体系、沙箱隔离 + 网络出口控制、短期 Token 单任务独立签发。核心判断是<b>大模型无法从根本上区分上下文内的可信指令与不可信外部数据</b>，边界必须靠外部权限与流程确定性管控。</p><p>属方法论二次整理、非新漏洞或官方标准，可供落地参考。</p></div><div class="card-foot"><span class="src"><a href="https://m.10jqka.com.cn/20261214/c682826933.shtml" target="_blank" rel="noopener">同花顺财经</a></span></div></article><article class="card anim" style="--d:420ms"><div class="card-top"><span class="tag tag-vendor">IDC</span><span class="tag tag-cat">研究报告 / 趋势预测</span><span class="level">🔥</span></div><h3 class="card-title">IDC 六大新兴技术观察：Agentic 时代「安全垂域大模型 + Agent Harness」协同，PQC 转向存量迁移</h3><div class="card-body"><p>IDC（赵卫京）12 月发布网络安全六大新兴技术观察，强调 Agentic 时代<b>「安全垂域大模型 + Agent Harness」协同</b>：安全理念从保护 IT 资产延伸到保护 AI 系统自身，主张 AI for Security 与 Security for AI 融合。</p><p>其中后量子密码（PQC）重心从算法标准转向<b>密码资产盘点与存量系统迁移</b>；IDC 称将在 2027 年发布相关 MarketScape / TechScape 报告。属厂商分析师观点，含对前沿模型密码研究的引用。</p></div><div class="card-foot"><span class="src"><a href="https://www.idc.com/resource-center/blog/" target="_blank" rel="noopener">IDC 咨询</a></span></div></article><article class="card anim" style="--d:490ms"><div class="card-top"><span class="tag tag-vendor">中国电子技术标准化研究院</span><span class="tag tag-cat">标准 / 数字身份</span><span class="level">🔥</span></div><h3 class="card-title">元宇宙首个强制性国标立项：数字人身份标识贯穿生产传播全过程，治形象仿冒与深度伪造</h3><div class="card-body"><p>12 月 9 日消息，元宇宙领域<b>首个强制性国家标准《元宇宙 分类与标识 数字人身份标识要求》正式立项</b>，拟建立全国统一的数字人身份标识体系，把身份标识贯穿数字人生产、传播全过程。</p><p>目标是以可核验、可追溯机制治理形象仿冒、成果盗用、内容篡改、电信诈骗等问题，落实「人工智能+」多元一体公共安全治理体系，目前已面向社会征集参编单位。注意<b>仅为立项、尚未发布标准文本</b>。</p></div><div class="card-foot"><span class="src"><a href="https://dzswgf.mofcom.gov.cn/news/43/2026/12/1796869959322.html" target="_blank" rel="noopener">商务部电子商务公共服务网（转中新社）</a></span></div></article><article class="card anim" style="--d:560ms"><div class="card-top"><span class="tag tag-vendor">CFCA / 金标委</span><span class="tag tag-cat">标准 / 金融智能体</span><span class="level">🔥</span></div><h3 class="card-title">金融智能体交易国标研制：明确「身份—意图—授权」责任链，高风险交易须保留人工复核熔断</h3><div class="card-body"><p>中金金融认证中心（CFCA）参与《人工智能 智能体互联 第 9 部分：智能体交易》国标研制，标准覆盖意图授权、协商缔约、收付履约、争议处理七大环节，明确<b>「身份—意图—授权」责任追溯链</b>与关键节点审计存证。</p><p>同期发布《金融智能体互联互通机制研究》，划定<b>委托授权须真实有效、高风险交易须保留人工复核熔断、身份可信≠业务可信</b>三条红线；评测平台采用 OSCAL 白盒合规 + 83 项技战法「黑盒数字蓝军」。国标仍在研制阶段、非已发布文本，日期偏早（12-03）。</p></div><div class="card-foot"><span class="src"><a href="https://www.cfbond.com/ejy/qyzxpd/4896246875.shtml" target="_blank" rel="noopener">中国财富网</a></span></div></article><article class="card anim" style="--d:630ms"><div class="card-top"><span class="tag tag-vendor">新华社技术局 等</span><span class="tag tag-cat">标准 / 内容安全</span><span class="level">🔥</span></div><h3 class="card-title">新闻行业大模型 4 项国标化指导文件发布，其中安全性要求覆盖语料到服务全链条</h3><div class="card-body"><p>由新华社技术局、媒体融合生产技术与系统国家重点实验室等起草的《新闻行业 大规模预训练模型》<b>4 项国家标准化指导性技术文件</b>发布（11 月 30 日发布、12 月 9 日集中报道）：GB/Z 362 实用性评测、GB/Z 363 多模态、GB/Z 364 安全性要求、GB/Z 365 研发数据要求。</p><p>其中 GB/Z 364 规定语料与训练数据、模型内生、生成内容、标识与溯源、服务与应用、安全治理全链条安全要求。为内容安全领域的标准化补充，发布日期略早于本窗口。</p></div><div class="card-foot"><span class="src"><a href="https://www.xmcm.org.cn/cmqy/xxmt/202612/t20261209_467216.html" target="_blank" rel="noopener">厦门传媒网</a></span></div></article></div></section><section class="trend anim"><h2>🧭 趋势判断（精简版）</h2><div class="trend-item"><h4>取证也要「基于证据，而非 AI 猜想」</h4><p>FORENSEEK 让 agent 自己写 SQL、Python 做取证，却特意加上独立模型交叉验证、并把「已证实事实」与「待验证假设」分开写——当 AI 开始承担调查工作，重心反过来落在「结论能不能追溯到源数据」。防御侧的下一个门槛不是 AI 写得快，而是 AI 给的结论能不能拿去对董事会、监管者和保险人交代。</p></div><div class="trend-item"><h4>攻击面从暴露的服务，扩到凭据和模型端点</h4><p>AWS 蜜罐里针对 AI 系统的攻击一年涨 800%、新诱饵最快 87 秒被发现，自主 agent 348 毫秒就取走假凭据；JPCERT 看到的是窃 IAM 密钥调 Bedrock、Shodan 搜暴露的 Ollama/ComfyUI、篡改代理注假工具。模型网关、MCP、云凭据成了新的入口，且被找到的速度远快于人工修补的节奏。</p></div><div class="trend-item"><h4>「谁批的、能不能停」被写进规则和手册</h4><p>三部门实施意见把「安全可控」列为智能体首要原则，OWASP Agentic Top10 把「目标劫持」列头号风险，金融智能体交易国标要求高风险交易保留人工复核熔断——政策、标准与最佳实践罕见地指向同一条：大模型分不清可信指令与外部数据，边界必须由权限、审批、身份和留痕这些确定性机制来守。</p></div><div class="trend-item"><h4>密码战的叙事从「未来量子」变成「当下 AI」</h4><p>彭承志院士的判断很直白：量子计算机还没成熟到能威胁密码，AI 却已经在攻击密码学的底层数学难题；同日中国电信发布 QKD+PQC 分布式体系、国盾量子发量子计算操作系统。叠加 AWS 的 +800% 攻击数据，「后量子迁移」正从远期规划变成现在就要盘点的资产清单。</p></div></section><footer>本日报由 AI 自动汇总，信息以各原始来源为准 · 每条均附可点击来源链接<span class="sep"></span>AI SECURITY DAILY · 2026-12-15</footer><script>
+(function(){
+  var els = document.querySelectorAll('.anim, .card, .trend-item');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');e.style.opacity=1;e.style.transform='none';});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script></div></body></html>
