@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 NGFW 厂商日报 · 2026-12-15</title>
+<style>
+  :root {
+    --bg:#0a0a0a; --card:#111827; --card-2:#0f1524;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+    --txt:#e5e7eb; --txt-2:#9ca3af; --txt-3:#6b7280;
+    --a:#5B6CF7; --b:#8B5CF6; --c:#EC4899; --link:#8B5CF6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, rgba(91,108,247,.14), transparent 62%),
+      radial-gradient(760px 380px at 88% -4%, rgba(236,72,153,.10), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 22px 80px; }
+
+  /* 顶栏 */
+  .topbar {
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    background:rgba(10,10,10,.74); border-bottom:1px solid var(--line);
+  }
+  .topbar-in { max-width:1180px; margin:0 auto; padding:13px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; letter-spacing:.2px; }
+  .brand i {
+    width:9px; height:9px; border-radius:50%; display:inline-block;
+    background:linear-gradient(135deg,var(--a),var(--b),var(--c));
+    box-shadow:0 0 0 4px rgba(139,92,246,.14);
+  }
+  .topbar .meta { font-size:12.5px; color:var(--txt-3); letter-spacing:.3px; }
+
+  /* Hero */
+  .hero { padding:64px 0 34px; }
+  .hero .kicker {
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.6px;
+    color:var(--txt-3); text-transform:uppercase; margin-bottom:18px;
+  }
+  .hero h1 {
+    font-size:clamp(30px,4.6vw,46px); line-height:1.18; font-weight:800; letter-spacing:-.8px;
+    background:linear-gradient(100deg,#fff 8%,#c7d2fe 42%,#a5b4fc 66%,#f9a8d4 96%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero .sub { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13.5px; color:var(--txt-2); }
+  .hero .sub b { color:#fff; font-weight:600; }
+  .hr-grad { height:1px; margin:30px 0 0; background:linear-gradient(90deg,rgba(91,108,247,.55),rgba(139,92,246,.35),rgba(236,72,153,.25),transparent); }
+
+  /* AI 解读 */
+  .ai {
+    margin:34px 0 8px; padding:1px; border-radius:18px;
+    background:linear-gradient(130deg,rgba(91,108,247,.55),rgba(139,92,246,.35) 45%,rgba(236,72,153,.3));
+  }
+  .ai-in { background:linear-gradient(180deg,#101728,#0d1220); border-radius:17px; padding:26px 26px 22px; }
+  .ai-h { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:1.2px; color:#c7d2fe; margin-bottom:14px; }
+  .ai-h span.pill {
+    font-size:10.5px; letter-spacing:.6px; padding:2px 8px; border-radius:999px;
+    background:linear-gradient(135deg,rgba(91,108,247,.28),rgba(236,72,153,.24));
+    border:1px solid rgba(139,92,246,.35); color:#ddd6fe; font-weight:600;
+  }
+  .ai p { font-size:14.5px; color:#cbd5e1; line-height:1.9; margin-bottom:12px; }
+  .ai p:last-child { margin-bottom:0; }
+  .ai strong { color:#fff; font-weight:600; }
+
+  /* 版块 */
+  .sec { margin-top:52px; }
+  .sec-h { display:flex; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .sec-h h2 { font-size:19px; font-weight:700; letter-spacing:-.2px; }
+  .sec-h .bar { width:26px; height:3px; border-radius:2px; background:linear-gradient(90deg,var(--a),var(--b),var(--c)); }
+  .sec-h .cnt { font-size:12.5px; color:var(--txt-3); }
+  .sec-d { font-size:12.8px; color:var(--txt-3); margin-bottom:22px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; }
+
+  .card {
+    position:relative; background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--line); border-radius:15px; padding:20px 20px 17px;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1), border-color .28s, box-shadow .28s;
+  }
+  .card:hover {
+    transform:translateY(-3px); border-color:rgba(139,92,246,.42);
+    box-shadow:0 14px 36px -18px rgba(91,108,247,.55);
+  }
+  .card-top { margin-bottom:11px; }
+  .tag {
+    display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.5px;
+    padding:3px 10px; border-radius:999px; border:1px solid transparent;
+  }
+  .tag-vendor {
+    color:#c7d2fe; background:rgba(91,108,247,.14); border-color:rgba(91,108,247,.36);
+  }
+  .tag-industry {
+    color:#fbcfe8; background:rgba(236,72,153,.12); border-color:rgba(236,72,153,.32);
+  }
+  .card-title { font-size:16.5px; font-weight:650; line-height:1.62; letter-spacing:-.1px; margin-bottom:11px; color:#f3f4f6; }
+  .card-sum { font-size:13.6px; color:var(--txt-2); line-height:1.86; }
+  .card-sum strong { color:#e9d5ff; font-weight:600; }
+  .insight {
+    margin-top:14px; padding:11px 13px; border-radius:10px;
+    background:rgba(91,108,247,.07); border-left:2px solid rgba(139,92,246,.6);
+    font-size:12.9px; color:#a5b4fc; line-height:1.8;
+  }
+  .insight-k {
+    display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.8px;
+    color:#818cf8; margin-right:7px;
+  }
+  .card-links { margin-top:15px; padding-top:13px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:8px 16px; }
+  .card-links a {
+    font-size:12.6px; color:var(--link); text-decoration:none; font-weight:500;
+    transition:color .2s;
+  }
+  .card-links a:hover { color:#c4b5fd; text-decoration:underline; }
+
+  .empty {
+    padding:26px; border-radius:14px; border:1px dashed var(--line-2);
+    color:var(--txt-3); font-size:13.5px; text-align:center; background:rgba(255,255,255,.012);
+  }
+
+  footer { margin-top:64px; padding-top:22px; border-top:1px solid var(--line); font-size:12px; color:var(--txt-3); display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; }
+
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .62s ease, transform .62s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:640px) {
+    .wrap { padding:0 16px 60px; }
+    .topbar-in { padding:11px 16px; }
+    .hero { padding:44px 0 26px; }
+    .grid { grid-template-columns:1fr; }
+    .ai-in { padding:20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><i></i>NGFW DAILY · 防火墙赛道情报</div>
+    <div class="meta">2026-12-15 · 北京时间</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Next-Generation Firewall Intelligence</div>
+    <h1>🛡️ 中国 NGFW 厂商日报</h1>
+    <div class="sub">
+      <div>📅 <b>2026年12月15日 · 周二</b></div>
+      <div>📊 共 <b>12</b> 条 · 厂商 <b>2</b> · 行业 <b>10</b></div>
+      <div>🎯 口径：仅收录 NGFW / 下一代防火墙强相关</div>
+    </div>
+    <div class="hr-grad"></div>
+  </header>
+
+  <section class="ai reveal">
+    <div class="ai-in">
+      <div class="ai-h">AI 解读 <span class="pill">NGFW 竞争格局</span></div>
+      <p>今天没有新品发布，最重的一条来自天融信 12-14 的机构调研：<strong>防火墙连续 26 年市占第一、是稳定现金流</strong>，同时把 AI 安全拆成「AI 赋能安全（给墙加引擎）」和「AI 自身安全（提示词注入、智能体越权）」两条线，并自认与 Palo Alto、Fortinet 同源——都从防火墙起家，差别只在云端订阅还是硬件出货。国内客户仍以硬件为主，这意味着<strong>「墙＋平台＋运营」打包</strong>才是当下能收钱的形态，纯卖盒子的叙事撑不起估值。</p><p>二是<strong>防火墙的钱正在从「卖设备」转向「卖服务与续保」，价差已到一个数量级</strong>：鄂尔多斯 1008 万安全运营单落入深信服，云防火墙服务单列 63.7 万/年；同城 99.8 万设备维保包里，最贵的单项不是深信服 AF（维保 3.99 万），而是 360 NT-NGFW5800-C-H 的 34.15 万，差 8.6 倍。存量设备的年限和维保范围比品牌更能决定续费金额，产品经理今天该重算的是 5–7 年维保续费模型，而不是只盯新机台数。</p><p>三是<strong>产品档位的锚点同一天全部刷新</strong>：山石一天拿下榆林大学 241.5 万和北电 86.85 万两个高校包（NGFW＋数据中心墙＋WAF＋VPN 网关全线），H3C 在中学出口做到 6.28 万/台，上元信安 3.15 万/台拿下通管局 2 台，而华为 USG6685F 在黔东南州属国企以「80G 吞吐＋25G 全威胁＋国产芯片」挂 18 万限价——<strong>每 G 全威胁约 7200 元</strong>已成为高端信创墙的新地板价。今天最该对的，是自家 4G 与万兆两档的含订阅整包价，以及能不能像天融信那样一次凑齐 IPS/WAF/VPN/AC 去职教与高校整包抢单。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="bar"></span><h2>🏭 厂商动态</h2><span class="cnt">2 条</span></div>
+    <div class="sec-d">产品迭代 · 版本发布 · 技术路线 · 设备自身问题</div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-vendor">天融信</span></div>
+        <h3 class="card-title">天融信 12-14 调研：防火墙连续 26 年市占第一，自认与 Palo Alto、Fortinet 同源——都从防火墙起家</h3>
+        <p class="card-sum">12-15 公告（编号 2026-008）：12-14 现场调研＋国泰海通 2027 策略会线上交流，摩根士丹利亚洲等 <strong>34 家机构</strong>参加，董事/财务负责人孔继阳、董秘孙嫣、副总裁雷晓锋接待。要点：1996 年推出国内首款防火墙，<strong>防火墙连续 26 年市占第一，提供稳定现金流</strong>；AI 安全拆成两条线——<strong>AI 赋能安全</strong>（AI 强化威胁研判、漏洞挖掘、安全运营）与 <strong>AI 自身安全</strong>（提示词注入、模型投毒、智能体越权）；自认与 Palo Alto、Fortinet 底层逻辑相近、<strong>均以防火墙起家</strong>，差别在 Palo Alto 云化收入占比高、Fortinet 偏硬件＋订阅，而国内客户仍以硬件采购为主；后量子密码<strong>标准尚未发布、暂未形成相关产品收入</strong>；抗 DDoS 未观察到 AI 带来明显收入变化；2026Q3 末员工 4759 人（较年初 -7.77%）。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>把「连续 26 年市占第一」与「国内客户以硬件采购为主」放在同一页，等于承认防火墙现金流仍在卖盒子，AI 增量得靠「墙＋平台＋运营」一起卖；PQC 直接说没收入，比抢发「支持 PQC」更接近工程现实——标准没发布前，这项只能写进标书，写不进营收。</div>
+        <div class="card-links"><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80105334&gather=1&id=12761816" target="_blank" rel="noopener">来源 1 →</a><a href="https://finance.eastmoney.com/a/202612143954935573.html" target="_blank" rel="noopener">来源 2 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-vendor">深信服</span></div>
+        <h3 class="card-title">深信服 AF 两条授权链路排查：系统时间早于实际时间致离线授权「请求超时」；AF8.0.48 对接分布式 XDR 报授权失败</h3>
+        <p class="card-sum">两条官方技术支持案例（12-10 / 12-04 更新）。① <strong>AF 8.0.26 离线导入授权文件失败，提示「导入授权文件失败：请求超时」</strong>：订单文件有效、但授权管理页软件升级/云脑显示未授权；根因是 <strong>AF 系统时间早于当前实际时间</strong>，改为当前时间后重新导入成功。官方标注【高危操作】：改时间会重启 Web、DHCP、IPSec VPN、SANGFOR VPN 服务，并<strong>清空勒索专项防护数据</strong>，必须在变更窗口期操作。② <strong>AF 8.0.48 主主＋透明模式对接分布式 XDR</strong> 提示「获取 XDR 平台授权失败」：SP_AF_XDR_02 补丁已装成功、AF 8.0.107 对接正常，仅 8.0.48 老架构失败，指向 <strong>xdr.cgi 文件缺陷与 SSL 加密套件配置（ssl_cipher.ini）</strong>，需抓 xdr.log 看 curl 请求与解密结果。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>两条都不碰转发面：一条卡在「设备时钟是授权校验的隐式输入」，一条卡在「老版本 CGI＋TLS 套件对不上平台」。防火墙可用性越来越依赖墙外的平台与时间源，割接验收清单里「校时＋套件核对＋补丁矩阵」该和「策略放行」同级。</div>
+        <div class="card-links"><a href="https://support.sangfor.com.cn/cases/list?category_id=55155&product_id=13" target="_blank" rel="noopener">来源 1 →</a><a href="https://support.sangfor.com.cn/cases/list?category_id=60507&product_id=13" target="_blank" rel="noopener">来源 2 →</a></div>
+      </article></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="bar"></span><h2>🏛️ 行业动态</h2><span class="cnt">10 条</span></div>
+    <div class="sec-d">政府 / 金融 / 运营商 / 军队 / 能源 / 医疗 / 教育等行业的防火墙采购、中标与合规要求</div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">教育</span></div>
+        <h3 class="card-title">榆林大学 241.5 万安全加固二次招标落定：山石 NGFW＋数据中心墙＋WAF＋VPN 网关全线，启明星辰吃下审计与平台</h3>
+        <p class="card-sum">12-14 公告（ZMZB2026YLDX-410.1B1，二次），陕西日报星辰传媒信息技术 <strong>2,415,053 元</strong>、97.63 分。按等保 2.0 二级配置，整包「1.00 批」14 类：<strong>山石网科下一代防火墙 SG-6000-K6680-B、数据中心防火墙 SG-6000-A3800、Web 应用防火墙 SG-6000-W3060-GC-B、VPN 网关 SAG-6000-S95HG</strong>；启明星辰数据库审计 DA-KP-5000UR、堡垒机 OSM-7600-M、态势感知 TSOC-CSA-XDR6800KC、漏洞扫描 TJCS-UVS6260R；华为 CloudEngine S6750-S16X10Y2CZ 交换机与 NetEngine 8000 M8 BRAS；派网上网行为管理 PB-26000-Z2500NW。<strong>墙与平台合并一个价签，未拆单价</strong>。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>二次招标才成交，且山石一家把「下一代墙／数据中心墙／WAF／VPN 网关」四个边界位全占了——高校等保包拼的是「同一厂商能否覆盖全部边界品目」，只供一台出口墙的厂商连入围都难。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261214_27872440.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">教育</span></div>
+        <h3 class="card-title">北京电影学院 86.85 万出口安全包：山石万兆 SG-6000 出口防火墙 2 台，同包配路由器、堡垒机与数据库审计</h3>
+        <p class="card-sum">12-14 成交公告（S110000C005115820001），北京金晟时代科技 <strong>86.85 万元</strong>、94.6 分。用途为校园网出口边界防护能力提升：<strong>出口防火墙 2 台（山石网科 SG-6000 万兆 V5.5 等）</strong>、出口路由器 1 台、运维安全审计（堡垒机）1 台、数据库审计系统 1 台。履约要求：合同生效后 15 个工作日内到货、到货后 5 个工作日内安装调试、60 日内完成供货联调割接培训与验收。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>出口按「防火墙 2 台」编预算，说明高校出口已默认双机；但公告只给整包 86.85 万、分项藏在附件报价表——把墙与路由器、审计打包报的集成商占便宜，单报墙价的容易被「配套不齐」压分。</div>
+        <div class="card-links"><a href="https://ggzyfw.beijing.gov.cn/jyxxzbjggg/20261214/5825080.html" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">教育</span></div>
+        <h3 class="card-title">大同市煤矿第一中学校 57.37 万校园网改造：H3C 出口防火墙 F1000-AK1025 一台 6.28 万，只占整包 10.9%</h3>
+        <p class="card-sum">12-14 结果公告（1402992026AGK00646，山西省政府采购网），山西金誉康科技 <strong>573,720 元</strong>、84.58 分。出口防火墙 <strong>H3C SecPath F1000-AK1025 1 台 62,800 元</strong>（占 10.9%）；核心交换机 H3C S7303X-G 1 台 94,800 元、汇聚 S5500V3-36F-DP-SI 3×11,400、48 口万兆接入 S5130V2-52S-SI 5×9,500；网络准入 阳途 V5.1 1 台 <strong>63,500 元（与防火墙几乎同价）</strong>；UPS 博朗耐 1 套 56,000 元。全包 26 个品目，其余为交换机、机柜、线缆与辅材。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>6.28 万买一台 H3C 千兆出口墙、6.35 万买一套准入——中学项目已把「准入」和「边界墙」放进同一价位带；丢单未必输在墙的参数，而是准入/认证被别家打包拿走。</div>
+        <div class="card-links"><a href="https://prec.sxzwfw.gov.cn/jyxxzczb/1124346.jhtml" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">教育</span></div>
+        <h3 class="card-title">黑龙江能源职业学院 197 万攻防实训中心：天融信 NGFW4000-UF 领衔 8 类设备全栈打包，最低价 182.66 万反而落败</h3>
+        <p class="card-sum">12-15 成交公告（[230501]SZCG[CS]20260024），中移建设 <strong>197 万元</strong>、综合得分 97.82。整包 1 项、设备清一色天融信：<strong>防火墙 NGFW4000-UF、入侵防御 TopIDP 3000、Web 应用安全防护 TopWAF、VPN 交换 TopVPN6000、上网行为管理 TopACM、服务器 TopHC、终端控制器 TopDCT、一体化攻防实训服务器 TSP7000-ANS-SP600</strong>，另含基础环境与系统集成。四家有效供应商：哈尔滨晨文报 <strong>182.66 万（全场最低）</strong>但技术 26＋商务 13 仅 69.00 分；河北柒禾壹 197.5 万 52.15 分；双鸭山讯视达未通过磋商谈判审查；价格分只占 27.82 分。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>职教实训包是「全栈认证」的生意：八类设备同品牌＋集成一次报 197 万，技术＋商务 70 分决定胜负，比最低价多付 14.3 万照样赢。防火墙厂要拿这种单，得一次凑齐 IPS/WAF/VPN/AC/服务器，而不是只报一台墙。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/dfgg/cjgg/202612/t20261215_27877385.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">医疗</span></div>
+        <h3 class="card-title">石泉县医院 15 万安全防护设备谈判：外网防火墙 4.5 万＋内网防火墙 3.5 万，两台墙占预算 53.3%</h3>
+        <p class="card-sum">12-14 竞争性谈判公告（HTXMZB2026-052，陕西省政府采购网），预算与最高限价均为 <strong>15 万元</strong>。三个品目逐项给预算：<strong>外网防火墙 1 套 45,000 元、内网防火墙 1 套 35,000 元</strong>、堡垒机 1 套 70,000 元——两台墙合计 8 万占 <strong>53.3%</strong>，且内外网分列而不是一台墙切两个安全域。12-15 至 12-17 现场获取文件，<strong>12-22 16:00 响应截止并开标</strong>。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>县级医院「3.5–4.5 万 × 内外网双墙」的预算模板已经固化，两台墙加起来还比一台堡垒机（7 万）便宜；品牌指向通常藏在「详见采购文件」里，报价前值得跑一趟现场拿文件确认参数档位。</div>
+        <div class="card-links"><a href="https://ggzy.shaanxi.gov.cn/jydt/001001/001001004/001001004001/20261214/8a69c811a258267b01a262e8ecde1e81.html" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">政府</span></div>
+        <h3 class="card-title">自然资源部信息中心 59.6 万成交：绿盟 NFNX5-HH2000-BM 防火墙 2 台 7.5 万/台，五项全绿盟</h3>
+        <p class="card-sum">12-11 成交公告（DZXJ260715710217020，中央国家机关政府采购中心询价），预算 62 万 → 北京新睿博亚科技 <strong>59.6 万元</strong>（96.1%）。五项全为绿盟：<strong>防火墙 NFNX5-HH2000-BM V6.0 2 台 × 75,000 = 15 万（25.2%）</strong>；网络入侵防御 NIPSNX5-HFG V5.6 1 台 118,000；漏洞扫描 NX3-HFD-BM V6.0 1 台 135,000（<strong>单台接近两台墙的 90%</strong>）；日志审计 LAS NX3-HFB V2.0 1 台 78,000；堡垒机 OSMSNX3-HFD-BM V5.6 1 台 115,000。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>7.5 万/台，与绿盟 NFNX3-HH1200 在重庆统计局的 9 万、东安县人民医院的 6.8 万连成一条价格带；部委询价里五项全绿盟说明「同品牌成套」仍是默认选项——单卖墙的厂商要撬这种单，得先有一个能替代 NIPS/漏扫/堡垒机的组合价。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202612/t20261211_27863560.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">政府</span></div>
+        <h3 class="card-title">浙江省通信管理局 13.95 万询价：上元信安 ASG-4500-M231B 防火墙 2 台各 3.15 万，成最大单项</h3>
+        <p class="card-sum">12-08 成交公告（DZXJ261014810477820，中央国家机关政府采购中心），预算 31 万 → 鸣乔科技（北京）<strong>139,500 元</strong>（45.0%）。<strong>防火墙 上元信安 ASG-4500-M231B 2 台 × 31,500 = 63,000 元（45.2%，全包最大项）</strong>；堡垒机 久安世纪 LS-SOP 1100M 1 台 36,000；交换机 华三 LS-6520X-18C-SI 2 台 × 20,250 = 40,500。杭州仁江因未提供营业执照未过初审（唯一被否供应商）。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>3.15 万/台是本期成交最低的一档墙，且出自中央本级单位（省通信管理局）的询价单——「省级监管机构＋2 台墙」的预算已被压到 6 万级；二线品牌靠 45% 的整包让价拿下，一线厂商在这个价位段几乎不报价。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202612/t20261208_27834808.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">政府</span></div>
+        <h3 class="card-title">鄂尔多斯 1008 万安全运营大单落深信服：云防火墙服务单列 63.7 万/年；99.8 万维保包里 360 防火墙维保 34.15 万最贵、是深信服 AF 的 8.6 倍</h3>
+        <p class="card-sum">12-14 中标公告（ESZC-G-F-260205，2027 年鄂尔多斯市安全运营服务，服务期 12 个月）。包 1 安全服务（39 项）由 <strong>深信服 1,008 万元</strong>、93.45 分拿下：<strong>云防火墙服务 637,000 元/年</strong>、云 WAF 153,000、云主机安全 1,120,000、云 IPS 135,000、云日志审计 221,000、云堡垒机 650,000、零信任安全接入 410,000、云漏扫/云 DB 审计各 135,000。包 2 密码服务 内蒙古数字经济安全科技 318.88 万（<strong>国密 VPN 传输服务 697,550 元/年</strong>）。包 3 设备维保 内蒙古自立科技 99.82 万：<strong>360 防火墙 NT-NGFW5800-C-H 维保 341,460 元为最大单项</strong>，而 <strong>深信服 AF-2000-B2160-H5「硬件维保＋特征库」仅 39,900 元</strong>；安恒 DAS-NGFW 19,940、DAS-NGFW-M 59,940；绿盟漏扫维保 19,970。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>同一个政务云里，云防火墙服务（63.7 万/年）是深信服 AF 硬件维保费（3.99 万/年）的 16 倍——把墙当「云服务」卖和当「设备」卖的价差已拉开一个数量级；存量续保的价差（360 34.15 万 vs 深信服 AF 3.99 万）说明设备年限与维保范围（硬件＋特征库/规则库）比品牌更能决定续费金额。</div>
+        <div class="card-links"><a href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261214_27876650.htm" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">其他</span></div>
+        <h3 class="card-title">黔东南州集美大数据 18 万限价买 1 台华为 USG6685F：要 80G 吞吐、25G 全威胁、2500 万并发，还点名国产芯片＋SRv6</h3>
+        <p class="card-sum">12-14 公告（贵州省公共资源交易云），采购人黔东南州集美大数据发展有限责任公司（州属国企平台），竞价采购、最低价中标。标的：<strong>华为防火墙 USG6685F 1 台，最高限价 180,000 元</strong>。参数与资格：<strong>国产芯片及操作系统</strong>、吞吐量 ≥ 80Gbps、<strong>NGFW 吞吐（FW+SA+IPS）≥ 25Gbps</strong>、最大并发 ≥ 2500 万、每秒新建 ≥ 75 万；8×GE COMBO＋4×GE＋10×10GE(SFP+)，1U、1+1 冗余电源；支持 IPv6 与 <strong>SRv6 / EVPN L3VPN over SRv6 TE Policy</strong>；CVE 签名条目 ≥ 11000、100 层压缩病毒文件检测；实配 240G SSD、3 年 IPS/AV/URL 授权、3 年原厂维保、4 个万兆光模块。<strong>12-17 17:00 报名截止，12-18 11:00 开标</strong>。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>18 万限价要 80G 吞吐、25G 全威胁、2500 万并发——「每 G 全威胁约 7200 元」已贴近高端墙成本线；更关键的是把「国产芯片第三方测试报告」和「SRv6/EVPN」写成硬条款，州属大数据公司都开始按运营商级规格写单，指向性非常明确。</div>
+        <div class="card-links"><a href="https://ggzy.guizhou.gov.cn/tradeInfo/detailHtml?metaId=1292358883012120576" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag tag-industry">其他</span></div>
+        <h3 class="card-title">重庆中烟 220 万网络安全设备包 12-14 开标：三家卷烟厂下一代防火墙 10 台，搭配 4 套数据库审计</h3>
+        <p class="card-sum">11-16 发布、<strong>12-14 11:00 投标截止并开标</strong>（招标编号 B20，招标人重庆中烟工业有限责任公司，自筹资金）。项目规模 <strong>220 万元（含税）</strong>，1 个标段：<strong>重庆、涪陵、黔江三家卷烟厂采购下一代防火墙 10 台</strong>，公司总部及三家卷烟厂采购数据库审计系统 4 套，公司总部采购软件版运维审计管理系统 1 套；不接受联合体投标。</p>
+        <div class="insight"><span class="insight-k">PM 视角</span>烟草工业企业的「总部＋厂区」批量墙是典型的 10 台级订单，220 万还塞进 4 套 DB 审计与 1 套运维审计——墙大概占一半上下；行业总部集采不公开分项预算，只能靠「墙 : 审计」比例倒推，先摸清对手的审计单价，再决定墙的折让空间。</div>
+        <div class="card-links"><a href="https://www.zbytb.com/s-zb-71538075.html" target="_blank" rel="noopener">来源 1 →</a></div>
+      </article></div>
+  </section>
+
+  <footer>
+    <div>数据来源：政府采购网、军队采购网、央企电子采购平台、厂商官网与安全社区公开信息</div>
+    <div>时效窗口 30 天 · 已去重 · 生成于 2026-12-15</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
