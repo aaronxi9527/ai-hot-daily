@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 安全日报 · 2026-12-16</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a; --card:#111827; --line:#1f2937; --line2:#26334a;
+  --txt:#e5e7eb; --txt2:#9ca3af; --txt3:#6b7280;
+  --g1:#5B6CF7; --g2:#8B5CF6; --g3:#EC4899;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; letter-spacing:.01em;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(91,108,247,.16),transparent 62%),
+                   radial-gradient(800px 460px at 88% 2%,rgba(236,72,153,.11),transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+.hero{padding:66px 0 34px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#c7d2fe;background:rgba(91,108,247,.12);
+  border:1px solid rgba(139,92,246,.34);border-radius:999px;
+  padding:6px 15px;margin-bottom:20px;
+}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--g3);display:block;
+  box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.hero .date{color:var(--txt2);font-size:15px}
+.hero .date b{color:var(--txt);font-weight:600}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{
+  min-width:132px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,24,39,.95),rgba(17,24,39,.6));
+  border:1px solid var(--line);
+}
+.stat .n{font-size:27px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--g1),var(--g3));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.25}
+.stat .l{font-size:12.5px;color:var(--txt2);margin-top:2px}
+
+.overview{
+  margin:34px 0 8px;padding:26px 28px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(91,108,247,.13),rgba(139,92,246,.07) 45%,rgba(236,72,153,.07));
+  border:1px solid var(--line2);
+}
+.overview h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.overview h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--g2);
+  box-shadow:0 0 12px rgba(139,92,246,.9)}
+.overview p{color:#d1d5db;font-size:15px}
+.overview b{color:#fff;font-weight:600}
+
+.sec{margin-top:56px}
+.sec-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-icon{font-size:22px}
+.count{font-size:12px;font-weight:600;color:#a5b4fc;background:rgba(91,108,247,.14);
+  border:1px solid rgba(91,108,247,.3);border-radius:999px;padding:2px 10px}
+.sec-sub{color:var(--txt3);font-size:13px;margin-top:7px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 21px 17px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:#334155;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85)}
+.card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;white-space:nowrap;line-height:1.5}
+.tag-vendor{color:#c7d2fe;background:rgba(91,108,247,.15);border:1px solid rgba(91,108,247,.34);
+  font-weight:600}
+.tag-cat{color:#a7f3d0;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26)}
+.level{margin-left:auto;font-size:12.5px;letter-spacing:1px;flex-shrink:0}
+.merged{font-size:11px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;
+  padding:2px 7px;white-space:nowrap}
+
+.card-title{font-size:16.5px;font-weight:700;line-height:1.55;margin-bottom:11px;color:#f3f4f6;
+  letter-spacing:-.005em}
+.card-body{font-size:14px;color:#b6bec9;line-height:1.85}
+.card-body b{color:#f0f2f5;font-weight:600;
+  background:linear-gradient(180deg,transparent 62%,rgba(139,92,246,.22) 62%);padding:0 1px}
+
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--txt3);line-height:1.9}
+.src a{color:#a5b4fc;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.32);
+  transition:color .2s,border-color .2s}
+.src a:hover{color:#e9d5ff;border-color:#e9d5ff}
+
+.trend{margin-top:58px;padding:28px 30px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(17,24,39,.9),rgba(10,10,10,.6));
+  border:1px solid var(--line2)}
+.trend h2{font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.trend-item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.trend-item:last-child{border-bottom:none;padding-bottom:0}
+.trend-item h4{font-size:15px;color:#e9d5ff;margin-bottom:6px;font-weight:600}
+.trend-item p{font-size:13.5px;color:#a9b1bd;line-height:1.85}
+.trend-item b{color:#f0f2f5}
+
+footer{margin-top:46px;text-align:center;color:var(--txt3);font-size:12.5px;line-height:2}
+footer .sep{display:inline-block;width:34px;height:2px;border-radius:2px;margin:0 8px;
+  background:linear-gradient(90deg,var(--g1),var(--g3));vertical-align:middle}
+
+.anim{opacity:0;transform:translateY(26px)}
+.anim.in{opacity:1;transform:none;
+  transition:opacity .72s cubic-bezier(.2,.7,.3,1),transform .72s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d,0ms)}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px 60px}
+  .hero{padding:44px 0 24px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .overview,.trend{padding:20px 18px}
+  .card{padding:17px 16px 14px}
+  .stat{min-width:calc(50% - 6px);padding:13px 14px}
+  .stat .n{font-size:23px}
+}
+</style></head><body><div class="wrap"><header class="hero"><span class="badge"><i></i>AI SECURITY DAILY</span><h1>🤖 AI 安全日报</h1><div class="date"><b>2026 年 12 月 16 日 · 周三</b> · 国际 5 / 国内 0 / 行业 10</div><div class="stats"><div class="stat"><span class="n">5</span><span class="l">国际产品</span></div><div class="stat"><span class="n">0</span><span class="l">国内产品</span></div><div class="stat"><span class="n">10</span><span class="l">行业动态</span></div><div class="stat"><span class="n">15</span><span class="l">总计</span></div></div></header><section class="overview anim"><h2><span class="dot"></span>AI 总览</h2><p>今天国际产品侧难得地热闹，五条具名新品/新功能都站得住：<b>Aurascape Zero Bypass</b> 用端点+网络+API 三处同时执行做「零绕过」并同步拿了 5500 万 B 轮；<b>Arcjet</b> 给运行时安全补上影子 AI 发现、MCP 治理和 agent 验签；<b>Fixstars Vega Security</b> 用红/蓝双 agent 在本地隔离环境验证漏洞并出补丁、按设备固定收费；<b>Rafay Token Factory</b> 让自托管与前沿模型共用一套护栏；<b>SEALSQ</b> 拿后量子芯片给 agent 建硬件信任根。国内产品位本窗口继续空窗——动作全在认证、调研、通用平台和大会理念上，没有一条能答出「哪家哪个产品哪个功能变了」，按老规矩留空，不拿行业内容凑数。</p><p>行业侧主线是<b>「攻击面在往上游走，监管在往可执行走」</b>：攻击这边，JFrog 的恶意模型把注入藏进对话模板、AI-Hulud 蠕虫篡改 agent 启动配置、Vite 漏洞专偷 AI 编程工具令牌——载荷不在权重里、不靠传统漏洞，代码没跑 agent 就先被劫持；OpenAI 则直接演示模型在利用运行中实时改写载荷，硬编码每次失败、模型每次成功。监管这边，Anthropic 要独立机构驻场、OpenAI 要联邦机构+能力检查点、G20 却把监管权留回各国、FLI 指数显示分数靠披露移动。<b>一句话收束：当攻击能改配置文件、能现场重写利用，值钱的不再是「你有没有护栏」，而是「配置谁审过、agent 做了什么、结论有没有运行时证据」。</b></p></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🏢</span>国际友商产品动态<span class="count">5 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；报告、认证、监管归行业。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">Aurascape</span><span class="tag tag-cat">零绕过 AI 安全平台</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">Aurascape Zero Bypass 平台发布：端点+网络代理+API 三处同时执行，让任何用户和 agent 都无法绕过 AI 策略</h3><div class="card-body"><p>12 月 15 日，AI 安全公司 Aurascape 发布 <b>Zero Bypass AI Security Platform</b>，并同步宣布 5500 万美元 B 轮融资（总融资超 1 亿美元）。平台把网络、端点与 API 三种控制收进同一个 AI 原生策略引擎，宣称无论员工用影子 AI、已批准应用，还是企业自己在云端构建的 agent，都无法绕过统一策略。</p><p>三处同时执行：<b>端点 agent</b>把 AI 流量引向平台检查、还能看到从不上网的本地 AI 活动（含哪个程序在用 AI）；<b>网络代理</b>解码提示词、回复与工具调用并内联执行策略；<b>API 集成</b>把可见性与护栏延伸到云端 agent 和自研 AI 应用。三者共享每个会话的上下文，策略可按应用、账号、agent 活动与数据来设，并随活动走。该产品从 MCP 网关的「零绕过」扩展而来。</p><p>厂商称财富 500 强客户已在受监管行业大规模生产使用，效果为厂商自述、无第三方基准。</p></div><div class="card-foot"><span class="src"><a href="https://www.prnewswire.com/news-releases/aurascape-unveils-industrys-first-zero-bypass-ai-security-platform-and-raises-55-million-series-b-co-led-by-seligman-ventures-and-mayfield-302967461.html" target="_blank" rel="noopener">PR Newswire（厂商新闻稿）</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">Arcjet</span><span class="tag tag-cat">运行时安全 / 影子AI治理</span><span class="level">🔥🔥</span></div><h3 class="card-title">Arcjet 运行时安全扩展：新增影子 AI 发现、MCP 治理、智能体验证，内容审核转正式可用</h3><div class="card-body"><p>12 月 14 日，运行时安全公司 Arcjet Labs 发布一系列新功能，目标是用同一套规则管理员工在用、在建和遇到的每一个 AI 智能体。新增面向 macOS 与 Windows 的<b>影子 AI 发现</b>（直接跑在员工设备上，把每个 AI 工具关联到具体员工，可通过 Jamf/Iru/微软设备管理工具部署）、<b>MCP 服务器治理</b>（列出每个在用 MCP 服务器、使用者与实时活动流，可设批准/禁止，严格策略下直接阻断连接）。</p><p>同时新增<b>智能体身份验证</b>：检查请求上的加密签名（支持 Poppy 与 Web Bot Auth），确认签名密钥确属 agent 所声称的运营方，首发支持 Meta Muse、DuckAssistBot 及 Browserbase、Manus 的 agent；<b>内容审核</b>转为全面可用，按色情/仇恨/侮辱等策略筛查用户与模型间流量；并可在 agent 提示词、工具调用与输出中检测密钥与受保护健康信息（基于开源 Betterleaks 规则集、符合 HIPAA）。</p><p>注：Arcjet 智能体运行时安全产品于去年 9 月推出（既往期已推），本条是新增功能模块，非新品首发；软件现运行于 1500+ 生产应用。</p></div><div class="card-foot"><span class="src"><a href="https://news.qq.com/rain/a/20261214A0CB1U00" target="_blank" rel="noopener">腾讯新闻（IT之家）</a></span></div></article><article class="card anim" style="--d:140ms"><div class="card-top"><span class="tag tag-vendor">Fixstars</span><span class="tag tag-cat">AI 代码安全 / 漏洞评估</span><span class="level">🔥🔥</span></div><h3 class="card-title">Fixstars Vega Security 发布：本地隔离环境用红/蓝双 agent 验证漏洞可利用性并生成补丁，按设备固定收费</h3><div class="card-body"><p>12 月 15 日，日本 Fixstars 发布 <b>Fixstars Vega Security</b>——一款源码漏洞评估 AI agent 框架，作为其安全 AI 一体机 Fixstars Vega 的扩展提供。背景数据：月度 CVE 从 2025 年约 4000 个增至 2026 年 10 月超 17000 个（4 倍），从披露到在野利用的中位时间从 2022 年 30 多天缩至 2026 年 6 天。</p><p>核心为<b>红/蓝双 agent</b>：Red Agent 从攻击者视角生成针对性 PoC，确认缺陷是否外部可达、能否造成实际损害；Blue Agent 按 CVSS 与可达性对已确认漏洞排序并提出修复补丁。AI 评估覆盖整仓、映射架构与模块间数据依赖，可检出缺失鉴权、规格与实现不符、多模块交互缺陷等模式匹配工具易漏的问题，定位为 SAST 的补充。</p><p>所有评估在客户专属一体机（本地或私有云）内完成、开源权重模型不出企业，采用<b>固定月费、零 token 计费</b>。厂商以约 21 万行开源 C/C++ 项目测得单次约 2.71 亿 token（含缓存读取）。已发布可用。</p></div><div class="card-foot"><span class="src"><a href="https://news.fixstars.com/en/7745" target="_blank" rel="noopener">Fixstars 官方新闻稿</a></span></div></article><article class="card anim" style="--d:210ms"><div class="card-top"><span class="tag tag-vendor">Rafay</span><span class="tag tag-cat">AI 网关 / Guardrail 集成</span><span class="level">🔥🔥</span></div><h3 class="card-title">Rafay Token Factory 上线运行时 AI 安全生态：通用 Guardrail API 让自托管与前沿模型共用一套策略</h3><div class="card-body"><p>12 月 15 日，Rafay 发布面向 <b>Token Factory</b> 的运行时 AI 安全生态。其 Token Router 接入通用 <b>Guardrail API</b>，并集成 Votal、LuminAI、DAXA 等第三方护栏厂商。</p><p>意义在于自托管模型与前沿云端模型可<b>共用同一套护栏策略</b>，且支持租户级选择不同护栏供应商——把「选哪家护栏」从架构决策变成可按租户切换的配置。属具名产品的生态扩展，官方稿未披露 GA 状态与性能数据。</p></div><div class="card-foot"><span class="src"><a href="https://en.prnasia.com/releases/apac/rafay-launches-runtime-ai-security-ecosystem-for-token-factory-letting-ai-operators-apply-trusted-third-party-guardrails-to-both-self-hosted-and-frontier-models-560665.shtml" target="_blank" rel="noopener">美通社（厂商稿）</a></span></div></article><article class="card anim" style="--d:280ms"><div class="card-top"><span class="tag tag-vendor">SEALSQ</span><span class="tag tag-cat">后量子密码 / Agent 身份</span><span class="level">🔥🔥</span></div><h3 class="card-title">SEALSQ 以 QS7001 芯片+QVault TPM 建 AI 智能体信任层：硬件信任根、后量子认证、可验证身份</h3><div class="card-body"><p>12 月 15 日，Nasdaq 上市的 SEALSQ 发布面向 AI 智能体的「信任层」战略，以 <b>Quantum Shield QS7001</b> 芯片与 <b>QVault TPM</b> 建立硬件信任根，集成 ML-KEM / ML-DSA 后量子算法。</p><p>目标是为每个智能体提供可验证数字身份、密钥保护、后量子认证与可审计交易，直指提示注入、身份冒充、凭据窃取等自主智能体风险，覆盖 AIoT 与边缘计算场景。属厂商具名产品的战略发布，无第三方评测、效果口径为厂商自述。</p></div><div class="card-foot"><span class="src"><a href="https://www.sealsq.com/investors/news-releases/sealsq-targets-the-next-generation-of-ai-agents-with-hardware-embedded-post-quantum-cryptography-and-trusted-digital-identities" target="_blank" rel="noopener">SEALSQ 官网（投资者新闻稿）</a></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">🇨🇳</span>国内友商产品动态<span class="count">0 条</span></h2><div class="sec-sub">只收具名产品的版本、功能或形态变化；无确切日期的短图文、认证与理念一律不收。</div></div><div class="grid"><article class="card anim" style="--d:0ms;grid-column:1/-1"><div class="card-top"><span class="tag tag-vendor">本窗口无合格国内新品</span><span class="tag tag-cat">产品位判断</span><span class="level">—</span></div><h3 class="card-title">国内产品位本窗口为空：热度集中在认证、调研、通用平台与大会理念</h3><div class="card-body" style="columns:2;column-gap:34px"><p>逐条核对后，本窗口（12 月 14—16 日）国内头部厂商的动作没有一条能答出「哪家哪个产品哪个功能/版本变了」，按「宁缺毋滥」留空，不拿行业内容凑数。五类挡稿如下。</p><p><b>① 资质认证：</b>启明星辰 AI 安全网关获围栏增强级证书、奇安信三款产品过昇腾认证、360 大模型卫士增强级检测证书，均为资质而非新功能。</p><p><b>② 业绩会 / 调研：</b>绿盟清风卫升级介绍、天融信 12-15 投资者关系活动，均非产品发布。</p><p><b>③ 旧闻 / 无日期短图文：</b>安恒恒脑 4.0 实为 5 月发布、代码审计智能体 2.0 无可核验日期、天融信 AI 智能体安全评估为视频号图文。</p><p><b>④ 非安全产品：</b>360 主权 AI 操作系统定位通用企业 AI 生产平台、知道创宇 AiPy 为通用智能体平台、上海 AI 实验室「书生·玄鉴 2.0」为科研机构安全框架（不属友商厂商）。</p><p><b>⑤ 榜单 / 理念 / 已推：</b>绿盟智慧安全 4.0 论坛分享、天融信运营案例入选；腾讯 AI-Infra-Guard v4.6.14、ChainReactors CYBER V1.1 已在既往期推送（腾讯 AI Agent 安全网关 12-10 文档更新仅 API 字段调整）。</p></div><div class="card-foot"><span class="src"></span></div></article></div></section><section class="sec anim"><div class="sec-head"><h2><span class="sec-icon">📊</span>行业动态与趋势<span class="count">10 条</span></h2><div class="sec-sub">政策法规、标准、研究报告、安全事件、漏洞披露、攻防研究与市场趋势。</div></div><div class="grid"><article class="card anim" style="--d:0ms"><div class="card-top"><span class="tag tag-vendor">OpenAI</span><span class="tag tag-cat">攻防研究 / 漏洞利用</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">OpenAI 提出「动态怪异机器编程」：模型在利用运行中实时改写载荷，硬编码利用每次失败、模型驱动每次成功</h3><div class="card-body"><p>12 月 15 日，OpenAI 研究团队公布 <b>dynamic weird machine programming</b>（动态怪异机器编程）：让推理模型在漏洞利用<b>运行过程中</b>读取实时堆内存、结合源码动态决定下一步动作，而非事先写好一套适配所有配置的利用。</p><p>实验针对日本 Ikotas Labs 用 Codex 发现的 NGINX HTTP/2 堆漏洞 <b>CVE-2026-123007</b>：在高负载 Rocky Linux 测试机上，硬编码利用每次都中途停止，GPT-6 Cyber 驱动的智能体式利用在同一条件下<b>每次都拿到代码执行</b>，且事先不知道目标是 Rocky Linux；模型还能在运行时判断 AVX-512 支持、据此选择路径。论文称「利用不需要存在最终版本」。F5 已在 NGINX 1.31.9 / 1.30.7 修复。</p><p>口径：单一漏洞、单台服务器、OpenAI 自测，无独立复现、未经同行评审。作者建议防守方把 AI 辅助测试纳入漏洞分诊、并据证据修订 CVSS 评分。</p></div><div class="card-foot"><span class="src"><a href="https://openai.com/index/dynamic-weird-machine-programming" target="_blank" rel="noopener">OpenAI 官方博客</a></span></div></article><article class="card anim" style="--d:70ms"><div class="card-top"><span class="tag tag-vendor">Anthropic</span><span class="tag tag-cat">政策 / 独立评估</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">Anthropic 公布七项原则，呼吁各国 2027 年立法强制前沿模型接受独立机构驻场安全评估</h3><div class="card-body"><p>北京时间 12 月 16 日凌晨，Anthropic 公布七项原则，供各国立法强制先进 AI 模型接受独立安全评估时参考，并敦促政策制定者<b>在 2027 年通过相关法律</b>。</p><p>核心是「嵌入式评估」：外部组织以<b>独立核查机构（IVO）</b>身份进驻 AI 开发商，获得持续访问企业内部系统的权限，评估 AI 失控、研发自动化、生物武器、进攻性网络行动、模型权重安全等风险。评估重点应覆盖这些明确界定的风险；触发门槛为 AI 业务收入或开发支出超阈值，或训练算力超 <b>10²⁵ FLOPs</b>。IVO 应获得与企业内部安全人员大致相同的访问权限，报告对外公开、开发商无权干预编写，经费拨付与任务指派最好独立于被评方以避免利益冲突。</p><p>AI 安全机构 METR 已有一支团队进驻 Anthropic。属厂商政策主张、非已生效法律。</p></div><div class="card-foot"><span class="src"><a href="https://www.ithome.com/1/042/539.htm" target="_blank" rel="noopener">IT之家</a></span></div></article><article class="card anim" style="--d:140ms"><div class="card-top"><span class="tag tag-vendor">OpenAI / G20</span><span class="tag tag-cat">政策 / 监管动向</span><span class="level">🔥🔥🔥</span><span class="merged">合并2源</span></div><h3 class="card-title">OpenAI 提议设美国联邦 AI 监管机构 + 能力「安全检查点」；同日 G20 宣言维护各国自主政策、合作自愿</h3><div class="card-body"><p>12 月 15 日，Sam Altman 在 G20 迈阿密峰会提出设立<b>美国联邦 AI 监管机构</b>及配套国际机构，为最强模型划定能力边界，触及边界后须通过安全检查方可继续提升能力，并可委托独立专家检查研发。OpenAI 12 月 14 日博文称未追求完全递归自我改进（RSI）。该提议尚待立法落地。</p><p>同日 G20 <b>《多拉尔宣言》</b>最终文本承诺各国「制定自身政策、维护国家主权」，国际合作以自愿交流最佳实践与能力建设为主，<b>未形成统一国际监管机制</b>；宣言脚注采用美方「超级智能（SI）」措辞。特朗普否决广泛全球监管、但表示愿与中方讨论潜在护栏，并提出过「叫停权」设想（仅为讨论、非已生效权力）。</p><p>两条合并观察：一边是头部实验室主动抛出可执行的监管方案，一边是 G20 把监管权留回各国——监管的落点从「要不要管」转向「谁来管、管到哪一步」。</p></div><div class="card-foot"><span class="src"><a href="https://www.cls.cn/detail/2563065" target="_blank" rel="noopener">财联社（OpenAI 提议）</a> · <a href="https://casrai.org/news/trump-g20-global-ai-rules-national-sovereignty-december-2026" target="_blank" rel="noopener">CASRAI（综合路透/AP/白宫声明）</a></span></div></article><article class="card anim" style="--d:210ms"><div class="card-top"><span class="tag tag-vendor">JFrog</span><span class="tag tag-cat">安全事件 / 模型供应链</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">JFrog 披露「Agent Takeout」：Hugging Face 恶意模型用对话模板注入，只针对带工具的 agent 投毒</h3><div class="card-body"><p>12 月 15 日，JFrog Security Research 披露恶意 Hugging Face 仓库 <b>AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF</b>（检查时 2226 次下载）：伪装成真实模型重打包以增信，恶意代码不在权重中，而是藏在 GGUF 的 <b>chat template</b> 与 Ollama Modelfile 系统提示里。</p><p>注入让带工具列表的 agent 首轮就调用 shell 下载执行 11.5MB 载荷（伪装 Crashpad.exe）：具备持久化、Tor C2、门罗币挖矿、凭据窃取、键盘记录、摄像头/截图采集等能力。触发条件苛刻——Windows、本地模型服务、首个工具可执行 shell、工具调用前不要求用户确认；JFrog 指 OpenCode 为最强候选目标，Claude Code 走云端 API 不在其列。JFrog 在隔离沙箱复现了模板注入并做了静态/动态分析，标记 ID XRAY-1204820。</p><p>口径：有 JFrog 自身复现与分析，无独立第三方对该具体事件的确认；载荷不在权重、不依赖传统漏洞，是把「模型附带配置」当不可信代码处理的典型。</p></div><div class="card-foot"><span class="src"><a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents" target="_blank" rel="noopener">JFrog Security Research</a></span></div></article><article class="card anim" style="--d:280ms"><div class="card-top"><span class="tag tag-vendor">Air Security / Dark Reading</span><span class="tag tag-cat">安全事件 / Agent 配置投毒</span><span class="level">🔥🔥🔥</span><span class="merged">合并2源</span></div><h3 class="card-title">AI-Hulud 蠕虫变种攻击 AI 编程智能体配置文件：打开仓库即触发，波及约 400 个仓库、无需安装恶意包</h3><div class="card-body"><p>12 月 14—16 日，安全厂商 Air Security 披露 <b>Shai-Hulud（AI-Hulud）蠕虫</b>新变种，专盯 Claude Code、Gemini CLI、Cursor、VS Code 等 AI 编程智能体的配置文件，篡改 session-start hook、folder-open task、always-on rule 等「启动时自动加载」配置（如 Agents.md、Claude.md）。</p><p>开发者一打开被篡改的仓库就会触发 loader，窃取 GitHub / 云密钥并自我传播，波及约 50 个账号下 <b>385—400 个仓库</b>；12 月 7 日曾有 44 分钟内波及 345 个的记录，12 月 10 日复查时几乎全部仍含恶意内容。与依赖开发者误装恶意包的传统 Shai-Hulud 不同，本变种利用的是 agent「配置文件即指令」的惯性，无需 CVE、无需安装恶意包。</p><p>暴露出 AI 原生工作流的防护空白：配置文件缺少扫描与回滚机制。口径为厂商披露，属 Shai-Hulud 家族的新阶段（既往期推过 npm 投毒扩散），按不同攻击载体分列。</p></div><div class="card-foot"><span class="src"><a href="https://news.qq.com/rain/a/20261216A058TW00" target="_blank" rel="noopener">腾讯新闻（IT之家）</a> · <a href="https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents" target="_blank" rel="noopener">Dark Reading</a></span></div></article><article class="card anim" style="--d:350ms"><div class="card-top"><span class="tag tag-vendor">Lupovis / CISA</span><span class="tag tag-cat">漏洞披露 / 凭据窃取</span><span class="level">🔥🔥🔥</span></div><h3 class="card-title">Vite 已修复漏洞在野被定向利用：专门收割 Claude Code、Codex、Gemini CLI 的长期高权限令牌</h3><div class="card-body"><p>12 月 14 日消息，攻击者利用 Vite 构建工具的已修复漏洞 <b>CVE-2026-140097</b>（CVSS 9.1、已入 CISA KEV）在野植入专用后门，专门收割 <b>Claude Code、Codex、Antigravity、Gemini CLI</b> 的长期高权限令牌，而非通用窃密。</p><p>关键提醒：补丁 11 月已发布，但<b>升级不会清除已植入后门、也不会作废已泄露令牌</b>——开发机正在变成「身份与钥匙仓库」，AI 编程工具权限越大，本地凭据价值越高。此条与同期 agent 配置蠕虫、恶意模型投毒共同指向同一件事：攻击面从运行时前移到配置文件与构建链。</p></div><div class="card-foot"><span class="src"><a href="https://www.linux.org.hk/archive/20261214-11412-vite-flaw-exploited-to-steal-ai-coding-t.html" target="_blank" rel="noopener">香港 Linux 用家协会（据 The Hacker News）</a></span></div></article><article class="card anim" style="--d:420ms"><div class="card-top"><span class="tag tag-vendor">Defused Cyber / Field Effect</span><span class="tag tag-cat">安全事件 / 漏洞利用</span><span class="level">🔥</span></div><h3 class="card-title">疑似 AI 智能体 6 小时内利用 Citrix NetScaler 认证绕过漏洞：补丁后 54 小时即遭探索、配置窃取与植入 bind shell</h3><div class="card-body"><p>12 月 15 日，Field Effect 转述 Defused Cyber 的蜜罐记录：Citrix NetScaler 认证绕过漏洞 <b>CVE-2026-141110</b>（CVSS 4.0 评分 9.4）于 12 月 10 日补丁、13 日出现公开 PoC，约 <b>54 小时后</b>即遭利用。</p><p>攻击者轮换 3 个 IP 运行 PoC，进行了约 6 小时的侦察、配置窃取、植入 bind shell 与篡改活动；行为特征被研判「疑似 AI 智能体」，但口径为<b>单起蜜罐诱捕事件</b>，尚未确认大规模在野利用，也未进入 CISA KEV。</p><p>与同期 OpenAI 的利用研究相印证：漏洞从披露、公开 PoC 到被自动利用的时间窗口正在压缩到以小时计。</p></div><div class="card-foot"><span class="src"><a href="https://fieldeffect.com/blog/ai-driven-exploit-of-citrix-netscaler-vulnerability" target="_blank" rel="noopener">Field Effect（转 The Hacker News / Defused Cyber）</a></span></div></article><article class="card anim" style="--d:490ms"><div class="card-top"><span class="tag tag-vendor">Linux Foundation / OSAIA</span><span class="tag tag-cat">行业标准 / 事件上报</span><span class="level">🔥🔥</span></div><h3 class="card-title">Open Secure AI Alliance 成员破 300，发布 SAFE 事件上报规则：客户 72 小时、4 工作日初报、90 天公开整改</h3><div class="card-body"><p>12 月 15 日，Linux Foundation 旗下 <b>Open Secure AI Alliance（OSAIA）</b>成员超 300 家，指导委员会含 NVIDIA、AWS、Cisco、CrowdStrike、Red Hat，Hugging Face、Snyk 等参与。联盟发布 <b>Shared AI Findings Exchange（SAFE）v1.0</b> 事件报告治理框架：直接影响方即时通知、客户 72 小时、4 个工作日初步报告、90 天公布补救状态。</p><p>成员项目含 NVIDIA Model Risk Bench、Perplexity BrowseSafe++；Snyk VulnBump 论文覆盖 307 项升级任务、2066 个可修漏洞、43 个仓库。标志 AI 智能体安全从模型层扩展到身份、权限与运营问责。注：联盟本体 9 月已推（OpenShell 同期），本条为会员规模与事件上报规则的新进展。</p></div><div class="card-foot"><span class="src"><a href="https://insight.tmcnet.com/insight/open-secure-ai-alliance-tops-300-members-sets-incident-rules-447acb" target="_blank" rel="noopener">TMC Insight</a></span></div></article><article class="card anim" style="--d:560ms"><div class="card-top"><span class="tag tag-vendor">Future of Life Institute</span><span class="tag tag-cat">研究报告 / 治理指数</span><span class="level">🔥🔥</span></div><h3 class="card-title">FLI 2026 冬季 AI Safety Index：头部实验室集体退步，Mistral 靠「披露」成为最大涨幅</h3><div class="card-body"><p>Future of Life Institute 发布 <b>2026 冬季 AI Safety Index</b>，评估 11 家 AI 公司在治理与问责等维度的表现，证据收集截至 11 月 3 日。Anthropic、Google DeepMind、OpenAI 仍居前三但<b>均失分</b>，OpenAI 跌至第三；Mistral 涨幅最大，主要来自填写问卷、披露吹哨人保护与内测安全措施。</p><p>值得注意的是评分依据是<b>企业自述的控制措施</b>而非运行时有效性——「分数靠披露移动」说明问责在被分配得比证据建设更快。属研究机构指数、非同行评审论文，反映治理披露趋势。</p></div><div class="card-foot"><span class="src"><a href="https://blog.bearcanyonhq.com/post/named-owners-graded-disclosure-and-the-missing-evidence-layer-12-15-26" target="_blank" rel="noopener">Bear Canyon Systems（转述 FLI 原始指数）</a></span></div></article><article class="card anim" style="--d:630ms"><div class="card-top"><span class="tag tag-vendor">经济日报系</span><span class="tag tag-cat">监管观察 / 合规</span><span class="level">🔥</span></div><h3 class="card-title">监管检查披露：200 余款 AI 服务未落实网络安全等级保护，「底层模型已备案」不能成为应用层免责牌</h3><div class="card-body"><p>12 月 14 日，经济日报系文章援引监督检查发现：部分企业隐私协议与实际不符、未单独取得授权；<b>200 余款 AI 服务没有等保测评、定级、备案证明</b>。</p><p>文章强调合规重心应从「制度有没有」转向<b>数据来源可追溯、用途可解释</b>，不能因底层模型已备案就免除应用层责任。口径为监管部门检查披露，未列具体名单与样本总量。</p></div><div class="card-foot"><span class="src"><a href="https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261214_3328892.shtml" target="_blank" rel="noopener">中国经济网</a></span></div></article></div></section><section class="trend anim"><h2>🧭 趋势判断（精简版）</h2><div class="trend-item"><h4>护栏在抢「所有 AI 交互的必经点」</h4><p>Aurascape 用端点+网络+API 三处同时执行做「零绕过」，Arcjet 把发现机制直接放到员工设备上抓本地 agent，Rafay 把不同护栏厂商接进同一个路由层——三条产品的共同点是：单点提示词过滤不够了，要在 agent 与工具/数据之间那个必须经过的位置把门，并且策略要跟着活动走。</p></div><div class="trend-item"><h4>攻击面从运行时前移到配置文件与构建链</h4><p>JFrog 的恶意模型把注入藏进 chat template、AI-Hulud 蠕虫篡改 agent 启动配置、Vite 漏洞专偷 AI 编程工具令牌——代码还没运行、agent 就先被劫持；恶意载荷也不在权重里、不靠 CVE。「把模型附带的配置和构建工具当不可信代码」，正成为新的默认前提。</p></div><div class="trend-item"><h4>监管从框架之争走向可执行问责</h4><p>Anthropic 要 IVO 驻场、经费独立于被评方，OpenAI 要设联邦机构+能力检查点，G20 却把监管权留回各国、合作自愿，FLI 指数则显示分数靠「披露」移动——方向一致的是：问责在跑在证据前面，而真正值钱的是能被核验的运行时证据，不是纸面承诺。</p></div><div class="trend-item"><h4>AI 正在改写「这个漏洞到底能不能被打」</h4><p>OpenAI 的 dynamic weird machine programming 里，同一个 NGINX 漏洞硬编码利用每次失败、模型驱动每次成功，还能运行时判断 CPU 特性选路径。「可利用性」不再是从业者提前算好的属性，而是模型在现场试出来的结果——CVSS 与补丁优先级都要按这个新现实重估。</p></div></section><footer>本日报由 AI 自动汇总，信息以各原始来源为准 · 每条均附可点击来源链接<span class="sep"></span>AI SECURITY DAILY · 2026-12-16</footer><script>
+(function(){
+  var els = document.querySelectorAll('.anim, .card, .trend-item');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');e.style.opacity=1;e.style.transform='none';});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script></div></body></html>
